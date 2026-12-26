@@ -89,3 +89,19 @@
  .figure,.qa{padding:13px}
  .lecture>p,.qa p,.figure p{font-size:11pt;line-height:1.6}
 }
+
+.plotSteps{padding-top:4px;margin-top:20px;border-top:1px solid var(--line)}
+.plotSteps h3{font-size:1.075rem;letter-spacing:-.014em;margin:14px 0}
+.plotSteps ol{padding:0;list-style:none;counter-reset:stage;margin:0;line-height:1.73;color:var(--fg)}
+.plotSteps li{position:relative;counter-increment:stage;padding-left:39px;margin:11px 0}
+.plotSteps li:last-child{margin-bottom:0}
+.plotSteps li::before{content:counter(stage);display:grid;place-items:center;position:absolute;left:0;top:0;border-radius:50%;color:var(--teal);background:var(--tint);width:27px;height:27px;font-size:.84rem;font-weight:700}
+.figure .minihead{margin:24px 0 9px;line-height:1.5}
+.livefig p+.draw{margin-top:12px}
+@media(max-width:500px){
+ .plotSteps li{padding-left:32px}
+ .plotSteps li::before{width:23px;height:23px;top:3px;font-size:.78rem}
+ .livefig .draw>svg{min-width:385px}
+ .livefig .draw{background:linear-gradient(to left,var(--soft) 0,transparent 4px)}
+}
+

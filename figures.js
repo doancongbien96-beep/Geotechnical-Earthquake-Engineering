@@ -1,13 +1,13 @@
 // Each slider recomputes the plotted quantities from a stated teaching model.
 const diagrams=[
- ['Chấn tiêu, chấn tâm và mặt vỡ','Độ sâu h','km',3,18,1,8,'Khoảng cách ngang từ chấn tâm đến trạm là 15 km. Đoạn xiên nối điểm bắt đầu vỡ với trạm cho Rhyp. Mặt vỡ hữu hạn có thể đến gần trạm hơn.'],
+ ['Chấn tiêu, chấn tâm và mặt vỡ','Độ sâu h','km',3,18,1,8,'Khoảng cách ngang từ chấn tâm đến trạm là 15 km. Đoạn xiên nối điểm bắt đầu vỡ với trạm cho khoảng cách chấn tiêu Rhyp. Mặt vỡ hữu hạn có thể đến gần trạm hơn.'],
  ['Vòng tròn Mohr và áp lực nước','Áp lực u','kPa',0,60,1,17,'Giữ σ₁ = 300 kPa, σ₃ = 100 kPa. Đường kháng cắt có c′ = 10 kPa, φ′ = 30°. Điểm tròn biểu diễn pháp tuyến nghiêng 60° với σ₁.'],
  ['Giải mã hình cầu tiêu cự','Phương mặt nút','°',0,175,5,0,'Nguồn trượt bằng thuần túy trên mặt đứng. Hai đường kính là hai mặt nút trên hình chiếu bán cầu dưới. Màu đậm chỉ cực tính nén cho chiều trượt minh họa. Đảo chiều trượt sẽ hoán đổi hai màu.'],
  ['Tia SH qua hai lớp','Góc tới','°',0,55,1,20,'Tia đi từ môi trường chậm sang môi trường nhanh. Các góc đo với pháp tuyến nét đứt. Thử 30° rồi tăng góc tới để quan sát giới hạn khúc xạ.'],
  ['So sánh năng lượng với trận Mw 6','Độ lớn Mw','',5,8,.1,7,'Trục tung là log₁₀ của tỷ số năng lượng so với trận Mw 6. Tăng 1 đơn vị Mw làm tung độ tăng 1,5. Tỷ lệ năng lượng chỉ là ước tính.'],
  ['Cùng PGA, chuyển vị khác nhau','Tần số','Hz',1,6,.25,2,'Nghiệm điều hòa ổn định với PGA = 0,20 g. Chiều cao mỗi đường được chuẩn hóa theo đỉnh của chính nó để nhìn rõ lệch pha. Kết quả dưới hình giữ đơn vị vật lý.'],
  ['Từ sóng tổng hợp sang phổ','Tần số thứ hai','Hz',3,12,.5,7,'Cộng hai sóng sin liên tục có biên độ 0,15 g tại 2 Hz và 0,06 g tại tần số được chọn. Các vạch phổ biểu diễn biên độ thật của từng thành phần.'],
- ['Đường Arias tích lũy và D5–95','Thời gian nghỉ','s',0,9,.5,4,'Hai cụm kéo dài 2 s và 3 s, có độ lớn gia tốc tuyệt đối lần lượt 0,1 g và 0,2 g. Đoạn nằm ngang không tích lũy thêm Arias. Hai điểm tròn ở mức 5% và 95%.'],
+ ['Đường Arias tích lũy và D5–95','Thời gian nghỉ','s',0,9,.5,4,'Hai cụm kéo dài 2 s và 3 s, có độ lớn gia tốc tuyệt đối lần lượt 0,1 g và 0,2 g. Đoạn nằm ngang không tích lũy thêm Arias. Các điểm đánh dấu mức 5%, 75% và 95%.'],
  ['Độ nhạy của IA và CAV khi scale','Hệ số s','',.1,3,.1,1.5,'Trục tung là tỷ số chỉ số mới so với bản gốc. Tích phân CAV ở đây dùng toàn bản ghi, chưa áp ngưỡng chọn cửa sổ.'],
  ['Bộ lọc thông cao Butterworth','Tần số cắt','Hz',.1,1.5,.05,.5,'Đường đáp ứng biên độ của bộ lọc tương tự bậc 4. Tại tần số cắt, lọc xuôi–ngược cho biên độ 0,5 thay vì 0,707.'],
  ['Gutenberg–Richter và độ dốc b','Hệ số b','',.6,1.4,.05,1,'Cố định ν(M ≥ 5) = 0,1/năm để cô lập tác động của b. Trục đứng là log₁₀ suất vượt, chưa cắt tại Mmax.'],
@@ -27,9 +27,9 @@ const diagrams=[
  ['Đường sức kháng chu kỳ từ các phép DSS','Số chu kỳ N','',5,40,1,15,'Bốn mẫu giả định cùng trạng thái và cùng ngưỡng biến dạng. Nội suy tuyến tính trong hệ log N – log CRR, sau đó đổi ngược ra CSR.'],
  ['Khuếch đại qua một lớp trên đá','Tần số','Hz',.05,5,.05,1.25,'Lớp dày 40 m, Vs = 200 m/s, tỷ số trở kháng 0,152. So sánh đường không cản và đường dùng G* với ξ = 5% theo mô hình tuyến tính.'],
  ['Lặp tính độ cứng và đáp ứng mặt đất','Biên độ đá lộ','g',.01,.1,.005,.05,'Một lớp dày 40 m chịu sóng SH 1,25 Hz. Mỗi vòng giải lại bài toán phức với G, ξ vừa cập nhật từ biến dạng giữa lớp. Đường bên dưới là các lần giải liên tiếp.'],
- ['Đường ứng suất và độ mềm hóa','Tỷ số ru','',0,.95,.05,.75,'Giả thiết σ′v0 = 200 kPa, tổng ứng suất đứng cố định, Gmax tỷ lệ căn bậc hai ứng suất hữu hiệu và Gsec/Gmax hiện tại bằng 0,40. Đây là lát cắt trạng thái, không phải mô phỏng sinh áp lực nước.'],
+ ['Ứng suất hữu hiệu và độ mềm hóa','Tỷ số ru','',0,.95,.05,.75,'Giả thiết σ′v0 = 200 kPa, tổng ứng suất đứng cố định, Gmax tỷ lệ căn bậc hai ứng suất hữu hiệu và Gsec/Gmax hiện tại bằng 0,40. Đây là lát cắt trạng thái, không phải mô phỏng sinh áp lực nước.'],
  ['Từ mặt đất xuống đá lộ và đáy lớp','Tần số','Hz',.1,2.5,.05,1,'Giữ biên độ mặt đất ở 0,30 g. Nghiệm một lớp đàn hồi SH không cản, H = 40 m, Vs = 200 m/s, α = 0,152. So sánh biên độ các sóng trong cùng một bài toán ngược.'],
- ['Gia tốc các vùng và trung bình theo khối lượng','Độ lệch pha','°',0,180,5,120,'Ba vùng có tỷ trọng khối lượng 20%, 30%, 50%. Mỗi đường sin có cùng tần số 1 Hz. Trượt thanh pha để thấy vì sao không thể cộng các trị số cực đại.']
+ ['Gia tốc các vùng và trung bình theo khối lượng','Độ lệch pha','°',0,180,5,120,'Ba vùng có tỷ phần khối lượng 20%, 30%, 50%. Mỗi đường sin có cùng tần số 1 Hz. Trượt thanh pha để thấy vì sao không thể cộng các trị số cực đại.']
 ]
 const inkC='var(--ink)', tealC='var(--teal)', ochreC='var(--orange)', purpleC='var(--purple)', gridC='var(--line)'
 const C=[tealC,ochreC,purpleC,inkC],PI=Math.PI, sin=Math.sin,cos=Math.cos, sq=Math.sqrt
@@ -100,12 +100,12 @@ function drawLesson(id,v){
  switch(id){
  case 1:{
  const x=188,h=44+v*13
- pic=graph(`<rect x="20" y="44" width="580" height="243" rx="4" fill="var(--tint)"/>`+sline(20,44,600,44)+sline(x,44,x,h,inkC,1.8,'6 5')+sline(x,44,x+195,44,tealC,4)+sline(x,h,x+195,44,ochreC,3)+sline(x-60,h+16,x+60,h-16,purpleC,5)+spoint(x,h,ochreC,8)+spoint(x,44)+spoint(x+195,44)+slabel(x,28,'Chấn tâm')+slabel(x+195,28,'Trạm đo')+slabel(285,33,'15 km',tealC)+slabel(x-12,50+(h-44)/2,v+' km',inkC,'end')+slabel(x+21,h+26,'Chấn tiêu',inkC,'start')+slabel(415,125,'Khoảng cách chấn tiêu',ochreC,'start')+slabel(475,157,dec(Math.hypot(v,15))+' km',ochreC),['R_epi','R_hyp','Đoạn vỡ'])
+ pic=graph(`<rect x="20" y="44" width="580" height="243" rx="4" fill="var(--tint)"/>`+sline(20,44,600,44)+sline(x,44,x,h,inkC,1.8,'6 5')+sline(x,44,x+195,44,tealC,4)+sline(x,h,x+195,44,ochreC,3)+sline(x-60,h+16,x+60,h-16,purpleC,5)+spoint(x,h,ochreC,8)+spoint(x,44)+spoint(x+195,44)+slabel(x,28,'Chấn tâm')+slabel(x+195,28,'Trạm đo')+slabel(285,33,'15 km',tealC)+slabel(x-12,50+(h-44)/2,v+' km',inkC,'end')+slabel(x+21,Math.min(294,h+26),'Chấn tiêu',inkC,'start')+slabel(415,125,'Khoảng cách chấn tiêu',ochreC,'start')+slabel(475,157,dec(Math.hypot(v,15))+' km',ochreC),['Khoảng cách ngang','Đường truyền thẳng','Đoạn vỡ'])
  note=`R = √(15² + ${v}²) = ${dec(Math.hypot(15,v))} km. Với Vp = 5 km/s, thời gian truyền là ${dec(Math.hypot(15,v)/5)} s.`;break}
  case 2:{
  let c=200-v,t=50*sq(3),res=10+(150-v)/sq(3)-t
  const x=a=>90+a*1.14,y=b=>157-b*1.14
- pic=graph(sline(x(-10),157,x(362),157)+sline(90,22,90,287)+slabel(46,22,'τ (kPa)')+slabel(529,164,'σ′ (kPa)')+seq(4,j=>slabel(x(j*100),177,''+(j*100))).join('')+
+ pic=graph(sline(x(-10),157,x(362),157)+sline(90,22,90,287)+slabel(46,22,'τ (kPa)')+slabel(561,163,'σ′ (kPa)')+seq(4,j=>slabel(x(j*100),177,''+(j*100))).join('')+
  `<circle cx="${x(200)}" cy="157" r="114" fill="none" stroke="${purpleC}" stroke-width="2" stroke-dasharray="5 5"/><circle cx="${x(c)}" cy="157" r="114" fill="none" stroke="${tealC}" stroke-width="3"/>`+sline(x(0),y(10),x(197),y(10+197/sq(3)),ochreC,3)+sline(x(c),157,x(c-50),y(t),tealC,2)+spoint(x(c-50),y(t),tealC,6)+spoint(x(c),157)+slabel(457,68,'σ′ₙ = '+(150-v)+' kPa')+slabel(457,94,'τ = 86,60 kPa'),['Ứng suất hữu hiệu','Bao Coulomb','Vòng tổng ứng suất'])
  note=`Sức kháng trừ ứng suất huy động còn ${dec(res)} kPa. ${res<0?'Mặt xét đã vượt bao bền. Vòng sau ngưỡng chỉ minh họa phép dịch hình học.':'Mặt xét chưa vượt bao bền.'}`;break}
  case 3:{
@@ -115,7 +115,7 @@ function drawLesson(id,v){
  note='Hai mặt đứng vuông góc nhau có cùng mẫu cực tính khi hoán đổi pháp tuyến và phương trượt. Cần thêm dấu vết địa chất để chọn mặt thực.';break}
  case 4:{
  let a=v*PI/180,b=Math.asin(Math.min(1,2*sin(a))),p=300-116*Math.tan(a)
- pic=graph(`<rect x="10" y="10" width="600" height="130" fill="var(--tint)"/>`+sline(10,140,610,140)+sline(300,10,300,286,inkC,1,'4 4')+sline(p,24,300,140,tealC,4)+sline(300,140,600-p,24,purpleC,2.8)+slabel(26,46,'Vs₁ = 300 m/s',inkC,'start')+slabel(26,253,'Vs₂ = 600 m/s',inkC,'start')+(v<=30?sline(300,140,300+147*sin(b),140+147*cos(b),ochreC,4):slabel(448,203,'Vượt góc tới hạn',ochreC))+spoint(300,140),['Tới','Truyền','Phản xạ'])
+ pic=graph(`<rect x="10" y="10" width="600" height="130" fill="var(--tint)"/>`+sline(10,140,610,140)+sline(300,10,300,286,inkC,1,'4 4')+sline(p,24,300,140,tealC,4)+sline(300,140,600-p,24,purpleC,2.8)+slabel(26,88,'Vs₁ = 300 m/s',inkC,'start')+slabel(26,253,'Vs₂ = 600 m/s',inkC,'start')+(v<=30?sline(300,140,300+147*sin(b),140+147*cos(b),ochreC,4):slabel(448,203,'Vượt góc tới hạn',ochreC))+spoint(300,140),['Tới','Truyền','Phản xạ'])
  note=v<=30?'Góc truyền = '+dec(b*180/PI)+'°. Khi tới hạn, tia khúc xạ nằm trên biên.':'2 sin i = '+dec(2*sin(a),3)+' > 1. Không có nghiệm tia SH truyền sâu.';break}
  case 5:{
  let f=m=>1.5*(m-6)
@@ -168,7 +168,7 @@ function drawLesson(id,v){
  note=`u = x − ug = ${dec(x/5)} − (${dec(g/5)}) ≈ ${dec(u/5)} mm. Lò xo biến dạng theo u.`;break}
  case 17:{
  let z=v/100,w=2*PI,d=sq(Math.abs(1-z*z)),f=t=>z===1?10*(1+w*t)*Math.exp(-w*t):z<1?10*Math.exp(-z*w*t)*(cos(d*w*t)+z/d*sin(d*w*t)):5*((1+z/d)*Math.exp((-z+d)*w*t)+(1-z/d)*Math.exp((-z-d)*w*t))
- common('Thời gian (s)','Chuyển vị (mm)',[0,4],[-10,10],[['u(t)',f],...(z<1?[['Bao biên dương',t=>Math.min(10,10/d*Math.exp(-z*w*t)),'5 5']]:[])])
+ common('Thời gian (s)','Chuyển vị (mm)',[0,4],[-10,10],[['u(t)',f],...(z<1?[['Bao biên dương',seq(201,i=>{const b=-Math.log(d)/(z*w||1),t=b+(4-b)*i/200;return [t,10/d*Math.exp(-z*w*t)]}),'5 5']]:[])])
  note=`${v===0?'Không cản':v<100?'Dưới tới hạn':v===100?'Cản tới hạn':'Quá tới hạn'}. Tại t = 1 s, u = ${dec(f(1),3)} mm.`;break}
  case 18:{
  const w=2*PI,d=.05,r=sq(1-d*d),a=t=>10*(-cos(w*t)+Math.exp(-d*w*t)*(cos(w*r*t)+d/r*sin(w*r*t)))
@@ -181,8 +181,8 @@ function drawLesson(id,v){
  note='Các chấm là mẫu thu được. Tần số biểu kiến bằng '+dec(alias)+' Hz. '+(v>10?'Tần số thật vượt dải có thể khôi phục.':'Tín hiệu đang nằm trong hoặc ở biên dải Nyquist.');break}
  case 20:{
  let data=seq(99,i=>[.04+i*.02,...response(.04+i*.02,v/100)]),p=Math.max(...seq(801,i=>Math.abs(agPulse(i*.005)))),peak=data.reduce((a,b)=>a[1]>b[1]?a:b)
- pic=lines('Thời gian (s)','Gia tốc nền (g)',[0,4],[-.25,.25],[['Xung giả lập',agPulse]])+lines('Chu kỳ T (s)','Đỉnh đáp ứng (g)',[0,2],[0,Math.ceil(peak[1]*11)/10],[['PSA',data.map(([x,y])=>[x,y])],['Sa tuyệt đối',data.map(([x,_,y])=>[x,y]),'5 5'],['PGA',()=>p,'4 4']],{dots:[[peak[0],peak[1]]]})
- note='PGA = '+dec(p,3)+' g. Đỉnh PSA trên lưới 99 chu kỳ bằng '+dec(peak[1],3)+' g tại T = '+dec(peak[0])+' s. Cản thay đổi đáp ứng của hệ, còn gia tốc nền giữ nguyên.';break}
+ pic=lines('Thời gian (s)','Gia tốc nền (g)',[0,4],[-.25,.25],[['Xung giả lập',agPulse]])+lines('Chu kỳ T (s)','Đỉnh đáp ứng (g)',[0,2],[0,Math.ceil(peak[1]*11)/10],[['PSA',data.map(([x,y])=>[x,y])],['Sa tuyệt đối',data.map(([x,_,y])=>[x,y]),'5 5'],['PGA',()=>p,'4 4']],{dots:[[peak[0],peak[1]],[data[31][0],data[31][1],1]],marker:.66})
+ note='PGA = '+dec(p,3)+' g. Đường dọc đánh dấu T = 0,66 s. Đỉnh PSA trên lưới 99 chu kỳ bằng '+dec(peak[1],3)+' g tại T = '+dec(peak[0])+' s. Cản thay đổi đáp ứng của hệ, còn gia tốc nền giữ nguyên.';break}
  case 21:{
  const avg=30/(10/v+20/300)
  pic=graph(`<rect x="90" y="43" width="480" height="70" fill="var(--tint)"/><rect x="90" y="113" width="480" height="140" fill="var(--soft)"/>`+slabel(45,26,'z (m)')+slabel(541,24,'Vs (m/s)')+seq(4,i=>slabel(55,48+70*i,i*10)).join('')+seq(5,i=>slabel(90+120*i,275,i*100)).join('')+sline(90,113,570,113,gridC)+poly([[90+1.2*v,43],[90+1.2*v,113],[450,113],[450,253]],tealC,4)+sline(90+avg*1.2,43,90+avg*1.2,253,ochreC,3,'6 5')+slabel(115,83,'Lớp 1',inkC,'start')+slabel(115,184,'Lớp 2',inkC,'start'),['Vs theo lớp','Vs30'])
@@ -226,7 +226,8 @@ function drawLesson(id,v){
  common('Thời gian (s)','Gia tốc (g)',[0,1],[-.6,.6],[['Vùng 1',f,'',1.8],['Vùng 2',g,'',1.8],['Vùng 3',h,'',1.8],['Trung bình',m,'',4]])
  note='Đỉnh của gia tốc trung bình = '+dec(Math.hypot(m(0),m(.25)),4)+' g. Trung bình các đỉnh riêng luôn bằng 0,275 g. Hai giá trị trùng khi cùng pha.';break}
  }
- return pic+`<p class="finding">${note}</p>`
+ const extra=moreDrawing(id,v)
+ return (id===8?extra+pic:pic+extra)+`<p class="finding">${note}</p>`+stepsForPlot(id,v)
 }
 function plate(id){
  const [title,label,unit,min,max,step,start,desc]=diagrams[id-1]
