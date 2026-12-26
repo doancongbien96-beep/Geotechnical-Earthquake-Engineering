@@ -53,7 +53,6 @@
 .gallery .kicker{font-size:.76rem}
 @media(max-width:900px){
  .formulaGrid{grid-template-columns:minmax(0,1fr)}
- .livefig .draw>svg{min-width:455px}
 }
 @media(max-width:640px){
  .figure,.qa{padding:16px}
@@ -73,7 +72,6 @@
  .legend{justify-content:flex-start;gap:6px 13px;font-size:.81rem}
  .figure label{font-size:.9rem;padding:11px 13px}
  .figure .finding{font-size:.95rem;padding:12px}
- .leader{padding:4px}
 }
 @media(max-width:370px){
  .heroBtns .btn{padding:0 6px;font-size:.81rem}
@@ -101,7 +99,14 @@
 @media(max-width:500px){
  .plotSteps li{padding-left:32px}
  .plotSteps li::before{width:23px;height:23px;top:3px;font-size:.78rem}
- .livefig .draw>svg{min-width:385px}
- .livefig .draw{background:linear-gradient(to left,var(--soft) 0,transparent 4px)}
 }
 
+
+.figure .plotZoom{display:none}
+@media screen and (max-width:620px){
+ .figure .plotZoom{display:inline-flex;gap:7px;background:none;margin:0 0 5px;padding:2px 0;color:var(--teal);font-size:.85rem;cursor:pointer}
+ .plotZoom input{width:16px;height:16px;min-height:0}
+ .figure .draw>svg{width:100%;min-width:0}
+ .figure .plotZoom:has(:checked)+.livefig .draw>svg{min-width:575px}
+ .figure .plotZoom:has(:checked)::after{content:"· Vuốt ngang để xem";color:var(--muted);font-weight:400}
+}

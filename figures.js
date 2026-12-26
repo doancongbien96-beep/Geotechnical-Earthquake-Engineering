@@ -232,7 +232,8 @@ function drawLesson(id,v){
 function plate(id){
  const [title,label,unit,min,max,step,start,desc]=diagrams[id-1]
  return `<section id="figure" class="figure box" data-figure="${id}"><div class="between"><div class="kicker">${icon('chart',19)} Hình tương tác</div><button data-original="${id}" class="link">Đặt lại</button></div><h3>${title}</h3><p>${desc}</p>
- <label><span>${label}</span><strong>${dec(start,3)} ${unit}</strong><input type="range" aria-label="${label}" min="${min}" max="${max}" step="${step}" value="${start}"></label><div class="livefig">${drawLesson(id,start)}</div></section>`
+ <label><span>${label}</span><strong>${dec(start,3)} ${unit}</strong><input type="range" aria-label="${label}" min="${min}" max="${max}" step="${step}" value="${start}"></label>
+ <label class="plotZoom"><input type="checkbox"> Phóng to hình</label><div class="livefig">${drawLesson(id,start)}</div></section>`
 }
 function updateDiagram(el,reset=false){
  const id=+el.dataset.figure,range=el.querySelector('input'),d=diagrams[id-1]

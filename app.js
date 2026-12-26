@@ -172,7 +172,7 @@ root.addEventListener('change',e=>{
 root.addEventListener('input',e=>{
  if(e.target.id==='filter')$('#found').innerHTML=formulaList(current,e.target.value)
  if(e.target.closest('.lab'))compute(e.target.closest('.lab'))
- if(e.target.closest('.figure'))updateDiagram(e.target.closest('.figure'))
+ if(e.target.type==='range'&&e.target.closest('.figure'))updateDiagram(e.target.closest('.figure'))
 })
 root.addEventListener('click',e=>{
  const jump=e.target.closest('.jumps a')
