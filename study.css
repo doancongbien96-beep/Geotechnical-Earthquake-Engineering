@@ -108,5 +108,6 @@
  .plotZoom input{width:16px;height:16px;min-height:0}
  .figure .draw>svg{width:100%;min-width:0}
  .figure .plotZoom:has(:checked)+.livefig .draw>svg{min-width:575px}
- .figure .plotZoom:has(:checked)::after{content:"· Vuốt ngang để xem";color:var(--muted);font-weight:400}
+ .figure .plotZoom:has(:checked)::after{content:"· Swipe to explore";color:var(--muted);font-weight:400}
 }
+

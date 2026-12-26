@@ -1,664 +1,1024 @@
-// GeoSeis · Vietnamese guided lessons. Each lesson uses @ for its demonstration and ~ for the documentary image.
-const teaching = [
-String.raw`Anh thử đứng ở chân một đập chứa quặng đuôi (TSF). Mặt đất dưới chân bỗng rung lên. Một lúc sau anh nhận được thông báo có trận động đất độ lớn 6,25, chấn tâm cách vị trí đập 40 km.
-?Với hai con số ấy, anh đã biết đập sẽ rung mạnh đến mức nào chưa?
-Mình tạm gác chuyện tính hệ số an toàn. Trước hết anh hãy hình dung chuyện gì đã xảy ra ở dưới sâu, thứ gì truyền đi được 40 km và vì sao nền dưới chân đập có thể chuyển động khác với đỉnh đập. Đó là ba câu hỏi sẽ theo chúng ta suốt sáu học phần.
-## Vì sao đá rất cứng mà vẫn tích được năng lượng?
-Anh đặt một cuốn sách lên bàn nhám, móc một đầu lò xo vào sách rồi kéo đầu kia thật chậm. Lúc đầu tay anh đã dịch chuyển nhưng cuốn sách vẫn đứng yên. Nếu dừng tay ở đó, anh vẫn cảm thấy một lực kéo ngược lại.
-?Cuốn sách chưa đi đâu cả. Vậy công anh vừa thực hiện đi đâu?
-Lò xo đã biến dạng. Nếu nó làm việc trong miền đàn hồi tuyến tính, kéo dài thêm x mét cần lực F = kx. Đây là định luật Hooke. Độ cứng k cho biết cần tăng lực bao nhiêu niutơn để tăng độ giãn thêm một mét.
-Ở đầu hành trình, lực bằng 0. Cuối hành trình, lực bằng kx. Vì lực tăng đều theo độ giãn, lực trung bình chỉ bằng kx/2. Nhân lực trung bình với quãng đường x, anh có công đã tích vào lò xo.
-=W=\int_0^x k s\,ds=\frac{1}{2} kx^2
-Dấu tích phân chỉ là một cách cộng. Chia hành trình thành nhiều đoạn rất nhỏ ds, lấy lực tại mỗi đoạn nhân với ds rồi cộng lại. Anh sẽ thấy đúng diện tích tam giác dưới đường lực – độ giãn.
-/
-?Trong đất đá thì lò xo nằm ở đâu?
-Chính vùng đá ở hai bên đứt gãy có thể biến dạng đàn hồi. Ở xa, chuyển động kiến tạo vẫn tiếp diễn. Ngay trên một đoạn đứt gãy bị khóa, ma sát cản hai phía trượt tương đối. Đá xung quanh biến dạng dần, dù mắt thường khó nhận ra.
-Để thấy phép so sánh này có cơ sở, hãy thay lò xo bằng một khối đá có diện tích mặt trên A và chiều cao H. Giữ đáy, đẩy mặt trên sang ngang một đoạn nhỏ x. Lực chia diện tích cho ứng suất cắt τ. Độ lệch ngang chia chiều cao cho biến dạng cắt γ.
-=\tau=\frac{F}{A},\qquad \gamma\simeq\frac{x}{H}
-Lấy công của lực cắt chia thể tích AH. Diện tích A và chiều cao H lần lượt biến lực thành ứng suất và chuyển vị thành biến dạng. Trong đoạn tuyến tính, τ = Gγ với G là mô đun cắt.
-=\frac{W}{AH}=\int_0^\gamma \tau\,d\gamma=\frac{1}{2} G\gamma^2
-Bây giờ anh có thể tự đọc đồ thị ứng suất – biến dạng. Độ dốc cho biết vật liệu cứng đến đâu. Diện tích dưới nhánh tăng tải đàn hồi cho biết năng lượng tích trên mỗi mét khối. Đơn vị Pa cũng chính là J/m³. Đến Bài 23, ta sẽ xem điều gì xảy ra khi đường dỡ tải không đi ngược đường tăng tải.
-## Từ một lần trượt đến rung động ở xa
-Kéo thêm một chút, sách bỗng trượt. Lò xo co lại, sách có thể vượt qua vị trí cân bằng rồi chậm dần. Anh kéo rất chậm mà sách lại có thể trượt rất nhanh.
-Đứt gãy cũng có thể tích lũy biến dạng trong một thời gian dài, rồi mất ổn định trong thời gian rất ngắn. Vùng trượt lan ra trên mặt đứt gãy. Hai phía hồi phục một phần biến dạng đàn hồi. Cơ chế này gọi là **đàn hồi bật lại** (elastic rebound).
-Một phần năng lượng làm nóng mặt trượt, một phần tạo phá hủy và một phần phát đi dưới dạng sóng địa chấn. Đá ngay dưới chân đập nhận chuyển động từ vùng đá lân cận. Khối đá ở nguồn không phải di chuyển suốt 40 km tới mỏ.
-## 40 km là khoảng cách nào?
-Vị trí dưới sâu nơi quá trình vỡ bắt đầu gọi là **chấn tiêu** (hypocenter). Chiếu thẳng đứng điểm đó lên mặt đất, anh được **chấn tâm** (epicenter). Trên bản đồ, đoạn từ chấn tâm tới trạm ở TSF dài 40 km. Nguồn nằm sâu 15 km.
-Hãy dừng một chút và thử vẽ hai đoạn ấy. Một đoạn ngang, một đoạn đứng. Nếu nối thẳng từ chấn tiêu tới trạm, đoạn cần tìm là cạnh huyền. Vì thế ta dùng định lý Pythagore.
-=R_{\mathrm{hyp}}=\sqrt{40^2+15^2}=\sqrt{1825}\simeq42{,}72\ \mathrm{km}
-@
-Để hình dung thời gian, giả sử sóng P đi thẳng với vận tốc 5 km/s. Đi hết 42,72 km mất khoảng 8,54 giây. Nếu anh lấy 40 chia 5, phép chia vẫn đúng nhưng anh vừa bỏ qua độ sâu của nguồn. Trong địa tầng thật, vận tốc có thể thay đổi và tia sóng có thể bị khúc xạ.
-?Đứt gãy dài hàng chục kilômét thì phần nào gần mỏ nhất?
-Có thể là một đầu của mặt vỡ, cách xa điểm bắt đầu vỡ. Vì thế ở Bài 11 ta sẽ đo thêm khoảng cách ngắn nhất đến toàn bộ mặt vỡ, ký hiệu Rrup. Chọn khoảng cách phải đi cùng mô hình đang dùng.
-## Từ độ lớn 6,25 đến gia tốc 0,33 g có bước nào ở giữa?
-Độ lớn mô men Mw mô tả quy mô trượt tại nguồn. Ở Bài 05 ta sẽ tính lại 6,25 từ diện tích vỡ, độ trượt và độ cứng đá. Còn máy đặt tại TSF cho ta chuyển động tại đúng vị trí lắp đặt.
-~
-Giả sử gia tốc ngang lớn nhất ghi được ở chân đập là 0,33 g. Đây là **một dữ kiện riêng** của bài tính. Muốn dự báo nó từ nguồn cần xét cả cơ chế đứt gãy, sự suy giảm dọc đường truyền và nền đất tại trạm. Chỉ với Mw và khoảng cách, chưa có một đáp số duy nhất.
-## Tại sao 0,33 g lại tương ứng với 3.300 kN trong bài tính?
-Anh hình dung một khối có trọng lượng W = 10.000 kN. Ở phép tính này, W ký hiệu trọng lượng, còn ở phần lò xo W ký hiệu công. Anh phân biệt chúng bằng đơn vị kN và J. Để tách riêng tác dụng của quán tính, giả sử toàn khối cùng có gia tốc ngang tức thời a = 0,33 g. Giá trị g xấp xỉ 9,81 m/s², do đó a xấp xỉ 3,24 m/s².
-Theo định luật II Newton, hợp lực theo phương ngang bằng ma. Đề bài cho trọng lượng, nên ta dùng W = mg để tìm m. Thay m = W/g vào, anh sẽ thấy tại sao g triệt tiêu.
-=|F|=m|a|=\frac{W}{g}\,(0{,}33g)=0{,}33W
-=|F|=0{,}33\times10\,000=3\,300\ \mathrm{kN}
-Trong hệ quy chiếu đi cùng khối, lực quán tính quy ước ngược chiều gia tốc. Thử nghĩ lúc xe phanh, người anh có xu hướng lao về phía trước. Đó là cảm giác rất gần với điều ta đang mô tả.
-?Vậy phân tích ổn định bờ mỏ cứ nhập hệ số ngang 0,33 được không?
-Chưa đủ căn cứ. Ta vừa giả thiết mọi phần của khối cùng gia tốc ở cùng một thời điểm. Trong khối trượt thật, chân và đỉnh có thể chuyển động lệch pha. Hơn nữa, đỉnh gia tốc có thể chỉ xuất hiện trong một lát. Để chọn hệ số giả tĩnh còn cần biết cơ chế trượt, mục tiêu tính và yêu cầu về biến dạng.
-!Khi gặp một con số động đất, anh hãy hỏi nó mô tả nguồn, chuyển động ở một điểm hay đáp ứng của cả khối. Trong bài này, 6,25 thuộc về nguồn, 0,33 g thuộc về trạm, còn 3.300 kN thuộc về khối giả định.
->Nếu giữ nguyên trận động đất và chuyển máy từ chân lên đỉnh đập, số nào chắc chắn giữ nguyên?|Mw của trận động đất giữ nguyên. Dạng sóng và PGA tại đỉnh có thể thay đổi. Phải có bản ghi hay mô hình đáp ứng của đập mới biết mức thay đổi.
-Ở Bài 02, mình quay lại cái lò xo. Tay anh kéo lò xo trên bàn. Vậy trong tự nhiên, điều gì làm hai bên đứt gãy liên tục bị kéo lệch?`,
-String.raw`Ở Bài 01, anh đã thấy một đoạn đứt gãy có thể đứng yên trong khi đá xung quanh tích năng lượng. Bây giờ ta nhìn xa hơn mặt đứt gãy để tìm xem tải ấy đến từ đâu.
-## Mảng chuyển động vài milimét mỗi năm thì đáng kể ở chỗ nào?
-Thạch quyển gồm nhiều mảng chuyển động tương đối với nhau. Có nơi hai mảng tách xa, có nơi chúng tiến lại gần, cũng có nơi chúng trượt ngang qua nhau. Chuyển động ấy tạo biến dạng ở vùng tiếp giáp và có thể truyền ứng suất vào bên trong mảng.
-Anh đặt hai dấu sơn đối diện trên hai khối. Nếu hai khối dịch tương đối 2 mm mỗi năm, sau một năm anh khó nhận ra bằng mắt. Nhưng nếu đoạn tiếp xúc bị khóa hoàn toàn trong 500 năm và toàn bộ chuyển động đó tích lại thành thiếu hụt trượt, ta có
-=D=2\ \text{mm/năm}\times 500\ \text{năm}=1\,000\ \mathrm{mm}=1\ \mathrm m
-Đây là lượng dịch chuyển còn thiếu so với chuyển động dài hạn. Nếu một phần được giải tỏa bằng trượt chậm, phần còn lại cho trượt động đất sẽ nhỏ hơn.
-## Vì sao đứt gãy có thể trượt thuận, nghịch hoặc trượt bằng?
-Hãy đặt một phần tử đá dưới mặt đất. Trọng lượng đá phía trên ép nó theo phương đứng. Hai phía xung quanh cũng ép nó theo phương ngang. Ta quy ước ứng suất nén dương và sắp ba ứng suất chính từ lớn đến nhỏ, σ₁ ≥ σ₂ ≥ σ₃.
-Ở mặt địa hình nằm ngang tự do, ứng suất tiếp bằng không. Trong mô hình Anderson lý tưởng ta coi phương đứng là một phương chính. Hai phương còn lại nằm ngang, ký hiệu S_{Hmax} và S_{hmin}. Bây giờ chỉ cần hỏi ứng suất đứng S_v xếp thứ mấy.
-|Thứ tự từ lớn đến nhỏ|Chế độ|Hình dung chuyển động
-|Sv > SHmax > Shmin|Thuận|Khối nằm trên mặt đứt gãy nghiêng đi xuống
-|SHmax > Sv > Shmin|Trượt bằng|Hai phía dịch ngang tương đối
-|SHmax > Shmin > Sv|Nghịch|Khối nằm trên mặt đứt gãy nghiêng đi lên
-?Làm sao tính được ứng suất đứng bằng tay?
-Cắt một cột đá cao H, tiết diện A, trọng lượng thể tích γ. Tổng trọng lượng bằng γAH. Chia cho diện tích đáy A thì A mất đi. Nếu γ thay đổi theo độ sâu, ta chia cột thành nhiều lớp rồi cộng.
-=S_v=\sum_i\gamma_i H_i
-Với 400 m đá có γ = 25 kN/m³, ta được 10.000 kN/m², tức 10 MPa. So với hai ứng suất ngang 8 và 6 MPa, phương đứng chịu nén lớn nhất. Theo Anderson, đây là chế độ thuận. Gần bờ mỏ đã đào, mặt tự do dốc và dỡ tải có thể xoay các phương chính, nên phải kiểm tra riêng.
-## Một chế độ ứng suất có làm mọi khe nứt cùng trượt?
-Anh thử nghiêng một tấm ván dưới cùng một vật nặng. Nghiêng ván làm thay đổi cả phần lực ép vào ván và phần kéo vật dọc theo ván. Các mặt khe nứt định hướng khác nhau trong đá cũng nhận ứng suất pháp và ứng suất cắt khác nhau. Vòng tròn Mohr giúp ta nhìn hai thành phần cùng lúc.
-@
-## Nếu toàn bộ một mét thiếu hụt được giải phóng cùng lúc
-Giả sử đoạn vỡ dài 30 km, rộng 15 km theo mặt trượt, đá có mô đun cắt 30 GPa. Trước tiên đổi diện tích về mét vuông. Một kilômét vuông chứa một triệu mét vuông nên A = 450 × 10⁶ m².
-=M_0=GAD=30\times10^9\times450\times10^6\times1
-=M_0=1{,}35\times10^{19}\ \mathrm{N\,m}
-Ta sẽ tìm hiểu thang độ lớn ở Bài 05. Thử dùng trước phép đổi với mô men tính theo N·m, anh thu được Mw xấp xỉ 6,69. Chú ý đây là kịch bản giải phóng trượt giả định. Khoảng 500 năm dùng để tích lũy dịch chuyển không hẹn ngày xảy ra trận tiếp theo.
->Nếu vùng tiếp xúc trượt từ từ một nửa lượng dịch chuyển thì sao?|Với các điều kiện còn lại giữ nguyên, thiếu hụt trượt còn 0,5 m và mô men kịch bản giảm một nửa. Độ lớn giảm khoảng 0,20 đơn vị vì thang Mw là logarit.
-Để hiểu vì sao cùng một mặt hôm qua đứng yên mà hôm nay lại trượt, ta cần xét sức kháng ngay trên mặt đó. Đó là Bài 03.`,
-String.raw`Anh lấy hai viên đá, đặt viên này lên viên kia và đẩy ngang. Giữ nguyên lực đẩy, dùng tay kia ép xuống thật mạnh. Anh sẽ thấy khó đẩy trượt hơn. Bây giờ giảm lực ép. Viên đá có thể trượt dù lực đẩy của anh không tăng.
-?Trong bờ mỏ, có quá trình nào làm giảm lực ép giữa hai mặt đá mà vẫn giữ nguyên trọng lượng khối?
-## Nước tham gia vào cân bằng lực như thế nào?
-Xét một diện tích A của khe nứt ngập nước. Tổng lực ép vuông góc là N. Nếu áp lực nước u tác dụng đều trên diện tích này, nước chịu một phần lực bằng uA. Lực ép truyền qua tiếp xúc của hai thành khe chỉ còn N − uA. Chia cả hai vế cho A.
-=\sigma'_n=\frac{N-uA}{A}=\sigma_n-u
-Dấu phẩy trên σ′ nhắc anh đang xét ứng suất hữu hiệu. Trong mô hình ma sát Coulomb, lực cản do ma sát tỷ lệ với lực ép hữu hiệu. Viết hệ số ma sát bằng tan φ′ và thêm thành phần dính kết c′ trên mỗi đơn vị diện tích, ta được
-=\tau_f=c'+(\sigma_n-u)\tan\varphi'
-Đây là sức kháng có thể huy động theo mô hình. Ứng suất cắt đang tác dụng τ do cân bằng tải và hướng mặt quyết định. Hai đại lượng chỉ bằng nhau về độ lớn tại giới hạn trượt.
-## Cùng một mặt, thử tính lúc khô hơn và lúc áp lực nước tăng
-Ta giữ σₙ = 250 kPa, τ = 95 kPa, c′ = 10 kPa và φ′ = 30°. Anh tính trước tan 30° ≈ 0,577. Mỗi khi mất 1 kPa lực kẹp hữu hiệu, sức kháng ma sát giảm khoảng 0,577 kPa trong mô hình này.
-|Đại lượng|u = 60 kPa|u = 120 kPa
-|Ứng suất pháp hữu hiệu|250 − 60 = 190 kPa|250 − 120 = 130 kPa
-|Sức kháng τf|10 + 190 × 0,577 ≈ 119,7 kPa|10 + 130 × 0,577 ≈ 85,1 kPa
-|Phần còn lại τf − τ|+24,7 kPa|−9,9 kPa
-?Có thể tính ngược xem áp lực nước nào vừa đủ đưa mặt đến giới hạn?
-Đặt τf = 95 kPa. Trừ 10 kPa dính kết, còn 85 kPa phải do ma sát cung cấp. Chia cho tan 30° sẽ ra lực kẹp hữu hiệu cần có. Lấy tổng ứng suất pháp trừ đi kết quả ấy.
-=u_{\mathrm{crit}}=250-\frac{95-10}{\tan30^\circ}\simeq102{,}8\ \mathrm{kPa}
-Nếu đây là một khe nứt thật, anh còn phải hỏi cảm biến có đo đúng áp lực trên mặt đó không, hai mặt còn tiếp xúc hay đã mở, và sức kháng dùng là đỉnh hay dư. Con số vừa tính phụ thuộc từng giả thiết này.
-## Mặt nào đã thực sự trượt?
-~
-Một tuyến đường bị lệch là dấu vết hình học có thể kiểm tra tại hiện trường. Trong địa chấn học, chiều chuyển động đầu tiên của sóng P tại nhiều trạm cho một dạng thông tin khác. Với nguồn trượt kép lý tưởng, các miền nén và giãn được ngăn bởi hai mặt nút.
-@
->Chỉ nhìn hình cầu tiêu cự, anh chọn được mặt đứt gãy thật chưa?|Thông thường vẫn có hai khả năng. Đối chiếu với phương của dấu vết, phân bố dư chấn và địa chất giúp phân biệt mặt trượt với mặt phụ.
-!Đạt sức kháng là điều kiện cơ học cục bộ. Để biết trượt diễn ra từ từ hay tăng tốc thành động đất còn cần biết ma sát thay đổi thế nào khi trượt và độ cứng của vùng đá xung quanh.
-Sang Bài 04, ta sẽ theo hai loại sóng phát ra từ cùng vùng trượt và dùng chính chênh lệch thời gian đến để tính ngược khoảng cách.`,
-String.raw`Ở bài trước, hai phía đứt gãy vừa trượt tương đối. Giả sử lúc ấy anh đứng ở một trạm khá xa. Trên bản ghi, anh thấy một nhóm dao động đến trước, một nhóm khác đến sau. Có phải đứt gãy đã trượt hai lần?
-## Phân biệt hướng sóng đi và hướng hạt chuyển động
-Anh đặt một lò xo dài trên bàn. Đẩy đầu lò xo một đoạn dọc theo trục rồi thả. Vùng nén chạy về phía trước, còn mỗi vòng lò xo dịch tới rồi lui gần vị trí ban đầu. Đó là hình dung về sóng P.
-Bây giờ giữ một sợi dây căng và giật đầu dây sang bên. Đỉnh sóng chạy dọc dây, điểm được đánh dấu trên dây lại dao động ngang. Đó là quan hệ phương chuyển động của sóng S. Trong đá, lực kéo các phần tử về vị trí cũ đến từ sức kháng biến dạng cắt.
-?Tại sao P thường đến trước S?
-Với vật liệu đàn hồi đẳng hướng, sự nén dọc vừa huy động độ cứng thể tích K vừa huy động độ cứng cắt G. Biến dạng cắt thuần túy chủ yếu huy động G. Cùng khối lượng riêng ρ, anh so hai căn thức dưới đây.
-=V_P=\sqrt{\frac{K+4G/3}{\rho}},\qquad V_S=\sqrt{\frac{G}{\rho}}
-K và G dương nên Vp lớn hơn Vs. Chất lỏng lý tưởng không có độ cứng cắt tĩnh, vì thế không mang được sóng S dạng khối như đá. Đất bão hòa vẫn có bộ khung hạt chịu cắt, nên vẫn có thể truyền sóng S.
-## Đồng hồ ở trạm cho biết khoảng cách thế nào?
-Sóng P đến ở giây 3,2 và S ở giây 6,2. Ta không biết đồng hồ tại nguồn chỉ mấy giờ khi vỡ bắt đầu. Gọi thời điểm đó là t₀. Với cùng chiều dài đường đi R trong môi trường đồng nhất, thời điểm đến bằng thời điểm xuất phát cộng thời gian truyền.
-=t_P=t_0+\frac{R}{V_P},\qquad t_S=t_0+\frac{R}{V_S}
-Trừ phương trình thứ nhất khỏi phương trình thứ hai, t₀ biến mất. Đây là lý do ta đo khoảng cách giữa hai lần sóng đến ngay trên cùng bản ghi.
-=R=\frac{t_S-t_P}{1/V_S-1/V_P}
-Với Vs = 3,5 và Vp = 6 km/s, chênh thời gian để đi mỗi kilômét là 0,11905 s. Chênh 3 giây ứng với 3/0,11905 ≈ 25,2 km. Khoảng cách này chưa chỉ cho anh nguồn nằm ở hướng nào.
-## Sóng đến lớp khác thì đổi hướng hay đổi tần số?
-Để hai bên biên luôn khớp chuyển động, nhịp dao động phải giống nhau. Khi vận tốc thay đổi, bước sóng λ = V/f thay đổi. Với tia tới xiên, các điểm cùng pha dọc theo mặt tiếp xúc phải tiếp tục gặp nhau. Điều kiện đó cho sin i/V₁ = sin r/V₂, với góc đo từ pháp tuyến.
-@
->Nếu một sóng S tần số 5 Hz vào lớp có Vs = 250 m/s, hai đỉnh liên tiếp cách nhau bao xa?|Một chu kỳ kéo dài 1/5 = 0,2 s. Sóng đi được 250 × 0,2 = 50 m trong thời gian đó. Hạt đất không đi 50 m.
-Sóng Love làm hạt dao động ngang vuông góc hướng truyền dọc mặt đất. Sóng Rayleigh thường tạo quỹ đạo elip trong mặt phẳng đứng chứa hướng truyền. Gặp một bản ghi mạnh ở bề mặt, anh còn phải xem những sóng nào đã góp mặt. Bài 05 sẽ tách quy mô nguồn ra khỏi mức rung ở nơi quan sát.`,
-String.raw`Bây giờ ta quay lại thông báo đầu tiên, trận động đất Mw 6,25. Anh đứng trên đá, một người khác đứng trên lớp trầm tích mềm. Hai người có thể cảm nhận rất khác nhau. Vậy khi thuật lại trận động đất, ai đúng?
-## Một con số cho nguồn, nhiều mức rung tại các địa điểm
-**Magnitude** mô tả quy mô nguồn. **Intensity** mô tả mức rung và tác động quan sát được tại một địa điểm, chẳng hạn theo thang Mercalli cải biên. Hai người đang mô tả hai vị trí khác nhau nên cả hai có thể cùng đúng. Gia tốc đỉnh đo bằng máy lại là một đại lượng vật lý khác.
-?Muốn đo quy mô nguồn bằng cơ học, ta cần những gì?
-Anh hình dung một vết trượt nhỏ trên khe đá và một đứt gãy dài hàng chục kilômét. Cùng trượt 0,5 m nhưng diện tích tham gia khác hẳn. Cùng diện tích và độ trượt, làm biến dạng một khối đá cứng hơn cũng đòi hỏi mức tác động lớn hơn. Ba yếu tố ấy xuất hiện trong định nghĩa mô men địa chấn vô hướng.
-=M_0=\int_A G\,D\,dA\simeq G A\bar D
-Phép nhân bên phải dùng độ cứng đại diện G và độ trượt trung bình trên diện tích vỡ A. Nếu chia mặt vỡ thành nhiều ô, mỗi ô đóng góp GᵢDᵢAᵢ. Đơn vị Pa × m² × m cho N·m. Dù có cùng thứ nguyên với joule, M₀ đo quy mô nguồn trượt. Chỉ một phần năng lượng giải phóng được bức xạ thành sóng.
-## Tự tính lại 6,25
-Mặt vỡ dài 20 km, rộng 10 km. Đổi sang mét trước khi nhân, anh được A = 20.000 × 10.000 = 2 × 10⁸ m². Lấy G = 30 GPa = 30 × 10⁹ Pa và độ trượt trung bình 0,5 m.
-=M_0=30\times10^9\times2\times10^8\times0{,}5=3\times10^{18}\ \mathrm{N\,m}
-Mô men có thể chênh nhau rất nhiều bậc. Thang Mw dùng logarit để biểu diễn gọn và được hiệu chỉnh để gần các thang độ lớn quen dùng trong khoảng chúng phù hợp. Với M₀ nhập bằng N·m, dùng quy ước sau.
-=M_w=\frac{2}{3}(\log_{10} M_0-9{,}1)
-Vì 10 mũ 18 bằng 10¹⁸, log₁₀(3 × 10¹⁸) bằng log₁₀3 + 18 ≈ 18,477. Trừ 9,1 rồi nhân 2/3, anh được 6,251, làm tròn thành 6,25. Hằng số 9,1 gắn với quy ước đơn vị.
-## Tăng một đơn vị thì lớn hơn bao nhiêu lần?
-Dùng quan hệ kinh nghiệm log₁₀E ≈ 1,5Mw + 4,8 với E tính bằng J. Khi trừ biểu thức của hai trận, 4,8 triệt tiêu. Tăng một đơn vị Mw tức tăng logarit năng lượng khoảng 1,5. Lấy 10 mũ 1,5 được khoảng 31,6.
-@
->Vậy PGA tại chân đập cũng tăng 31,6 lần khi Mw tăng từ 6,25 lên 7,25?|Không thể suy ra như vậy. Đây là tỷ số năng lượng ước tính tại nguồn. Gia tốc tại trạm còn phụ thuộc đặc trưng vỡ, đường truyền, tần số và địa tầng.
-Đến đây anh đã đi từ chuyển động mảng đến sóng ở trạm. Học phần 02 bắt đầu ngay tại chỗ máy đo đặt trên nền. Ta sẽ đọc từng đại lượng mà máy và phép xử lý bản ghi có thể cho biết.`,
-String.raw`Anh vừa nhận một tệp gia tốc có hàng nghìn dòng, trong khi trang đầu báo cáo chỉ ghi PGA = 0,33 g. Để hiểu con số ấy, mình bắt đầu từ một điểm sơn trên mặt đất.
-## Nhìn cùng một điểm theo ba cách
-Tại mỗi thời điểm, vị trí điểm sơn so với lúc ban đầu là chuyển vị d. Điểm đó đổi vị trí nhanh hay chậm là vận tốc v. Vận tốc đổi nhanh hay chậm là gia tốc a. Nếu ngồi trong xe chạy thẳng đều anh vẫn đang dịch chuyển, nhưng chỉ khi xe đổi vận tốc anh mới cảm thấy bị giật.
-=v(t)=\frac{\mathrm{d}\,d(t)}{\mathrm{d}t},\qquad a(t)=\frac{dv(t)}{dt}
-Máy gia tốc cho ta đại lượng cuối. Đi ngược lại, cộng các diện tích aΔt có dấu để có thay đổi vận tốc, rồi cộng vΔt để có thay đổi chuyển vị. Cả hai phép cộng cần điều kiện ban đầu và đường nền đáng tin cậy.
-~
-?Tại sao phải giữ dấu âm nếu cuối cùng chỉ lấy đỉnh?
-Một đoạn tăng vận tốc và một đoạn hãm có thể triệt tiêu nhau. Nếu lấy trị tuyệt đối trước khi tích phân, cả hai đều làm tổng tăng. Anh sẽ tính ra một đại lượng tích lũy khác. Ta chỉ lấy trị tuyệt đối để tìm độ lớn của đỉnh trong từng lịch sử đã xử lý.
-=\mathrm{PGA}=\max|a|,\quad\mathrm{PGV}=\max|v|,\quad\mathrm{PGD}=\max|d|
-## Hai nền cùng rung 0,20 g có di chuyển xa bằng nhau?
-Tưởng tượng điểm sơn dao động qua lại theo d = D sin(ωt). Đạo hàm một lần cho v = ωD cos(ωt). Đạo hàm lần nữa cho a = −ω²D sin(ωt). Khi điểm sơn ở xa nhất, vận tốc tức thời bằng 0 và gia tốc hướng về giữa. Đỉnh vận tốc lại xuất hiện khi điểm đi qua giữa.
-=\mathrm{PGV}=\frac{\mathrm{PGA}}{2\pi f},\qquad \mathrm{PGD}=\frac{\mathrm{PGA}}{(2\pi f)^2}
-Ta vừa suy ra hai phép chia này cho một dao động điều hòa thuần túy. Đổi 0,20 g thành 1,962 m/s² rồi thử hai tần số.
-|Đại lượng|2 Hz|5 Hz
-|Tốc độ góc|12,57 rad/s|31,42 rad/s
-|Đỉnh vận tốc|0,156 m/s|0,0625 m/s
-|Đỉnh chuyển vị|12,4 mm|1,99 mm
-@
-?Tại sao chuyển động chậm hơn lại đi xa hơn?
-Ở cùng biên độ gia tốc, mỗi nửa chu kỳ chậm cho gia tốc cùng chiều tác dụng lâu hơn. Vận tốc có thêm thời gian để thay đổi, chuyển vị lại có thêm thời gian để tích lũy. Đó là lý do tần số xuất hiện hai lần ở mẫu số của PGD.
->Biết PGA = 0,33 g của một bản ghi động đất thật, anh tìm ngay được PGD không?|Anh còn thiếu các thành phần tần số, pha, điều kiện đầu và cách xử lý dải tần thấp. Không thể chọn tùy ý một f rồi dùng công thức điều hòa cho toàn bản ghi.
-Con số 0,33 g ở Bài 01 giúp ta tính lực trong một giả thiết rất cụ thể. Muốn hiểu một nền hoặc một thân đập nhạy với phần nào của bản ghi, Bài 07 sẽ đưa ta từ trục thời gian sang trục tần số.`,
-String.raw`Ở Bài 06, ta chủ động chọn 2 Hz và 5 Hz. Nhưng với một đường gia tốc ngoằn ngoèo do máy đo trả về, lấy đâu ra tần số để dùng?
-## Đếm nhịp trước khi đọc phổ
-Một dao động đi từ vị trí giữa sang phải, quay sang trái và trở về giữa theo đúng chiều khởi đầu là một chu kỳ. Nếu làm được hai lần trong một giây thì f = 2 Hz, mỗi lần dài T = 0,5 s. Vậy T = 1/f.
-Bây giờ cộng các sóng 2, 7 và 12 Hz. Có lúc cả ba cùng dương, có lúc một sóng kéo xuống khi hai sóng kia kéo lên. Khoảng cách giữa hai đỉnh sát nhau của đường tổng không còn đại diện ổn định cho một chu kỳ.
-Để quan sát từng vạch rõ hơn, hình dưới chỉ giữ hai thành phần. Anh giữ một nhịp ở 2 Hz và thay đổi nhịp còn lại.
-@
-?Vì sao có thể tách riêng một nhịp đang bị các nhịp khác che khuất?
-Anh thử nhân tín hiệu với một sóng chuẩn rồi cộng suốt khoảng quan sát. Nếu hai sóng giống nhau và cùng pha, các tích đều không âm. Với hai nhịp khác nhau trên đúng các ô Fourier, phần dương và âm triệt tiêu khi cộng đủ khoảng. Dùng cả sin và cos để không bỏ sót một nhịp chỉ vì nó lệch pha. Bài 19 sẽ làm phép cộng này bằng tay.
-## Từ một tệp dữ liệu đến đúng ô trên phổ
-Tệp có 4.000 mẫu cách nhau 0,01 s. Mỗi giây có 100 mẫu. Với cửa sổ DFT dài NΔt = 40 s, nhịp chậm nhất hoàn thành đúng một chu kỳ trên cửa sổ là 1/40 = 0,025 Hz. Hoàn thành k chu kỳ thì tần số bằng k lần con số này.
-=f_s=\frac{1}{\Delta t},\qquad f_k=\frac{k}{N\Delta t}
-Nếu đỉnh phổ ở 1,25 Hz thì k = 1,25/0,025 = 50, tính từ ô 0. Giới hạn Nyquist là 50 Hz. Hai số 50 có ý nghĩa khác nhau, một bên là chỉ số ô, một bên có đơn vị Hz.
-## Tại sao kỹ sư địa kỹ thuật quan tâm đến đỉnh này?
-Giả sử lớp đất dày 40 m, Vs = 200 m/s, nằm trên đá rất cứng. Ở dạng dao động cơ bản, đáy gần đứng yên còn mặt tự do chuyển động mạnh. Từ nút đến bụng của sóng đứng là một phần tư bước sóng. Do đó λ ≈ 4H.
-=f_0\simeq\frac{V_s}{4H}=\frac{200}{4\times40}=1{,}25\ \mathrm{Hz}
->Hai giá trị cùng bằng 1,25 Hz, đã biết hệ số khuếch đại chưa?|Đây là dải cần kiểm tra. Mức tăng còn phụ thuộc độ tương phản trở kháng, cản, thời lượng kích thích và biến dạng. Muốn định lượng phải tính đáp ứng nền.
-Ta đã biết bản ghi có nhịp nào. Bài 08 sẽ hỏi nhịp đó tồn tại bao lâu và nền đã thực sự chịu bao nhiêu lần đổi chiều tải.`,
-String.raw`Anh nhìn một tệp dài 40 giây. Mấy giây đầu gần như yên tĩnh, sau đó rung mạnh hai đợt, cuối tệp chỉ còn dao động nhỏ. Nếu đưa mẫu quặng đuôi vào máy thí nghiệm, anh có cho máy rung đều suốt 40 giây không?
-## Cùng một bản ghi, vì sao có đến mấy loại thời lượng?
-Lấy bút kẻ hai đường ngang tại +0,05 g và −0,05 g. Giả sử độ lớn gia tốc vượt ngưỡng từ giây 2 đến 5 và từ giây 9 đến 11. Có một khoảng yên dài 4 giây ở giữa.
-**Bracketed duration** đo từ lần đầu vượt đến lần cuối rời ngưỡng. Anh bấm đồng hồ ở giây 2 và tắt ở giây 11. Kết quả là 9 giây, bao gồm cả lúc nghỉ.
-**Uniform duration** chỉ chạy đồng hồ khi độ lớn gia tốc vượt ngưỡng. Lúc này kết quả là (5 − 2) + (11 − 9) = 5 giây. Hai người bấm được hai kết quả vì họ đang đo hai đặc trưng khác nhau.
-?Có cách nào để chính bản ghi cho biết phần rung đáng kể tập trung ở đâu?
-## Tích lũy từng chút một
-Chia bản ghi thành những khoảng Δt ngắn. Mỗi khoảng đóng góp a²Δt. Bình phương giúp hai nhịp trái dấu cùng được tính và làm nhịp lớn có trọng số cao hơn. Đem tổng cộng dồn đến thời điểm t chia cho tổng cả bản ghi có rung, ta được tỷ phần tích lũy.
-=F(t)=\frac{\int_0^t a^2(s)\,ds}{\int_0^{t_{\mathrm{end}}} a^2(s)\,ds}
-Hệ số π/(2g) trong cường độ Arias xuất hiện ở cả tử và mẫu nên triệt tiêu. Đường này đi từ 0 lên 1. Đoạn gần ngang báo rằng khoảng đó đóng góp rất ít. Đoạn dốc là lúc tích lũy nhanh.
-Nếu đường lần lượt cắt 5%, 75% và 95% ở giây 2,4, 8,6 và 10,8 thì lấy thời điểm sau trừ thời điểm trước.
-=D_{5\text{–}75}=8{,}6-2{,}4=6{,}2\ \mathrm{s}
-=D_{5\text{–}95}=10{,}8-2{,}4=8{,}4\ \mathrm{s}
-Trong thí nghiệm tương tác bên dưới, anh kéo dài riêng khoảng nghỉ. Quan sát xem đồng hồ thời lượng và tổng đóng góp của hai cụm rung có thay đổi giống nhau không.
-@
-## Từ thời gian sang số chu kỳ thí nghiệm
-Sóng đều có thể đếm N = fD. Với ứng suất bất quy tắc, tám chu kỳ biên độ nhỏ thường không gây cùng mức biến đổi vật liệu như tám chu kỳ lớn. Ta cần định nghĩa mức gây tác dụng tương đương.
-Giả sử với cùng tiêu chí biến dạng, số chu kỳ đến giới hạn tỷ lệ nghịch với τ mũ m. Một chu kỳ ở nửa biên độ tham chiếu khi đó tiêu hao phần khả năng chịu tải bằng (1/2) mũ m lần một chu kỳ tham chiếu, nếu ta chấp nhận cộng tổn thương tuyến tính.
-=N_{\mathrm{eq}}=\sum_i n_i\left(\frac{|\tau_i|}{\tau_{\mathrm{ref}}}\right)^m
->Với 4 chu kỳ 40 kPa và 8 chu kỳ 20 kPa, chọn 40 kPa làm chuẩn và m = 2 thì đặt bao nhiêu chu kỳ tương đương?|Bốn chu kỳ lớn giữ nguyên. Mỗi chu kỳ nhỏ chỉ góp 0,25 chu kỳ chuẩn. Tổng là 4 + 8 × 0,25 = 6. Số chu kỳ quan sát vẫn là 12.
-Khi xét TSF, ta cần lịch sử ứng suất ở lớp quan tâm và đường sức kháng phù hợp. Một D5–95 của gia tốc bề mặt chưa thay thế được hai dữ liệu đó. Bài 09 sẽ trở lại phần tử số mà ta vừa dùng.`,
-String.raw`Bài trước ta chia tổng tích lũy ở từng thời điểm cho giá trị cuối. Nếu nhân toàn bộ gia tốc lên hai lần, cả tử và mẫu cùng tăng bốn lần. Đường phần trăm vẫn y hệt. Vậy làm sao phân biệt hai bản ghi này?
-## Một xung dương rồi một xung âm
-Giả sử gia tốc bằng +0,10 g trong nửa giây, tiếp theo là −0,10 g trong nửa giây. Giây thứ hai cũng gồm hai nửa trái dấu nhưng biên độ chỉ 0,02 g.
-Lấy diện tích có dấu, vận tốc cuối trở về giá trị đầu. Dù vậy đất đã phải chịu tải và đổi chiều. Muốn giữ lại tác dụng của cả hai phía, ta có thể cộng trị tuyệt đối hoặc cộng bình phương.
-=\mathrm{CAV}=\int_0^{t_f}|a|\,dt,\qquad I_A=\frac{\pi}{2g}\int_0^{t_f}a^2\,dt
-**CAV** đo tổng mức thay đổi vận tốc theo trị tuyệt đối. **Cường độ Arias** đặt trọng số lớn hơn vào phần gia tốc cao. Hệ số π/(2g) thuộc định nghĩa Arias liên hệ với phổ năng lượng của họ dao động tử lý tưởng. Kiểm tra thứ nguyên cho thấy cả hai đều có đơn vị m/s nếu nhập SI.
-## Cộng từng giây rồi mới so sánh
-|Khoảng|Đóng góp CAV|Tích phân bình phương của a/g
-|Giây đầu|2 × 0,10 × 0,5 = 0,10 g·s|0,0100 s
-|Giây sau|2 × 0,02 × 0,5 = 0,02 g·s|0,0004 s
-CAV bằng 0,12 g·s, tức 1,1772 m/s. Với IA, gia tốc trong bảng đã chia cho g. Muốn khôi phục a² phải nhân g². Một thừa số g triệt tiêu với mẫu của định nghĩa.
-=I_A=\frac{\pi\times9{,}81}{2}(0{,}0100+0{,}0004)\simeq0{,}1603\ \mathrm{m/s}
-?CAV chuẩn hóa có phải cứ cắt bỏ từng điểm dưới 0,025 g?
-Theo quy ước cửa sổ một giây đang dùng, ta xét đỉnh tuyệt đối trong cả cửa sổ. Nếu đạt ngưỡng 0,025 g thì cộng toàn bộ diện tích trị tuyệt đối của cửa sổ ấy, kể cả đoạn nhỏ. Giây sau có đỉnh 0,02 g nên bị bỏ. Kết quả là 0,10 g·s.
-@
->Nhân đôi gia tốc, CAV chuẩn hóa có bằng 0,20 g·s không?|Đỉnh giây thứ hai nay là 0,04 g và vượt ngưỡng. Cả hai giây cùng được giữ, nên kết quả bằng 0,24 g·s. CAV thường tăng hai lần còn IA tăng bốn lần lên khoảng 0,641 m/s.
-## Có thể dùng IA như năng lượng tiêu tán trong mẫu đất không?
-Muốn biết một mét khối đất đã tiêu tán bao nhiêu năng lượng, ta phải đo công của ứng suất theo biến dạng. Với một vòng kín, lấy độ lớn diện tích vòng trễ. Còn Specific Energy Density theo quy ước xử lý bản ghi ở đây là tích phân bình phương vận tốc.
-=\Delta W=\left|\oint\tau\,d\gamma\right|,\qquad \mathrm{SED}=\int v^2\,dt
-Đại lượng đầu có đơn vị J/m³, đại lượng sau có đơn vị m²/s. Đánh giá hóa lỏng theo năng lượng cần hiệu chỉnh nhu cầu và sức kháng về cùng định nghĩa, trạng thái và điều kiện ứng suất. Với trượt Newmark, thứ tự và dấu của các xung khi vượt gia tốc chảy còn quyết định thời gian khối tiếp tục trượt. Hai giá trị IA giống nhau vẫn có thể cho chuyển vị dư khác nhau.
-Để tin được các phép tích phân đó, ở Bài 10 ta sẽ kiểm tra ảnh hưởng của một sai lệch rất nhỏ trong kênh đo.`,
-String.raw`Anh mở bản ghi và thấy gia tốc gần như quay về 0 sau khi hết rung. Nhưng khi tích phân, đường chuyển vị vẫn chạy xa dần. Có nên kết luận nền đã trượt vĩnh viễn?
-## Một sai lệch nhỏ biến thành chuyển vị lớn
-Giả sử máy cộng thêm một số b = 0,002 m/s² ở mọi thời điểm. Để nhìn riêng ảnh hưởng này, ta tạm bỏ phần rung thật và đặt sai số vận tốc, chuyển vị ban đầu bằng 0.
-=\Delta v(t)=\int_0^t b\,ds=bt
-=\Delta d(t)=\int_0^t bs\,ds=\frac{1}{2}bt^2
-Sau 40 giây, sai số vận tốc là 0,08 m/s. Đồ thị sai số vận tốc là đường thẳng đi từ 0 lên 0,08. Diện tích tam giác bên dưới bằng 40 × 0,08/2 = 1,6 m. Không hề cần một khối đất trượt 1,6 m để tạo ra hình dạng ấy trên màn hình.
-~
-## Bắt đầu sửa ở đâu?
-Trước tiên giữ nguyên tệp gốc. Đọc đơn vị, hướng cảm biến, khoảng lấy mẫu, điểm đứt đoạn và giới hạn thang đo. Nếu có khoảng yên trước rung, xem trung bình đoạn đó có khác 0 ổn định không. Trừ một hằng số chỉ sửa được sai lệch gần hằng.
-Nếu đường nền có xu thế, thử khớp một đường thẳng hoặc một mô hình từng đoạn có lý do vật lý. Mỗi lần sửa, tích phân lại và so cả ba đường. Ép chuyển vị cuối về 0 một cách máy móc có thể xóa mất chuyển vị kiến tạo thật.
-?Vì sao lọc thông cao lại xử lý được một phần trôi?
-Đường trôi biến đổi chậm nên tập trung ở tần số thấp. Lọc thông cao làm yếu phần này. Lọc thông thấp làm yếu phần rất nhanh, còn lọc thông dải giữ vùng giữa. Với Butterworth thông cao bậc n, biên độ một lượt tại f > 0 có dạng
-=|H(f)|=\frac{1}{\sqrt{1+(f_c/f)^{2n}}}
-Đặt f = fc, anh được 1/√2 ≈ 0,707. Như vậy tần số cắt vẫn còn tín hiệu. Khi lọc xuôi rồi ngược cùng bộ lọc thực, trễ pha được khử trong phần ổn định, nhưng biên độ tổng thành |H|². Ngay tại fc ban đầu chỉ còn 0,5. Cần kiểm tra hai đầu bản ghi và phần đệm.
-@
-## Đưa bản ghi về mức cần phân tích
-Sau khi xử lý, giả sử PSA ở 0,8 s là 0,32 g trong khi mục tiêu là 0,48 g. Với dao động tử tuyến tính, nhân mọi mẫu với s sẽ nhân cả đáp ứng với s. Vì vậy s = 0,48/0,32 = 1,50.
->Trước khi nhân, PGA là 0,20 g và IA là 0,40 m/s. Sau khi nhân thì sao?|PGA = 1,5 × 0,20 = 0,30 g. IA chứa bình phương gia tốc nên bằng 1,5² × 0,40 = 0,90 m/s. D5–95 theo Arias không đổi nếu chỉ nhân cùng một hệ số.
-Khớp một tung độ vẫn có thể lệch cả dải còn lại. Spectral matching điều chỉnh dạng tín hiệu để tiến gần phổ mục tiêu ở nhiều chu kỳ. Khi đó phải kiểm lại pha, xung vận tốc, thời lượng, cường độ và dải đáng tin cậy. Nhưng ai quyết định phổ mục tiêu? Học phần 03 sẽ lần lượt xây dựng nó từ các nguồn động đất.`,
-String.raw`Giả sử anh được giao chọn chuyển động nền cho một bờ mỏ và một TSF nằm gần nhau. Mở bản đồ ra, anh thấy một đường đứt gãy chạy sát mỏ và một vùng xa hơn có rất nhiều chấm động đất. Anh sẽ đưa cái nào vào mô hình?
-## Trước khi gán độ lớn, hãy xác định cái gì có thể vỡ
-Một đường trên bản đồ chỉ cho anh hình chiếu của một phần cấu trúc. Cần tìm thêm góc dốc, chiều sâu đỉnh và đáy, dấu hiệu dịch chuyển trẻ, cơ chế trượt và quan hệ với các đoạn lân cận. Khi hình học đủ rõ, ta có thể mô hình hóa mặt đứt gãy hữu hạn.
-Nếu có động đất nhưng chưa xác định chắc từng mặt phát sinh, mô hình vùng nguồn hoặc nguồn phân bố giúp giữ lại đóng góp của phần hoạt động đó. Cần kiểm tra một nhóm động đất có bị tính hai lần trong nguồn đứt gãy và nguồn nền hay không.
-~
-?Sao không lấy thẳng số chấm trên bản đồ chia cho số năm?
-Một mạng trạm mới lắp có thể phát hiện nhiều trận nhỏ hơn trước. Mức tăng số chấm khi đó có thể do thiết bị. Ta kiểm tra trùng lặp, quy đổi độ lớn về thang tương thích, đánh giá độ đầy đủ theo khoảng thời gian và chọn cách xử lý tiền chấn, dư chấn phù hợp mô hình phát sinh.
-## Đọc một phương trình Gutenberg–Richter
-Gọi ν(M ≥ m) là số trận trung bình mỗi năm trong vùng đạt ít nhất độ lớn m. Thực nghiệm cho thấy trong một khoảng độ lớn đủ dữ liệu, logarit cơ số 10 của số này thường xấp xỉ một đường thẳng dốc xuống.
-=\log_{10}\nu(M\geq m)=a-bm
-Với a = 4 và b = 1, tại m = 5 ta được 4 − 5 = −1, nghĩa là 10⁻¹ = 0,1 trận/năm. Tại m = 6, kết quả còn 0,01 trận/năm. Hệ số b quyết định số trận giảm nhanh thế nào khi nâng ngưỡng.
-@
-## Vì sao một nơi có thể vừa có con số 100 năm vừa có 500 năm?
-Nghịch đảo 0,01 cho 100 năm giữa các trận M ≥ 6 tính trung bình trên cả vùng. Còn ở Bài 02, riêng một đoạn đứt gãy cần 1.000 mm chia 2 mm/năm, tức 500 năm, để tích đủ một mét thiếu hụt trượt. Hai phép tính đang đếm hai tập sự kiện khác nhau.
-?Khoảng cách tới cùng một nguồn có thể có mấy giá trị?
-Anh nối trạm tới chấn tiêu để có Rhyp. Tìm đoạn ngắn nhất trong không gian từ trạm tới mặt vỡ để có Rrup. Chiếu mặt vỡ xuống mặt ngang rồi đo khoảng cách ngang ngắn nhất từ trạm tới vùng chiếu để có Rjb. Một trạm nằm ngay trên một mặt vỡ chôn sâu có thể có Rjb = 0 trong khi Rrup vẫn dương.
->Trận lớn nhất từng ghi có đương nhiên là Mmax không?|Danh mục có thể ngắn hơn thời gian lặp của các sự kiện lớn. Cần kết hợp kích thước đoạn có khả năng vỡ, địa chất, trượt dài hạn và các quan hệ thực nghiệm, đồng thời giữ các phương án có cơ sở.
-Ở Bài 12, ta tạm chọn được một kịch bản nguồn và khoảng cách. Bước tiếp theo là tính phân bố rung động ở đúng nơi đặt công trình.`,
-String.raw`Hai trận có cùng độ lớn và cùng khoảng cách đến trạm có cho hai gia tốc đồ giống hệt nhau không? Anh thử thay hướng lan vết vỡ, đường đi qua đá nứt nẻ, hoặc thay lớp đất dưới trạm. Chỉ cần một yếu tố thay đổi, kết quả có thể đã khác.
-## Vì sao các mô hình dự báo hay có logarit?
-Hãy thử dựng một mô hình đơn giản cho biên độ sóng. Nguồn phát ra biên độ ban đầu. Sóng lan ra diện tích lớn dần nên biên độ giảm. Ma sát trong vật liệu làm tiêu tán thêm năng lượng. Gần trạm, địa tầng lại biến đổi biên độ theo tần số.
-Trong một dải tần hẹp, nếu xem các tác động ấy như các hệ số nhân, ta có thể viết dạng minh họa với khoảng cách hiệu dụng R* đã chuẩn hóa về đơn vị tham chiếu.
-=Y=S(M)\,(R^*)^{-n}\,e^{-kR^*}\,F_{\mathrm{site}}
-Lấy logarit biến phép nhân thành phép cộng. Hạng −n ln R* biểu diễn lan truyền hình học, hạng −kR* mô tả suy giảm do môi trường. Dùng khoảng cách hiệu dụng như √(R² + h²) trong cùng hệ đơn vị có thể ngăn giá trị tăng vô hạn khi R tiến tới 0.
-Đây là cách hiểu cấu trúc mô hình. Các hệ số và tương tác thật phải hồi quy từ dữ liệu. Trong NGA-West2, các mô hình còn có thể sử dụng kiểu đứt gãy, vị trí phía cánh treo, Vs30, độ sâu bồn trầm tích và phản ứng phi tuyến ở trạm. Đọc đúng định nghĩa khoảng cách của từng mô hình trước khi nhập.
-## Từ trung vị 0,20 g ra 0,33 g
-Giả sử GMM cho trung vị PGA là 0,20 g. Độ lệch giữa các trận có độ lệch chuẩn τ = 0,30. Phần còn lại giữa các bản ghi trong cùng một trận có φ = 0,40. Khi coi hai phần độc lập, ta cộng phương sai.
-=\sigma=\sqrt{\tau^2+\phi^2}=\sqrt{0{,}09+0{,}16}=0{,}50
-Nếu ln Y có phân bố chuẩn, ε cho biết ta cách trung tâm bao nhiêu độ lệch chuẩn trong miền logarit. Lấy hàm mũ để trở về gia tốc.
-=Y_\varepsilon=Y_{\mathrm{med}}\exp(\varepsilon\sigma)
-Với ε = 0, kết quả vẫn là 0,20 g. Với ε = 1, nhân 0,20 với e mũ 0,50 được 0,330 g, gần phân vị 84. Con số này đến từ một phân bố giả định, độc lập với ví dụ máy đo ở Bài 01.
-@
-?Nếu cần gia tốc phổ ở 0,8 giây thì dùng lại hệ số của PGA được không?
-Giả sử tại chu kỳ ấy trung vị bằng 0,45 g và σ = 0,60. Phải dùng 0,45 × exp(0,60) ≈ 0,820 g khi ε = 1. Cả trung vị và độ phân tán đều có thể thay đổi theo chu kỳ.
->Đo được 0,30 g trong ví dụ PGA, ε bằng bao nhiêu?|Chia 0,30 cho 0,20 rồi lấy ln để tìm độ lệch trong miền log. Chia tiếp cho 0,50 được ε ≈ 0,81.
-Khi xem xét áp dụng tại Việt Nam, anh cần đối chiếu môi trường kiến tạo, miền dữ liệu và các bản ghi khu vực. Bài 13 dùng cùng nguyên tắc dự báo cho nhiều kịch bản để tìm nguồn chi phối.`,
-String.raw`Một đứt gãy ở gần mỏ chỉ tạo được trận vừa. Ở xa hơn có một đứt gãy tạo được trận lớn. Nếu phải chọn một kịch bản kiểm tra, anh nghiêng về nguồn gần nhất hay trận lớn nhất?
-## Đặt các nguồn lên cùng một cơ sở so sánh
-Trong DSHA, trước hết ta xác định các nguồn có thể ảnh hưởng đến vị trí. Với từng nguồn, xây dựng kịch bản vỡ khả tín, xác định độ lớn và khoảng cách tương ứng. Một mặt vỡ đủ dài để tạo trận lớn phải đặt được trên chính nguồn ấy. Sau đó dùng mô hình phù hợp để tính rung tại cùng một điều kiện nền và cùng phân vị.
-Ta thử lại bài ba nguồn. Để anh có thể bấm máy kiểm tra từng bước, dùng quan hệ lịch sử của Cornell và cộng sự (1979) trong ví dụ giáo khoa. Ở đây nhập R bằng km, giá trị A theo Gal, tức cm/s². Quan hệ này dùng để học trình tự tính, không dùng làm mô hình thiết kế cho mỏ.
-=\ln A=6{,}74+0{,}859M-1{,}80\ln(R+25)
-## Tính trọn một dòng trước khi lập bảng
-Với nguồn 2, thay M = 7,7 và R = 25 km. Số 25 nằm sẵn trong ngoặc là hệ số của mô hình. Cộng khoảng cách vào, ta có 50. Dùng phím ln cho 50 được 3,9120.
-=\ln A_2=6{,}74+0{,}859(7{,}7)-1{,}80\ln50
-Kết quả 6,31266 vẫn là logarit. Lấy hàm mũ mới được 551,51 cm/s². Vì g ≈ 981 cm/s² nên chia cho 981 để có 0,562 g. Lặp hai phép đổi ấy cho từng nguồn.
-|Nguồn|M|R (km)|A (Gal)|PGA
-|1|7,3|23,7|410,13|0,418 g
-|2|7,7|25,0|551,51|0,562 g
-|3|5,0|60,0|20,87|0,021 g
-?Vì sao nguồn 2 xa hơn nguồn 1 mà vẫn chi phối?
-Thử trừ hai phương trình ln A. Tăng độ lớn 0,4 làm tăng 0,859 × 0,4 ≈ 0,344. Đi xa thêm làm mất 1,8 ln(50/48,7) ≈ 0,047. Số tăng vượt số giảm, nên kết quả của nguồn 2 lớn hơn.
->Nếu một hình ghi R = 26,91 km còn bảng dùng 25 km, ảnh hưởng thế nào?|Giữ nguyên M = 7,7 và thay 26,91 vào đúng công thức thì được gần 0,526 g. Chênh lệch này vượt sai số làm tròn thông thường. Cần kiểm tra định nghĩa khoảng cách và hình học nguồn trước khi chọn giá trị.
-## Nguồn chi phối PGA có chi phối cả phổ không?
-Xét tiếp hai phổ A và B độc lập với bảng Cornell. Anh đọc dọc theo từng chu kỳ. Tại 0,2 s chọn số lớn hơn giữa 0,65 và 0,42 g. Tại 1 s chọn giữa 0,22 và 0,36 g. Nguồn chi phối đã đổi từ A sang B.
-@
-Đường bao ghép các tung độ lớn nhất. Nó có thể không thuộc một trận duy nhất. Nếu cần phân vị 84, tính phân vị cho từng nguồn ở từng chu kỳ rồi mới lấy bao. Một kịch bản MCE cũng cần cơ sở xác định nguồn và mức rung phù hợp tiêu chí dự án.
-!DSHA trả lời nền có thể rung thế nào nếu kịch bản xảy ra. Để biết mức ấy có thể bị vượt thường xuyên đến đâu, ta cần đưa tần suất xảy ra vào phép tính ở Bài 14.`,
-String.raw`Ở Bài 13, anh giữ lại nguồn cho PGA lớn nhất. Bây giờ tôi đổi câu hỏi. Trong 50 năm tới, khả năng PGA tại vị trí này vượt 0,25 g ít nhất một lần là bao nhiêu? Nếu bỏ các trận nhỏ hơn nhưng xuất hiện thường xuyên, mình có thể mất một phần lớn câu trả lời.
-## Đếm số lần vượt từ một nhóm động đất
-Hình dung anh có một bảng gồm nhiều ô. Mỗi ô chứa một khoảng độ lớn và một khoảng khoảng cách của một nguồn. Cột đầu cho số trận trung bình mỗi năm. Cột sau cho xác suất vượt 0,25 g với điều kiện đã xảy ra một trận thuộc ô đó.
-Nếu trong một thời gian dài có 100 trận thuộc nhóm A và trung bình 8 trận gây vượt, tỷ phần vượt là 0,08. Vì thế muốn tính số lần vượt mỗi năm, anh nhân số trận mỗi năm với 0,08.
-|Ô|Số trận/năm|Xác suất vượt có điều kiện|Số lần vượt/năm
-|A|0,020|0,08|0,0016
-|B|0,005|0,10|0,0005
-Cộng cột cuối, λ = 0,0021 lần/năm. Anh để ý nhóm B có xác suất vượt mỗi trận cao hơn, nhưng nhóm A gây ra khoảng 0,0016/0,0021 = 76,2% số lần vượt kỳ vọng. Lần ngược xem ô nào đóng góp bao nhiêu chính là ý tưởng của phân rã hiểm họa.
-## Phương trình dài chỉ là cách viết lại bảng
-Chia các ô nhỏ dần. Với nguồn i có suất phát sinh νᵢ, tỷ phần sự kiện rơi vào ô rất nhỏ dm dr được mô tả bởi mật độ chung của độ lớn và khoảng cách. Nhân thêm xác suất vượt ứng với ô đó. Tích phân thay cho phép cộng các ô, rồi cộng tất cả các nguồn.
-=\lambda(y)=\sum_i\nu_i\iint P(Y>y\mid m,r,i)\, f_{M,R\mid i}(m,r)\,dm\,dr
-Đó là định lý xác suất toàn phần áp dụng vào từng sự kiện, rồi quy về suất vượt trong khuôn khổ Cornell–McGuire. Nếu khoảng cách phụ thuộc kích thước vỡ, ta viết mật độ chung bằng fM(m) nhân fR(r|m). Không cần ép hai biến độc lập.
-?0,0021 có phải xác suất trong 50 năm chưa?
-## Từ số lần kỳ vọng sang xác suất ít nhất một lần
-Giả sử quá trình vượt mức là Poisson với suất không đổi. Số lần kỳ vọng trong 50 năm là λt = 0,105. Xác suất không có lần nào là exp(−0,105). Lấy 1 trừ đi xác suất ấy để giữ mọi trường hợp một lần, hai lần và nhiều hơn.
-=P(N\ge1)=1-e^{-\lambda t}=1-e^{-0{,}105}\simeq9{,}97\%
-Khoảng lặp trung bình TR = 1/0,0021 ≈ 476,2 năm. Theo chiều ngược, đặt xác suất bằng 10% trong 50 năm, lấy ln hai vế cho TR = −50/ln(0,9) ≈ 474,6 năm. Đó là nguồn gốc con số 475 năm.
-@
-## Đọc bản đồ và dựng phổ cùng mức hiểm họa
-~
-Lặp phép tính ở nhiều ngưỡng y, anh có đường cong hiểm họa. Làm riêng cho từng chu kỳ của dao động tử, kẻ cùng một mức λ và đọc ra từng giá trị gia tốc phổ tương ứng. Nối các giá trị đó ta có UHS. Mỗi chu kỳ có thể do một tổ hợp độ lớn, khoảng cách và ε khác nhau chi phối.
->UHS 475 năm có nghĩa sau một lần vượt sẽ an toàn trong 474 năm tiếp theo?|Không. Trong mô hình Poisson, suất vượt không đổi và các khoảng thời gian rời nhau độc lập. Khoảng lặp là trung bình lâu dài, không đặt khoảng nghỉ giữa các lần vượt.
-Ở Bài 15 mình sẽ tách hai quyết định thường bị gộp chung. Mức rung nào cần xét, và ở mức rung ấy công trình phải làm việc ra sao?`,
-String.raw`Anh có trong tay ba phổ ứng với khoảng lặp 475, 2.475 và 10.000 năm. Một người đề nghị lấy đường cao nhất. Trước khi chọn, anh cần hỏi công trình đang ở giai đoạn nào và sau rung nó còn phải thực hiện được chức năng gì.
-## Phân biệt mức tải và yêu cầu làm việc
-Ví dụ với một tuyến vận tải, việc phải tạm dừng để kiểm tra sau rung và việc mất khả năng tiếp cận khẩn cấp là hai hậu quả khác nhau. Với TSF, ngoài khả năng duy trì vận hành, còn có yêu cầu giữ vật liệu và kiểm soát nước sau khi rung đã dừng.
-OBE thường gắn với mục tiêu vận hành. MDE hoặc SEE có thể gắn với mức kiểm tra thiết kế hoặc đánh giá an toàn. MCE mô tả một kịch bản động đất khả tín cực đại theo định nghĩa tài liệu áp dụng. Anh cần đọc định nghĩa trong cơ sở thiết kế trước khi gán một khoảng lặp cho bất kỳ chữ viết tắt nào.
-~
-## Đọc đúng một hàng trong tiêu chí TSF
-Xét một TSF giả định đã được phân loại hậu quả High theo GISTM. Bảng 3, Phụ lục 2 của bản năm 2020 nêu xác suất vượt hằng năm 1/2.475 cho giai đoạn vận hành và đóng cửa còn chăm sóc chủ động, cùng 1/10.000 ở giai đoạn chăm sóc thụ động. Phải đọc cả chú thích của bảng và cơ sở lựa chọn dùng cho công trình.
-?Lấy 1/2.475 nhân 50 có đúng không?
-Gọi p là xác suất vượt trong một năm. Xác suất không vượt là 1 − p. Nếu các năm độc lập và cùng xác suất, muốn 50 năm đều không vượt thì nhân 50 lần số đó. Lấy biến cố bù.
-=P_{50}=1-(1-1/2475)^{50}\simeq2{,}00\%
-Nếu xuất phát bằng suất vượt 1/TR theo Poisson, dùng biểu thức mũ của Bài 14. Hai kết quả gần nhau khi xác suất năm nhỏ. Hình sau dùng cách Poisson để anh thử thay thời gian phơi lộ.
-@
-## Tại sao vẫn phải tính biến dạng sau khi đã chọn phổ?
-Giả sử cao trình đỉnh ban đầu 102,00 m và mực nước 100,00 m. Một phân tích biến dạng riêng cho độ lún dư tại vị trí xét là 0,35 m. Sau rung cao trình còn 101,65 m, trừ mực nước giả sử giữ nguyên được 1,65 m.
->Chỉ từ con số 1,65 m, có thể kết luận TSF đạt yêu cầu chưa?|Còn phải so với độ vượt cao yêu cầu, xét sóng, biến động mực nước, lún không đều, nứt, đường thấm và ổn định sau rung. Xác suất vượt tải 2% cũng không cho biết xác suất vỡ đập.
-Khi đối chiếu GISTM, ICOLD, CDA, ANCOLD và các quy định áp dụng tại Việt Nam, nên ghi riêng hệ phân loại, giai đoạn, định nghĩa tải, mục tiêu và tiêu chí chấp nhận. Không tự đồng nhất hai cấp có chữ High. Sang Học phần 04, anh sẽ thấy vì sao một phổ còn cần cả chu kỳ và tỷ số cản.`,
-String.raw`Ở Bài 01, ta đã tính 3.300 kN bằng cách giả sử toàn khối cùng gia tốc 0,33 g. Bây giờ bỏ giả thiết ấy. Nếu nền dưới chân chuyển động sang phải, phần trên có lập tức đi sang phải với đúng gia tốc đó hay không?
-## Chỉ giữ lại một chuyển động cần tìm
-Anh đặt một khối lượng m lên xe trượt và nối nó với xe bằng lò xo cùng bộ cản. Khi xe giật sang phải, khối có xu hướng giữ trạng thái cũ vì quán tính. Nhìn từ xe, anh thấy khối dịch về bên trái. Nhìn từ ngoài đường, có thể lúc đầu khối gần như chưa dịch đi.
-Gọi u_g là chuyển vị xe so với mặt đất cố định trong hình dung này, x là chuyển vị tuyệt đối của khối và u là độ lệch của khối so với xe. Anh cộng đoạn từ mốc đến xe với đoạn từ xe đến khối.
-=x=u_g+u,\qquad \ddot x=a_g+\ddot u
-Khi đã cho u_g(t), chỉ còn một tọa độ độc lập u(t) cần giải. Đó là ý nghĩa của hệ một bậc tự do (SDOF). Trên hình, anh thay pha và để ý khoảng cách giữa khối và nền.
-@
-## Lực nào thật sự kéo khối?
-Lò xo chỉ biết hai đầu nó lệch nhau bao nhiêu nên lực nó tác dụng lên khối là −ku. Bộ cản nhớt chỉ biết hai đầu đang chuyển động tương đối nhanh thế nào nên cho lực −c u̇. Hai dấu âm chỉ chiều chống lại biến dạng hoặc vận tốc tương đối.
-Định luật II Newton phải dùng gia tốc tuyệt đối. Chưa có lực ngoài nào khác tác dụng trực tiếp lên khối, nên
-=-ku-c\dot u=m(\ddot u+a_g)
-Chuyển hạng tử chứa chuyển động nền sang vế phải, ta có phương trình thường gặp nhất của học phần này.
-=m\ddot u+c\dot u+ku=-ma_g(t)
-?Tại sao lại có dấu trừ trước gia tốc nền?
-Nếu xe đột ngột tăng tốc sang phải khi lò xo đang ở chiều dài tự nhiên và vận tốc tương đối bằng 0, hai lực vừa kể đang bằng 0. Phương trình cho ü = −a_g. Cộng lại với a_g thì gia tốc tuyệt đối lúc ấy bằng 0. Đó chính là điều anh quan sát từ ngoài đường.
-## Từ cơ học đến chu kỳ riêng
-Tắt kích động, tạm bỏ cản và thử một chuyển động u = U sin(ωt). Đạo hàm hai lần cho ü = −ω²u. Thay vào phương trình còn (k − mω²)u = 0. Để khối thực sự dao động, hệ số trong ngoặc phải bằng 0.
-=\omega_n=\sqrt{k/m},\qquad T_n=\frac{2\pi}{\omega_n}
-Lấy m = 20.000 kg và k = 8 MN/m. Chia 8.000.000 cho 20.000 được 400 s⁻². Lấy căn được 20 rad/s, tương ứng 3,18 vòng mỗi giây và Tₙ ≈ 0,314 s. Nếu ξ = 0,05 thì c = 2ξmωₙ = 40.000 N·s/m.
-~
->Nếu giữ độ cứng và tăng khối lượng lên bốn lần thì chu kỳ đổi thế nào?|Tăng gấp đôi vì Tₙ tỷ lệ với căn bậc hai của khối lượng. Khối nặng hơn thay đổi vận tốc chậm hơn dưới cùng một lực kéo về.
-Với thân đập hay bờ mỏ, đây là mô hình giản lược để hiểu một dạng dao động trội. Muốn tìm chuyển động cần cả u ban đầu và u̇ ban đầu. Ta sẽ thấy rõ vai trò của hai điều kiện ấy khi kéo khối ra rồi thả ở Bài 17.`,
-String.raw`Anh kéo khối ở Bài 16 lệch khỏi vị trí cân bằng rồi buông tay. Không còn lực kích thích từ ngoài, vì sao nó vẫn chuyển động? Và nếu đã chuyển động, vì sao cuối cùng nó lại dừng?
-## Năng lượng chuyển qua lại giữa hai dạng
-Ở thời điểm vừa thả từ trạng thái nghỉ, lò xo có năng lượng ku₀²/2 và khối chưa có động năng. Khi đi qua giữa, lò xo hết biến dạng nhưng khối đã có vận tốc. Nó đi quá vị trí cân bằng rồi đổi chiều. Nếu bỏ mọi cơ chế mất năng lượng, quá trình ấy lặp lại mãi.
-Chia phương trình cho m và đặt c = 0. Ta cần một hàm mà đạo hàm hai lần bằng chính nó nhân −ωₙ². Cả sin và cos đều thỏa mãn. Để t = 0 khớp cả chuyển vị u₀ lẫn vận tốc v₀, lấy
-=u(t)=u_0\cos(\omega_n t)+\frac{v_0}{\omega_n}\sin(\omega_n t)
-Anh có thể thử ngay. Thay t = 0, phần sin biến mất. Lấy đạo hàm rồi thay t = 0, hệ số ωₙ do đạo hàm khử mẫu số và ta thu được v₀. Góc pha khi viết thành một sóng duy nhất chỉ cho biết ta bắt đầu ở đâu trên chu kỳ ấy.
-## Cản 5% nghĩa là gì?
-Đưa c trở lại, thử một nghiệm dạng exp(rt). Chia cho hàm mũ khác 0, còn mr² + cr + k = 0. Khi hai nghiệm vừa trùng nhau, biệt thức c² − 4mk bằng 0. Đây là cách xác định cản tới hạn.
-=c_{\mathrm{cr}}=2\sqrt{mk},\qquad \xi=\frac{c}{c_{\mathrm{cr}}}
-Vậy 5% có nghĩa c bằng 0,05 lần cản tới hạn. Nó không nói rằng sau mỗi vòng biên độ chỉ giảm 5%. Khi 0 < ξ < 1, hai nghiệm phức liên hợp cho một dao động với bao biên giảm theo hàm mũ.
-=\omega_d=\omega_n\sqrt{1-\xi^2},\qquad u=e^{-\xi\omega_n t}(A\cos\omega_dt+B\sin\omega_dt)
-?Cản càng lớn thì khối luôn trở về giữa càng nhanh sao?
-Khi ξ = 1, hai nghiệm trùng dẫn đến dạng (A + Bt) exp(−ωₙt). Khi ξ > 1, nghiệm là tổng hai hàm mũ thực suy giảm. Khi đã quá tới hạn, tăng cản hơn nữa có thể làm khối trở về rất chậm. Thử kéo thanh cản qua 100% và quan sát lúc thả từ nghỉ.
-@
-## Đọc cản từ hai đỉnh cùng dấu
-Trên đường đo, hai đỉnh dương cách nhau ba chu kỳ là 10 mm và 4 mm, cách nhau 1,8 s. So đỉnh cùng dấu để phần dao động lặp lại cùng pha. Chia hai giá trị sẽ khử biên độ ban đầu. Lấy ln để đưa số chu kỳ từ số mũ xuống.
-=\delta=\frac{1}{3}\ln\frac{10}{4}=0{,}3054,\qquad \xi=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}
-Kết quả ξ ≈ 0,0486 = 4,86%. Chu kỳ có cản bằng 1,8/3 = 0,60 s. Từ ωd ở trên, Tₙ = 0,60√(1 − ξ²) ≈ 0,5993 s.
->Năng lượng của khối mất đi ở đâu trong mô hình cản nhớt?|Nhân phương trình tự do với vận tốc, ta được tốc độ thay đổi tổng động năng và thế năng bằng −c u̇². Bộ cản lấy năng lượng khỏi hệ ở cả hai chiều chuyển động.
-Nếu mỗi vòng lại có một lực bên ngoài bù năng lượng đúng lúc, biên độ có thể tăng thay vì giảm. Bài 18 sẽ giải thích điều kiện ấy.`,
-String.raw`Anh đẩy một chiếc xích đu. Nếu cứ đẩy khi nó đang đi ra xa, mỗi lần đẩy có thể làm nó lên cao thêm. Nếu đẩy đúng lúc nó lao ngược về, chính tay anh có thể hãm nó. Cùng một lực, điều gì làm tác dụng đổi khác?
-## Điều quan trọng là lực làm công vào lúc nào
-Trong một khoảng thời gian nhỏ dt, lực p làm công p du = p u̇ dt. Khi lực và vận tốc cùng chiều, hệ nhận năng lượng. Lệch nhịp làm một phần công dương bị công âm bù lại. Ở trạng thái xác lập, năng lượng nhận trong một chu kỳ bằng năng lượng bộ cản lấy đi.
-~
-## Từ phương trình chuyển động đến hệ số khuếch đại
-Trước hết giữ chân cố định và tác dụng p₀ sin(ωt) lên khối. Sau khi phần dao động tự do tắt dần, đáp ứng tuyến tính còn cùng tần số tải nhưng trễ một góc pha. Với biên độ U, lực đàn hồi có biên độ kU, quán tính đóng góp ngược pha mω²U, còn lực cản lệch một phần tư vòng cωU.
-Hai thành phần vuông pha phải cộng theo Pythagore. Bởi vậy
-=p_0^2=U^2\left[(k-m\omega^2)^2+(c\omega)^2\right]
-Nếu đặt tải rất chậm, độ lệch tĩnh là p₀/k. Lấy U chia cho độ lệch ấy và chia cả biểu thức dưới căn cho k². Đặt r = ω/ωₙ, dùng c = 2ξmωₙ, anh thu được
-=\frac{U}{p_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\xi r)^2}}
-Khi r rất nhỏ, khối gần theo tải tĩnh. Khi r xấp xỉ 1, hai hạng đàn hồi và quán tính gần khử nhau, cản trở nên đặc biệt quan trọng. Khi r rất lớn, quán tính làm độ lệch dưới lực điều hòa cùng biên độ giảm.
-## Nếu chuyển sang kích động nền?
-Thay p₀ bằng mA_g theo phương trình Bài 16. Biên độ tương đối chuẩn là mA_g/k = A_g/ωₙ². Lấy f = fₙ = 2 Hz, ξ = 5% và A_g = 0,05 g. Chính tại r = 1, hệ số bằng 1/(2 × 0,05) = 10.
-=U=\frac{0{,}05\times9{,}81}{(4\pi)^2}\times10\simeq0{,}0311\ \mathrm m
-Đó là 31,1 mm khi đã xác lập. Để tìm gia tốc tuyệt đối, phải cộng chuyển động nền và chuyển động tương đối có xét pha. Tại r = 1, hệ số truyền tuyệt đối là √(1 + 0,1²)/0,1 ≈ 10,05, nên biên độ gia tốc khoảng 0,5025 g.
-?Nếu nền chỉ rung 0,5 giây thì có đạt ngay 31,1 mm?
-Với 2 Hz, nửa giây chỉ có một chu kỳ. Từ trạng thái nghỉ, nghiệm quá độ ban đầu phải kết hợp với nghiệm xác lập để thỏa điều kiện đầu. Thời gian đặc trưng 1/(ξωₙ) ở đây khoảng 1,59 giây. Hình chuẩn hóa sau cho phép kéo dài số lần đẩy rồi ngừng.
-@
->Nếu cản tăng từ 5% lên 10% tại đúng r = 1, hệ số khuếch đại chuyển vị xác lập còn bao nhiêu?|Còn 1/(2 × 0,10) = 5. Đây là giá trị ở r = 1. Đỉnh của đường khuếch đại chuyển vị dưới lực điều hòa có cản nhỏ nằm hơi lệch về phía r thấp hơn 1.
-Động đất thật không đẩy đều như vậy. Muốn biết có bao nhiêu nhịp cùng tác dụng lên hệ, ta trở lại Fourier với Bài 19.`,
-String.raw`Ở Bài 07, ta nói có thể tách một đường rung thành nhiều nhịp. Lần này anh thử tính tay với đúng bốn số. Khi thấy từng số đi vào phép cộng thế nào, anh sẽ hiểu vì sao phổ vừa có biên độ vừa có pha.
-## Vì sao cần hai con số cho một tần số?
-Hai sóng sin và cos cùng tần số có thể đạt đỉnh ở những lúc khác nhau. Viết một dao động thành A cos(ωt) + B sin(ωt) cho phép mô tả cả độ lớn lẫn vị trí bắt đầu. Trong mặt phẳng, (A, B) là hai hình chiếu của một vectơ. Độ dài của nó là √(A² + B²).
-Với tín hiệu lặp lại chu kỳ T₀, ta dùng các nhịp hoàn thành 1, 2, 3… vòng trong T₀. Đó là chuỗi Fourier. Nhân tín hiệu với từng sóng chuẩn và lấy tích phân trên một chu kỳ, các nhịp khác triệt tiêu do tính trực giao.
-=a_k=\frac{2}{T_0}\int_0^{T_0}x(t)\cos(2\pi kt/T_0)\,dt,\quad k\ge1
-Số 2 xuất hiện vì trung bình của cos² trên cả chu kỳ là 1/2. Phần sin có cách tính tương tự. Thành phần trung bình lấy riêng. Khi kéo khoảng lặp dài dần, các vạch tần số cách nhau 1/T₀ tiến gần nhau và ta chuyển sang cách biểu diễn liên tục của biến đổi Fourier.
-## Số ảo giúp viết gọn hai phép cộng
-Dùng công thức Euler e mũ iθ = cos θ + i sin θ với i² = −1. Phần thực và phần ảo cho ta hai thành phần vuông góc. Với N mẫu rời rạc, quy ước biến đổi thuận không chia N cho
-=X_k=\sum_{n=0}^{N-1}x_n e^{-i2\pi kn/N}
-Anh đọc dấu tổng theo thứ tự rất đơn giản. Lấy mẫu số n, nhân với một vectơ đơn vị đã quay góc −2πkn/N rồi cộng các vectơ đó. FFT là cách tổ chức phép tính DFT này để tái sử dụng những tổng con.
-## Bốn mẫu cũng đủ để thấy pha
-Lấy x = [0, 1, 0, −1] m/s², cách nhau 0,25 s. Tần số lấy mẫu là 4 Hz và khoảng cách các ô là 1 Hz. Tại k = 1, mỗi bước xoay theo chiều âm một phần tư vòng.
-|n|Mẫu xₙ|Hệ số quay|Tích
-|0|0|1|0
-|1|1|−i|−i
-|2|0|−1|0
-|3|−1|i|−i
-?Tại sao hai mẫu trái dấu lại cộng được với nhau?
-Từ n = 1 đến n = 3, vectơ quay đã đổi hướng nửa vòng. Vì cả mẫu lẫn hệ số cùng đổi dấu nên tích vẫn là −i. Cộng cột cuối, X₁ = −2i. Nó có độ dài 2 và góc −π/2. Tín hiệu thực có cặp tần số đối xứng nên biên độ một phía ở đây là 2 × 2/4 = 1 m/s². Không nhân đôi ô 0 hay ô Nyquist khi có ô này.
-Tính đủ bốn ô ta được [0, −2i, 0, 2i]. Kiểm tra Parseval, tổng bình phương bốn mẫu bằng 2, và (4 + 4)/4 cũng bằng 2. Với cửa sổ chữ nhật, PSD một phía tại 1 Hz bằng 2 × 4/(4 × 4) = 0,5 (m/s²)²/Hz.
-## Tại sao một đỉnh phổ có thể nằm sai chỗ?
-Trên hình khác dưới đây, máy chỉ lấy 20 mẫu mỗi giây. Nhịp 13 Hz và 7 Hz của sóng cos có thể cho đúng cùng các điểm lấy mẫu. Hiện tượng này là chồng phổ (aliasing). Vì thế lọc chống chồng phổ cần thực hiện trước khi giảm tần số lấy mẫu.
-@
-Nếu cửa sổ không chứa trọn số chu kỳ, hai đầu khi lặp có thể không khớp và năng lượng trải sang các ô lân cận. Cửa sổ Hann làm dịu hai đầu, đồng thời làm rộng đỉnh và cần hiệu chỉnh biên độ thích hợp.
->Thấy đỉnh Fourier ở 0,5–0,6 Hz trong khi chu kỳ riêng là 0,66 s, hai nhịp có trùng không?|Đổi về cùng đơn vị. Từ 0,5–0,6 Hz ta có 2,0–1,67 s. Còn 0,66 s tương ứng khoảng 1,52 Hz. Hai dải không trùng. Dù vậy đáp ứng ở 0,66 s vẫn cần tính từ cả bản ghi.
-Đó là lý do Bài 20 có một đồ thị khác. Mỗi điểm trên đồ thị mới là kết quả cho một hệ đã chịu toàn bộ trận rung.`,
-String.raw`Anh có một phổ với nhiều đỉnh, một chu kỳ riêng T₁ = 0,66 s và dòng chữ “damping 5%”. Anh nên đọc đỉnh cao nhất của đường cong, hay lấy giá trị ở đúng 0,66 s? Ta sẽ tự dựng đường cong trước khi chọn.
-## Một điểm trên phổ từ đâu ra?
-Hãy xếp nhiều khối lò xo cạnh nhau trên cùng bàn rung. Cho các khối cùng tỷ số cản 5%, nhưng thay độ cứng để mỗi khối có chu kỳ khác nhau. Tất cả nhận cùng một bản ghi gia tốc nền a_g(t).
-Chỉ quan sát khối có chu kỳ 0,66 s. Đặt nó đứng yên lúc đầu. Giải phương trình của Bài 16 tại từng bước thời gian. Tiếp tục đủ lâu sau đoạn kích thích để thu cả đỉnh có thể xuất hiện khi hệ dao động tự do.
-=\ddot u+2\xi\omega_n\dot u+\omega_n^2u=-a_g(t)
-Ghi lại ba cột theo thời gian. Cột thứ nhất là độ lệch u giữa khối và bàn. Cột thứ hai là vận tốc tương đối u̇. Cột thứ ba là gia tốc tuyệt đối của khối, bằng ü cộng với gia tốc bàn ngay ở cùng thời điểm. Lấy cực đại trị tuyệt đối riêng từng cột.
-=S_d=\max|u|,\qquad S_v=\max|\dot u|,\qquad S_a=\max|\ddot u+a_g|
-Mỗi đỉnh có thể xảy ra vào một giây khác nhau. Đặt ba kết quả ở hoành độ 0,66 s trên ba đồ thị tương ứng. Lặp quy trình với các khối còn lại, ta có ba phổ.
-!Trên gia tốc đồ, 0,66 s là thời điểm sau khi bắt đầu ghi. Trên phổ đáp ứng, 0,66 s là chu kỳ riêng của khối anh vừa cho chịu toàn bộ bản ghi.
-## Đã có Sa và Sv, tại sao còn tạo ra PSA và PSV?
-Anh nhìn vào lò xo. Lực lớn nhất trong lò xo là k nhân độ lệch lớn nhất, tức kSd. Chia lực ấy cho khối lượng, anh có một đại lượng mang đơn vị gia tốc. Dùng k/m = ωₙ², ta gọi nó là gia tốc phổ giả.
-=\mathrm{PSA}=\frac{kS_d}{m}=\omega_n^2 S_d
-Tiếp theo, năng lượng biến dạng đàn hồi lớn nhất là kSd²/2. Nếu muốn viết cùng giá trị dưới dạng mV²/2, cần chọn V = √(k/m)Sd. Đó là vận tốc phổ giả.
-=\mathrm{PSV}=\omega_n S_d,\qquad \frac{E_{s,\max}}m=\frac{1}{2}\mathrm{PSV}^2
-?Chữ “giả” có nghĩa kết quả kém chính xác không?
-Đây là các đại lượng suy ra từ Sd để diễn tả lực đàn hồi và năng lượng. Với cản nhớt, gia tốc tuyệt đối bằng −ωₙ²u − 2ξωₙu̇. Đỉnh của tổng này có thể ở thời điểm khác đỉnh chuyển vị. Khi cản bằng 0, Sa tuyệt đối và PSA trùng nhau trong hệ tuyến tính vừa xét.
-@
-## Cách đọc tại T = 0,66 s
-Thử với một phổ minh họa khác. Các đỉnh dễ nhìn ở khoảng 0,22 s, 0,30 s hoặc 0,53 s. Anh kẻ một đường thẳng đứng qua 0,66 s, tìm đúng đường cản 5% rồi đọc ngang sang trục tung. Giả sử giá trị đọc được xấp xỉ 0,42 g và chú giải ghi **PSA**.
-Bước đầu tiên là đổi cả hai đại lượng. Từ giây sang tốc độ góc, lấy 2π/0,66 ≈ 9,52 rad/s. Từ g sang m/s², lấy 0,42 × 9,81 ≈ 4,120.
-=\mathrm{PSV}=\frac{4{,}120}{9{,}52}\simeq0{,}433\ \mathrm{m/s}
-=S_d=\frac{4{,}120}{9{,}52^2}\simeq0{,}0455\ \mathrm m
-Anh được PSV khoảng 43,3 cm/s và Sd khoảng 4,55 cm. Nếu đồ thị chỉ ghi Sa, phải kiểm tra tài liệu xuất kết quả để xác nhận phần mềm đang dùng gia tốc tuyệt đối hay gia tốc giả rồi mới đổi ngược.
-?Vậy đỉnh TSF sẽ dịch 4,55 cm và giữ nguyên ở đó?
-Sd là độ lệch tương đối cực đại của khối đàn hồi một bậc tự do. Một thân đập có nhiều dạng dao động, các điểm không cùng dịch chuyển, vật liệu có thể tích lũy biến dạng dẻo. Muốn suy chuyển vị đỉnh cần dạng dao động và hệ số tham gia hoặc mô hình trực tiếp. Muốn biết phần còn dư còn cần mô tả ứng xử không hồi phục.
-## Đi ngược từ chuyển vị để tự kiểm tra
-Trong một bài tính độc lập, vẫn Tₙ = 0,66 s nhưng cho trước Sd = 80 mm. Đổi thành 0,080 m rồi nhân 9,52 một lần được PSV ≈ 0,762 m/s. Nhân thêm một lần được PSA ≈ 7,25 m/s² ≈ 0,739 g. Hai bài khác Sd nên khác PSA dù có cùng chu kỳ.
->Đọc được PSA = 0,739 g thì có lấy ngay kₕ = 0,739 cho bờ mỏ không?|PSA mô tả lực đàn hồi cực đại trên đơn vị khối lượng của dao động tử đang xét. Hệ số giả tĩnh cần cơ sở chọn riêng cho khối trượt, chuyển động đại diện, mức biến dạng chấp nhận và tiêu chí dự án.
-Phổ ba trục dùng quan hệ giữa Sd, PSV và PSA để biểu diễn cùng đáp ứng theo các thang khác nhau. Phổ phi đàn hồi cần thêm quy luật chảy và dỡ tải. Phổ thiết kế được chọn theo mục tiêu của dự án, còn UHS ở Bài 14 có cùng suất vượt cho từng tung độ.
-Câu hỏi còn lại nằm ngay trong phép tính đầu tiên. Nếu chưa biết độ cứng của đất đá, làm thế nào xác định chu kỳ riêng đáng quan tâm? Đó là điểm bắt đầu của Học phần 05.`,
-String.raw`Anh vừa đo được Vs = 200 m/s. Trong khi đó, người lập mô hình lại hỏi mô đun cắt G tính bằng MPa. Một bên là tốc độ, một bên là ứng suất chia biến dạng. Vì sao chỉ cần thêm khối lượng riêng là có thể nối hai đại lượng này?
-## Cắt ra một lát đất rất mỏng
-Hình dung nhiều tấm mỏng xếp chồng lên nhau. Anh đẩy tấm dưới sang ngang. Tấm trên chưa kịp đi theo nên giữa hai tấm xuất hiện biến dạng cắt. Chính ứng suất cắt kéo tấm tiếp theo chuyển động. Cứ như vậy, chuyển động ngang truyền theo phương đứng.
-Gọi z là tọa độ theo chiều truyền và u(z,t) là chuyển vị ngang. Hai mặt của một lát dày dz chênh chuyển vị du. Khi góc rất nhỏ, biến dạng cắt bằng du/dz. Nếu cả hai mặt đi cùng một đoạn, lát chỉ tịnh tiến và không bị cắt.
-=\gamma=\frac{\partial u}{\partial z},\qquad \tau=G\frac{\partial u}{\partial z}
-?Điều gì làm lát đất tăng tốc?
-Ứng suất trên hai mặt có chiều tác dụng ngược nhau. Nếu chúng bằng nhau thì tổng lực ngang bằng 0. Nếu chênh nhau dτ, lực còn lại bằng A dτ. Khối lượng lát là ρA dz. Áp dụng định luật II Newton rồi chia cho A dz.
-=A\,d\tau=\rho A\,dz\,\frac{\partial^2u}{\partial t^2}
-=\rho\frac{\partial^2u}{\partial t^2}=\frac{\partial\tau}{\partial z}
-Trong một lớp đồng nhất tuyến tính, thay τ từ công thức đầu vào, G là hằng số nên có thể đưa ra ngoài đạo hàm. Ta được phương trình sóng.
-=\frac{\partial^2u}{\partial t^2}=\frac G\rho\frac{\partial^2u}{\partial z^2}
-## Vì sao vận tốc lại được bình phương?
-Thử một hình sóng bất kỳ u = F(z − Vt). Sau thời gian t, hình sóng đã tịnh tiến Vt. Đạo hàm một lần theo t cho −V nhân đạo hàm của F. Đạo hàm lần hai tạo thêm một −V, nên hệ số là V². Đạo hàm hai lần theo z không sinh hệ số này.
-So sánh hai vế cho V² = G/ρ. Các phép đo sóng biên độ nhỏ thăm dò vùng rất gần gốc đường ứng suất – biến dạng, nơi độ dốc được gọi là Gmax.
-=G_{\max}=\rho V_s^2
-Lấy ρ = 1.800 kg/m³, Vs = 200 m/s. Bình phương 200 được 40.000. Nhân 1.800 được 72.000.000 Pa = 72 MPa. Kiểm tra đơn vị, kg/m³ nhân m²/s² bằng kg/(m·s²), đúng bằng Pa.
->Giữ nguyên khối lượng riêng và tăng Vs từ 200 lên 300 m/s. Gmax tăng 50% hay nhiều hơn?|Tỷ số vận tốc là 1,5. Bình phương được 2,25. Mô đun tăng từ 72 lên 162 MPa, tức tăng 125%. Đây là lý do cần kiểm soát sai số khi chọn thời điểm sóng tới.
-## Từ một điểm đo đến cả hồ sơ vận tốc
-~
-Với nhiều lớp, từng khoảng đường tiêu tốn một phần thời gian. Một lớp 10 m có Vs = 150 m/s mất 0,0667 s. Lớp kế dày 20 m có Vs = 300 m/s cũng mất 0,0667 s. Tổng 30 m mất 0,1333 s, nên vận tốc tương đương bằng 225 m/s.
-=V_{s30}=\frac{30}{\sum_i H_i/V_{s,i}}
-@
-Giá trị 225 m/s giữ đúng tổng thời gian đi qua 30 m đầu. Anh vẫn cần bề dày và Vs từng lớp để tính phản xạ. Và khi đất chịu biến dạng lớn hơn lúc đo, Gmax có còn là độ cứng nên nhập không? Bài 22 sẽ trả lời bằng hai đường thẳng vẽ qua cùng một điểm.`,
-String.raw`Anh đã có Gmax. Giả sử mình dùng nó cho mọi mức biến dạng. Khi tăng biến dạng mười lần, mô hình sẽ tăng ứng suất đúng mười lần. Một mẫu đất thật có đi theo đường thẳng ấy đến tận phá hoại không?
-## Từ tiếp xúc hạt đến đường cong
-Khi rung rất nhỏ, nhiều tiếp xúc hạt chỉ biến dạng đàn hồi. Khi biên độ tăng, một số điểm tiếp xúc trượt, các hạt sắp xếp lại. Để tạo thêm cùng một lượng biến dạng, mức tăng ứng suất cần thiết có thể nhỏ đi. Đồ thị τ theo γ bắt đầu thoải dần.
-Ta cần một đường cong có hai tính chất. Gần gốc, độ dốc phải là Gmax đã đo. Khi γ tăng lớn, ứng suất tiến gần một giới hạn τ_lim trong mô hình lý tưởng. Thử viết cho nhánh tải dương τ = γ/(a + bγ).
-Khi γ rất nhỏ, τ/γ tiến về 1/a nên a = 1/Gmax. Khi γ rất lớn, chia cả tử và mẫu cho γ thì τ tiến về 1/b nên b = 1/τ_lim. Thay hai hệ số ấy trở lại.
-=\tau=\frac{G_{\max}\gamma}{1+\gamma/\gamma_r},\qquad \gamma_r=\frac{\tau_{\mathrm{lim}}}{G_{\max}}
-Đây là cách xây dựng dạng hyperbol cơ bản Hardin–Drnevich. Tham số giới hạn của một đường khớp số liệu vẫn cần kiểm tra với sức kháng thực đo.
-## Cùng một điểm, tại sao có hai độ cứng?
-Nối gốc với điểm đang xét. Độ dốc của dây nối cho **mô đun cát tuyến** Gsec = τ/γ, diễn tả độ cứng trung bình đến mức đó. Nếu tăng γ thêm một chút, độ dốc tại chỗ mới quyết định τ tăng thêm bao nhiêu. Đó là **mô đun tiếp tuyến** Gtan.
-=G_{\mathrm{sec}}=\frac{G_{\max}}{1+\gamma/\gamma_r},\quad G_{\mathrm{tan}}=\frac{G_{\max}}{(1+\gamma/\gamma_r)^2}
-?Số mũ 2 ở mẫu số của Gtan đến từ đâu?
-Anh có thể tự lấy đạo hàm bằng quy tắc thương. Trong tử số còn Gmax nhân [(1 + γ/γr) − γ/γr]. Hai hạng chứa γ triệt tiêu, nên chỉ còn Gmax và mẫu số bình phương.
-@
-## Tính hai độ dốc tại 0,15%
-Với Gmax = 80 MPa và γr = 0,10%, tỷ số 0,15/0,10 = 1,5. Cát tuyến là 80/2,5 = 32 MPa. Tiếp tuyến chỉ còn 80/2,5² = 12,8 MPa. Muốn tính ứng suất phải đổi 0,15% thành 0,0015. Lấy 32.000 kPa nhân 0,0015 được 48 kPa.
->Vì sao γr lại được gọi là biến dạng tham chiếu?|Cho γ = γr thì mẫu của Gsec là 2, độ cứng còn một nửa. Trong hyperbol này, Gtan lúc đó chỉ bằng một phần tư Gmax. Các mô hình tổng quát có thể định nghĩa tham số khác.
-Khi đọc bộ đường cong Vucetic–Dobry, Darendeli hay Menq, anh cần đối chiếu loại đất, tính dẻo, ứng suất hữu hiệu, lịch sử cố kết và cấp phối tùy mô hình. Đừng ghép đường cho vật liệu khác chỉ vì chúng có cùng Vs. Bài 23 sẽ đặt thêm nhánh dỡ tải vào chính đồ thị này.`,
-String.raw`Ở Bài 01, diện tích tam giác dưới nhánh đàn hồi là năng lượng tích lại. Bây giờ anh đẩy mẫu đất tới một biên độ, kéo nó về rồi đổi chiều. Đường quay về đi theo một lối khác. Phần diện tích nằm giữa hai lối đó đi đâu?
-## Đọc công trên một vòng trễ
-Một bước biến dạng dγ dưới ứng suất τ cần công trên đơn vị thể tích bằng τ dγ. Lúc tăng tải, bên ngoài cấp công cho mẫu. Lúc dỡ tải, mẫu trả lại một phần. Nếu đường đi và đường về trùng nhau thì hai tích phân có dấu đối nhau và triệt tiêu.
-Khi chúng tạo thành một vòng kín ổn định, độ lớn phần công chênh lệch là năng lượng tiêu tán mỗi chu kỳ. Lấy tam giác ứng với cát tuyến làm mức năng lượng so sánh.
-=\Delta W=\left|\oint\tau\,d\gamma\right|,\qquad W_s=\frac{1}{2}\tau_a\gamma_a
-?Tại sao công thức cản có 4π, chứ không chỉ lấy diện tích vòng chia diện tích tam giác?
-## Đổi vòng trễ thành một bộ cản tương đương
-Ta mượn hệ lò xo và bộ cản của Bài 16. Ép hệ chuyển động theo u = U sin(ωt). Vận tốc bằng ωU cos(ωt). Công suất tiêu tán trong bộ cản là c u̇². Giá trị trung bình của cos² là 1/2. Nhân công suất trung bình với thời gian một vòng 2π/ω.
-=\Delta W_v=c\omega^2U^2\times\frac{1}{2}\times\frac{2\pi}{\omega}=\pi c\omega U^2
-Khi so tại ω = ωₙ, thay c = 2ξmωₙ và mωₙ² = k. Ta được 2πξkU². Vì năng lượng đàn hồi cực đại là kU²/2 nên công mất trong một vòng bằng 4πξ lần năng lượng ấy. Ta dùng cùng chuẩn hóa để định nghĩa cản tương đương của vòng đất.
-=\xi_{\mathrm{eq}}=\frac{\Delta W}{4\pi W_s}
-@
-## Tính thử trên phiếu kết quả
-Vòng đối xứng có γa = 0,10% = 0,001, τa = 50 kPa và diện tích vòng 0,018 kJ/m³. Diện tích tam giác 50 × 0,001/2 = 0,025 kJ/m³. Chia 0,018 cho 4π × 0,025 được 0,0573, tức 5,73%.
-Nếu dữ liệu cho cả đỉnh dương và âm, dùng nửa khoảng đỉnh đến đáy cho biên độ. Khi tính diện tích vòng số, cộng ứng suất trung bình hai điểm liên tiếp nhân chênh biến dạng có dấu. Lấy trị tuyệt đối sau khi cộng kín vòng.
->Vòng có cản 5,73% nghĩa là mỗi chu kỳ mất đúng 5,73% năng lượng tam giác?|Tỷ lệ ΔW/Ws ở ví dụ là 0,018/0,025 = 0,72. Chia thêm 4π mới được 5,73%. Đây là quy ước quy đổi về cản nhớt tương đương.
-Vòng trễ do vật liệu khác với năng lượng sóng rời khỏi miền tính ở biên. Nếu mô hình đã sinh vòng trễ, cần kiểm tra lượng tiêu tán trước khi cộng thêm cản Rayleigh. Ở Bài 24, ta sẽ xem trường hợp vòng tải sau không còn lặp lại vòng trước.`,
-String.raw`Anh nén một mẫu cát rời bão hòa rồi đặt ứng suất cắt lặp lại cùng biên độ. Ở vòng đầu, mẫu chỉ biến dạng ít. Đến vòng sau, cùng biên độ ấy lại gây biến dạng lớn hơn. Nếu máy vẫn đặt đúng tải, điều gì trong mẫu đã thay đổi?
-## Hãy tưởng tượng mở rồi đóng van thoát nước
-Dưới tải cắt, một bộ khung hạt rời có thể có xu hướng sắp xếp chặt hơn. Nếu nước kịp thoát, mẫu có thể giảm thể tích. Nếu đóng van, mẫu bão hòa và các thành phần gần như không nén được, xu hướng co bị cản lại. Áp lực nước có thể tăng, làm giảm lực ép hữu hiệu tại tiếp xúc hạt.
-Với vật liệu ở trạng thái có xu hướng giãn, chiều thay đổi áp lực nước có thể ngược lại trong một phần đường tải. Vì thế cần nhìn đường ứng suất và biến dạng theo từng chu kỳ. Chỉ biết vật liệu là cát hay quặng đuôi chưa xác định được ứng xử.
-## Chặt hay rời so với trạng thái nào?
-Lấy hệ số rỗng hiện tại e trừ hệ số rỗng trên đường trạng thái tới hạn tại cùng ứng suất hữu hiệu trung bình p′. Ta gọi hiệu này là tham số trạng thái ψ.
-=\psi=e-e_{\mathrm{cs}}(p')
-Trong cách mô tả trạng thái tới hạn thường dùng cho đất hạt, ψ dương gợi ý trạng thái rời hơn và dễ có xu hướng co. ψ âm thường gợi ý xu hướng giãn khi cắt đủ lớn. Cấu trúc mẫu, hướng tải và lịch sử ứng suất vẫn có vai trò.
-@
-## Đưa thiên lệch tĩnh vào bài cắt đơn
-Trong nền nằm ngang lý tưởng anh có thể bắt đầu quanh ứng suất cắt bằng 0. Dưới mái dốc, trọng lượng đã tạo cắt trước khi động đất đến. Giả sử σ′v0 = 200 kPa, ứng suất cắt tĩnh 30 kPa và biên độ dao động 40 kPa.
-=\mathrm{CSR}=\frac{40}{200}=0{,}20,\qquad \alpha=\frac{30}{200}=0{,}15
-Ứng suất nhỏ nhất bằng 30 − 40 = −10 kPa, lớn nhất bằng 30 + 40 = 70 kPa. Mẫu có đảo chiều nhưng hai phía không đối xứng. Nếu mỗi vòng chỉ hồi lại một phần, biến dạng có thể tích dần theo một hướng. Đó là ratcheting.
-?Nếu áp lực nước tăng thêm 150 kPa, vì sao mẫu mềm đi dù ứng suất tổng giữ nguyên?
-=r_u=\frac{\Delta u}{\sigma'_{v0}}=\frac{150}{200}=0{,}75
-Với tổng ứng suất đứng không đổi, σ′ᵥ chỉ còn 200 − 150 = 50 kPa. CSR ban đầu vẫn ghi 0,20 theo quy ước thí nghiệm. Nhưng 40 kPa đang đặt lên một bộ khung hạt chịu lực kẹp nhỏ hơn nhiều.
-~
->Chưa đến rᵤ = 1 thì có thể bỏ qua biến dạng lớn không?|Không. Mẫu có thiên lệch tĩnh có thể tích lũy biến dạng đáng kể sớm hơn. Trong cyclic mobility, sức kháng có thể hồi phục một phần khi vật liệu giãn trong mỗi lần đổi chiều. Cần xem cả biến dạng, đường ứng suất và khả năng chịu tải sau chu kỳ.
-Nếu phòng thí nghiệm khống chế biến dạng thay vì ứng suất, dấu hiệu suy giảm có thể là biên độ ứng suất giảm dần. Ta cần xác định rõ máy giữ đại lượng nào trước khi đọc phiếu kết quả. Bài 25 sẽ dùng điều đó để lập chương trình thử.`,
-String.raw`Nếu anh yêu cầu phòng thí nghiệm “thử động cho đất đắp”, họ chưa biết anh muốn trả lời câu hỏi nào. Hãy thử đi ngược từ ba đầu ra của mô hình. Ở rung rất nhỏ đất cứng bao nhiêu? Khi rung lớn nó mềm đi và mất năng lượng thế nào? Sau nhiều chu kỳ nó còn chịu tải được không?
-## Mỗi câu hỏi cần một kiểu đo
-Để có độ cứng ban đầu, Bender Element phát và thu sóng cắt qua mẫu. Chia chiều dài truyền hữu hiệu giữa hai đầu đo cho thời gian đến đã hiệu chỉnh trễ hệ thống để có Vs. Sau đó dùng ρVs². Resonant Column kích thích mẫu qua một dải tần và dùng cộng hưởng cùng điều kiện biên thiết bị để suy độ cứng.
-Với đường suy giảm mô đun và cản, cần ghi đủ vòng ứng suất – biến dạng ở các biên độ. Với sức kháng chu kỳ, giữ một mức tải và đếm số chu kỳ đến khi đạt tiêu chí đã chọn. Hai mục tiêu này không tự động dùng chung một lịch sử mẫu vì tải trước có thể thay đổi cấu trúc hạt.
-~
-?MASW có đo trực tiếp Vs tại từng độ sâu không?
-Mảng đầu thu trên mặt ghi chuyển động theo vị trí và thời gian. Từ đó tách vận tốc pha Rayleigh theo tần số rồi nghịch đảo để tìm những hồ sơ Vs có thể giải thích dữ liệu. Chẳng hạn vận tốc pha 160 m/s ở 40 Hz cho bước sóng 4 m. Bước sóng ấy chưa xác định một độ sâu đo duy nhất. Downhole hoặc SCPTu giúp ràng buộc nghiệm tại vị trí hố.
-## Kiểm tra mẫu trước khi đếm chu kỳ
-Ghi nguồn mẫu, trạng thái nguyên dạng hay chế bị, độ ẩm, khối lượng riêng khô, hệ số rỗng và hướng mẫu. Phục hồi trạng thái ứng suất theo mục tiêu. Với phép thử ba trục bão hòa, một bước tăng áp buồng khi không thoát nước có thể dùng để kiểm tra hệ số B.
-=B=\frac{\Delta u}{\Delta\sigma_3}=\frac{48}{50}=0{,}96
-Con số ấy cho biết phần tăng áp buồng biểu hiện thành áp lực nước ở bước kiểm tra. Đối chiếu yêu cầu của quy trình, độ cứng khung hạt, rò rỉ, độ bão hòa đường đo và sự ổn định áp trước khi kết luận.
-## Từ CSR đến lệnh tải trên máy
-Cho hai trạng thái vật liệu, ba mức ứng suất đứng hữu hiệu 100, 200, 400 kPa, ba CSR và hai mẫu lặp mỗi tổ hợp. Số mẫu cắt đơn trong ma trận đầy đủ bằng 2 × 3 × 3 × 2 = 36. Mỗi ô bên dưới cho biên độ cắt bằng CSR nhân ứng suất đứng hữu hiệu ban đầu.
-|σ′v0|CSR 0,10|CSR 0,15|CSR 0,20
-|100 kPa|10 kPa|15 kPa|20 kPa
-|200 kPa|20 kPa|30 kPa|40 kPa
-|400 kPa|40 kPa|60 kPa|80 kPa
-Với tần số 0,5 Hz, mỗi chu kỳ dài 2 s, 20 chu kỳ kéo dài 40 s. Thống nhất cách tính chu kỳ phá hoại, biến dạng đơn biên hay hai biên, và cách xác định áp lực nước. Với DSS giữ thể tích bằng điều chỉnh ứng suất đứng, cần phân biệt áp lực nước tương đương suy ra với số đo trực tiếp.
-@
->Vì sao không lấy điểm đầu tiên của đường tải cắt đơn làm Gmax luôn?|Độ rơ, dịch chuyển máy, nhiễu và biên độ ban đầu có thể làm sai độ dốc. Kiểm tra hiệu chỉnh thiết bị, vùng biến dạng rất nhỏ và số đo sóng độc lập trên cùng trạng thái.
-Cuối cùng, đối chiếu sức kháng sau chu kỳ, đường trạng thái tới hạn và khi cần cả sức kháng ở chuyển vị lớn bằng phép thử phù hợp. Sang Học phần 06, ta đưa hồ sơ Vs cùng đường G/Gmax và cản vào cột đất chịu sóng.`,
-String.raw`Anh có một bản ghi trên đá và một lớp đất mềm bên trên. Nếu sóng đi từ đá cứng vào đất mềm, anh dự đoán gia tốc sẽ nhỏ đi vì đất mềm hấp thụ năng lượng, hay lớn lên vì đất dễ chuyển động? Ta sẽ thấy cả biên độ lớn hơn và năng lượng truyền đi nhỏ hơn có thể cùng đúng.
-## Trở kháng là tỷ số giữa hai đại lượng nào?
-Nhớ lại lát đất ở Bài 21. Với sóng SH truyền theo z, hạt dao động ngang. Phương trình sóng có nghiệm chạy tới u = F(t − z/Vs). Lấy đạo hàm theo thời gian cho vận tốc hạt v. Lấy đạo hàm theo z cho cùng đạo hàm của F nhân −1/Vs.
-=\frac{\partial u}{\partial z}=-\frac{v}{V_s},\qquad \tau=-\frac{G}{V_s}v
-Thay G = ρVs², hệ số nhân vận tốc chỉ còn ρVs. Ta gọi nó là trở kháng sóng cắt Z. Nếu sóng đi ngược chiều, đạo hàm theo z đổi dấu. Với một sóng chạy riêng lẻ, tỷ số độ lớn ứng suất cắt và vận tốc hạt là Z.
-=Z=\rho V_s=\sqrt{\rho G}
-Lấy lại ρ = 1.800 kg/m³ và Vs = 200 m/s, Z bằng 360.000 Pa·s/m. Một sóng có biên độ ứng suất 10 kPa cho vận tốc hạt 10.000/360.000 ≈ 0,0278 m/s, tức 27,8 mm/s. Anh thấy ngay vận tốc hạt nhỏ hơn rất nhiều so với tốc độ 200 m/s của mặt sóng.
-## Tại sao lại xuất hiện sóng phản xạ?
-Gọi I, R, T lần lượt là biên độ vận tốc hạt của sóng tới, phản xạ và truyền qua. Hai lớp dính hoàn toàn nên hai phía mặt tiếp xúc phải cùng vận tốc. Lực tiếp xúc cũng phải cân bằng, tức ứng suất cắt liên tục theo cùng quy ước trục.
-=I+R=T,\qquad Z_1(I-R)=Z_2T
-Trong phương trình thứ hai, dấu trừ đến từ chiều truyền ngược của sóng phản xạ. Thay T = I + R rồi gom các số hạng chứa R về một bên. Ta được (Z₁ − Z₂)I = (Z₁ + Z₂)R. Chia cho I, rồi cộng 1 để tìm T/I.
-=\frac RI=\frac{Z_1-Z_2}{Z_1+Z_2},\qquad\frac TI=\frac{2Z_1}{Z_1+Z_2}
-## Biên độ tăng 81% mà chỉ truyền qua 34% năng lượng
-Dùng ví dụ đá có Z₁ = 2.600.000 và sét mềm có Z₂ = 270.000 Pa·s/m. Lấy hiệu chia tổng, R/I ≈ 0,812. Vậy T/I ≈ 1,812. Với một thành phần sóng tới điều hòa biên độ gia tốc 0,20 g, sóng vừa truyền qua có biên độ khoảng 0,362 g.
-?Phần tăng thêm lấy năng lượng ở đâu ra?
-Công suất trên diện tích bằng ứng suất nhân vận tốc. Với sóng chạy, ứng suất tỷ lệ Zv nên thông lượng năng lượng trung bình tỷ lệ Z nhân bình phương biên độ vận tốc. Không thể so hai bình phương mà bỏ qua Z.
-=\mathcal T=\frac{Z_2}{Z_1}\left|\frac TI\right|^2\simeq0{,}341
-Phần phản xạ xấp xỉ 0,812² ≈ 65,9%. Cộng hai phần được gần 100% cho biên lý tưởng không mất mát. Vật liệu có trở kháng thấp hơn có thể chuyển động nhanh hơn trong khi mang ít năng lượng hơn.
-## Đi tới mặt tự do rồi quay lại
-Ở mặt tự do, ứng suất tiếp bằng 0. Sóng đi lên và sóng phản xạ có ứng suất ngược dấu bằng nhau. Hai vận tốc lại cùng dấu, nên chuyển động tại mặt tự do gấp đôi sóng tới trong bài SH thẳng đứng. Đây là lý do phân biệt **incident** và **outcrop**.
-Trong một lớp hữu hạn, sóng phản xạ từ mặt đất lại gặp đáy. Tại một số tần số, các đợt đến cùng pha và cộng mạnh. Ở những tần số khác chúng có thể triệt bớt. Hình sau là trường hợp khác với phép qua biên đơn ở trên, lớp dày 40 m, Vs = 200 m/s, tỷ số trở kháng 0,152.
-@
->Đầu vào ghi “0,20 g outcrop”. Có dùng 0,20 nhân 1,812 như phép tính trên được không?|Không. Phép nhân ở trên dùng biên độ sóng tới riêng lẻ. Trong mô hình SH đang xét, outcrop 0,20 g tương ứng sóng tới 0,10 g. Muốn có lịch sử ở mặt lớp đất còn phải cộng các lần phản xạ theo pha.
-Ở Bài 27 ta sẽ theo một lần giải của SHAKE để hiểu chương trình làm gì với từng tần số và tại sao nó phải tính đi tính lại khi đất mềm đi.`,
-String.raw`Anh lấy bản ghi Yerba Buena của trận Loma Prieta, đặt chuyển động đá lộ sau khi điều chỉnh ở mức 0,20 g. Chạy bài thực hành, anh thấy PGA mặt đất khoảng 0,50 g. Sau đó nhìn bảng biến dạng thì lớp sát mặt lại có giá trị rất nhỏ. Chương trình có tính sai không?
-## Trước khi nhìn kết quả, ta theo một lần giải sóng
-Hãy vẽ cột đất gồm các lớp ngang, ghi chiều dày, khối lượng riêng, vận tốc sóng cắt nhỏ và cản của từng lớp. Dưới cùng là bán không gian đá. Trong bài SH một chiều, hạt chỉ dao động ngang nhưng chuyển động thay đổi theo chiều sâu.
-Đầu tiên tạm coi độ cứng và cản mỗi lớp là cố định. Dùng Fourier ở Bài 19 để tách gia tốc đầu vào thành nhiều thành phần. Với từng tần số, viết một sóng đi lên và một sóng đi xuống trong mỗi lớp. Ghép chúng bằng hai điều kiện liên tục của Bài 26, đồng thời buộc ứng suất cắt ở mặt đất bằng 0.
-Kết quả là hàm truyền phức H, chứa cả tỷ lệ biên độ và thay đổi pha. Nhân từng thành phần của đầu vào với H tại độ sâu cần đọc, rồi biến đổi Fourier ngược để các tần số cộng lại theo đúng thời điểm.
-=A(z,f)=H(z,f)A_{\mathrm{in}}(f)
-Khi các thông số giữ nguyên, tăng gấp đôi biên độ đầu vào sẽ làm biên độ đáp ứng tăng gấp đôi. Nhưng Bài 22 cho thấy khi biến dạng thay đổi, cả độ cứng và cản đều có thể đổi. Vậy lấy giá trị nào để giải khi ta chưa biết biến dạng?
-## Thử tính một vòng lặp tương đương tuyến tính
-Ta tạm rời bản ghi thật và dùng cột một lớp trong hình để anh kiểm được từng dòng. Lớp dày 40 m có ρ = 1.900 kg/m³, Vs = 200 m/s, Gmax = 76 MPa. Đặt biên độ đá lộ 0,05 g tại 1,25 Hz. Khởi đầu bằng độ cứng ở biến dạng nhỏ và cản 2%.
-Lần giải đầu cho biến dạng cắt cực đại ở giữa lớp 0,12025%. Một đỉnh ngắn không đại diện cho toàn bộ lịch sử. Trong ví dụ ta chọn tỷ lệ hiệu dụng 0,65 để tra đường cong, nên
-=\gamma_{\mathrm{eff}}=0{,}65\times0{,}12025\%\simeq0{,}07816\%
-Hệ số 0,65 là lựa chọn mô hình, cần xem lại cho bài toán cụ thể. Dùng đường giảm mô đun đơn giản của Bài 22 và một đường cản minh họa. Ở đây R là tỷ số độ cứng.
-=R=\frac{1}{1+0{,}07816/0{,}10}\simeq0{,}5613
-=G_{\text{mới}}=76R\simeq42{,}66\ \mathrm{MPa}
-=\xi_{\text{mới}}=0{,}02+0{,}15(1-R)\simeq8{,}58\%
-Giải lại với đất mềm và cản cao hơn, biến dạng đỉnh vòng hai chỉ còn khoảng 0,06291%. Vì thế vòng sau có thể tăng độ cứng trở lại. Đây là các lần hiệu chỉnh của cùng một bài toán, không phải các chu kỳ tải nối tiếp nhau trong trận động đất.
-@
-Với thiết lập ban đầu ở hình, khi thay đổi của G và cản đủ nhỏ, nghiệm tiến tới G khoảng 51,29 MPa, Vs khoảng 164,3 m/s và gia tốc mặt khoảng 0,1201 g. Cần kiểm tra mọi lớp, số vòng, sai số và miền biến dạng của đường cong trước khi chấp nhận.
-## Đọc lại bảng Yerba Buena
-Quay lại cột đất của bài thực hành. Mốc 90 ft là 27,432 m. Khi đặt điểm xuất ở 30 ft, anh đang xem độ sâu 9,144 m. Hãy tách các cột gia tốc, biến dạng cực đại và biến dạng hiệu dụng trước khi so giữa các lớp.
-|Độ sâu trong bài tập|γmax (%)|γmax dạng tỷ số|γeff (%) với hệ số 0,65
-|0–5 ft|0,000916|0,00000916|0,0005954
-|53–90 ft|0,2715|0,002715|0,176475
-?Vì sao sát mặt biến dạng nhỏ mà gia tốc mặt vẫn lớn?
-Anh tưởng tượng hai điểm gần nhau cùng đi sang phải rất nhanh và gần như cùng một đoạn. Gia tốc có thể lớn ở cả hai điểm. Nhưng hiệu chuyển vị chia khoảng cách giữa chúng vẫn rất nhỏ. Đó mới là biến dạng cắt. Ngay tại mặt tự do, ứng suất cắt phải bằng 0. Sâu hơn, ứng suất cần để gia tốc khối đất phía trên và độ cứng địa phương cùng quyết định biến dạng.
-~
->Vậy 0,50/0,20 = 2,5 có dùng để nhân toàn bộ phổ đá được không?|2,5 chỉ là tỷ số hai PGA đã làm tròn. Tại 0,66 s, hãy giải cùng một dao động tử với cùng cản cho hai bản ghi rồi chia PSA mặt cho PSA đá. Tỷ số này còn khác với hàm truyền Fourier theo tần số.
-Nếu câu hỏi chuyển thành “Sau chu kỳ thứ mười, áp lực nước đã tăng bao nhiêu và biến dạng nào còn lại?”, một cặp G và cản cố định cho toàn bản ghi sẽ không đủ. Đó là lý do ta sang Bài 28.`,
-String.raw`Trong bảng lặp của Bài 27, độ cứng giảm rồi tăng trở lại. Anh có thể tưởng đó là đất bị phá hủy trong một chu kỳ rồi tự phục hồi trong chu kỳ sau. Nhưng mỗi hàng là một lần giải lại toàn bản ghi. Muốn biết đất thay đổi theo thời gian thật, ta cần cách tính khác.
-## Mỗi bước phải mang theo trạng thái ở bước trước
-Anh đứng tại một điểm trong lớp đất. Ở thời điểm hiện tại, ta biết ứng suất, biến dạng, phần biến dạng dẻo và các biến trạng thái của mô hình. Khi hai đầu phần tử dịch thêm, ta tính gia tăng biến dạng. Quy luật vật liệu dùng gia tăng ấy cùng trạng thái cũ để cập nhật ứng suất.
-Gom các phần tử lại, lực trong phụ thuộc lịch sử của từng điểm. Một cách viết theo tọa độ tương đối với nền chuyển động đều là
-=M\ddot{\mathbf u}+C\dot{\mathbf u}+\mathbf f_{\mathrm{int}}(\mathbf u,\mathbf q)=-M\mathbf r a_g
-M chứa khối lượng, C là phần cản bổ sung nếu có, r mô tả hướng kích động và q lưu trạng thái vật liệu. Hãy so với ku ở Bài 16. Hai lần đi qua cùng chuyển vị có thể cho hai nội lực khác nhau vì q đã thay đổi.
-## Tính tay một lần chảy dẻo
-Lấy phần tử đàn hồi – dẻo lý tưởng, G = 50 MPa = 50.000 kPa và giới hạn cắt 30 kPa. Ở bước trước τ = 20 kPa. Nay biến dạng tăng Δγ = 0,0004. Cứ giả sử đàn hồi hoàn toàn để thử trước.
-=\tau_{\text{thử}}=20+50\,000\times0{,}0004=40\ \mathrm{kPa}
-?Máy đã áp đặt biến dạng rồi. Nếu ứng suất dừng ở 30 kPa thì phần biến dạng còn lại nằm ở đâu?
-Giá trị thử vượt giới hạn 10 kPa. Vật liệu lý tưởng này chỉ cho tăng ứng suất từ 20 lên 30 kPa. Phần biến dạng đàn hồi tăng được là 10/50.000 = 0,0002. Phần còn lại phải ghi vào biến dạng dẻo.
-=\Delta\gamma^p=0{,}0004-0{,}0002=0{,}0002=0{,}02\%
-Nếu dỡ tải đàn hồi về ứng suất 0 mà không chảy ngược, phần dẻo tăng thêm 0,02% vẫn còn. Đây là cơ chế đơn giản nhất giúp anh thấy vì sao phải lưu lịch sử.
-## Đất đã phi tuyến thì có tự sinh áp lực nước không?
-Phần tử vừa tính có biến dạng dư nhưng chưa có phương trình nào cho áp lực nước. Muốn mô tả ứng suất hữu hiệu, phải thêm cơ chế sinh áp, quan hệ co giãn, điều kiện thoát nước và khi cần cả dòng thấm. Hình dưới cho trước rᵤ để xem độ nhạy của độ cứng, không dự báo diễn biến rᵤ theo thời gian.
-@
->Đường gia tốc mặt của hai mô hình gần giống nhau, có đủ để tin biến dạng dư bằng nhau không?|Chưa đủ. Hãy so cả vòng ứng suất – biến dạng, ứng suất hữu hiệu nhỏ nhất, lịch sử áp lực nước, biến dạng tích lũy và trạng thái cuối. Một đường gia tốc có thể phù hợp dù cơ chế bên trong khác nhau.
-Kiểm tra mô hình trước bằng tải rất nhỏ rồi so với nghiệm tuyến tính, sau đó mới tăng tải và kiểm tra độ nhạy bước thời gian. Nhưng ngay cả một mô hình vật liệu đúng vẫn có thể nhận sai sóng nếu đặt sai đầu vào. Bài 29 tập trung vào vị trí đó.`,
-String.raw`Anh có một tệp ghi “rock outcrop 0,30 g”. Mở mô hình lại thấy đá nằm dưới cả cột đất. Anh nhập nguyên 0,30 g, chia hai thành 0,15 g, hay phải truyền ngược từ mặt đất xuống đáy?
-## Vẽ hai cột trước khi mở hộp nhập liệu
-Cột thứ nhất chỉ có đá, mặt trên lộ tự do. Cột thứ hai có cùng đá nhưng phủ thêm đất. Trong cả hai cột, hãy xét cùng một sóng đi lên từ sâu và cùng cao độ tham chiếu trong đá, với quy ước bài SH một chiều.
-Ở cột đá lộ, mặt tự do phản xạ để triệt ứng suất cắt. Vận tốc phản xạ bằng vận tốc tới nên tổng chuyển động bằng hai lần sóng tới. Ở cột có đất, sóng đi xuống do toàn bộ các phản xạ phía trên quyết định. Biên độ và pha đều có thể khác.
-=v_{\mathrm{out}}=2v_{\uparrow},\qquad v_{\mathrm{within}}=v_{\uparrow}+v_{\downarrow}
-Nếu phần mềm yêu cầu **outcrop**, anh cung cấp lịch sử đá lộ theo quy ước đó. Nếu nó yêu cầu riêng **incident**, trong trường hợp trên ta dùng nửa lịch sử outcrop. Nếu nó cần **within**, phải tính tổng chuyển động tại cao độ có các lớp phủ. Không có một hệ số chia hai chung cho mọi ô nhập.
-## Khi nào phải truyền ngược?
-Giả sử đầu bài chỉ cho chuyển động mục tiêu tại mặt đất có phủ lớp mềm. Tính xuôi từ đá lên mặt trong miền tần số là nhân với hàm truyền phức H. Muốn tìm đầu vào của mô hình tuyến tính, ta có thể thử chia từng thành phần cho H.
-=A_{\text{mặt}}=H A_{\text{đá}},\qquad A_{\text{đá}}=\frac{A_{\text{mặt}}}H
-Nếu |H| rất nhỏ, nhiễu trong bản ghi có thể bị phóng đại khi chia. Vì thế phải giới hạn dải đáng tin cậy, cân nhắc điều chuẩn và luôn truyền xuôi để so lại mục tiêu. Với ứng xử phi tuyến, H thay đổi theo biên độ và lịch sử, bài toán ngược thường phải giải lặp.
-Hình này cố định **mặt đất** ở 0,30 g và thay đổi tần số. Đừng nhầm với tệp **đá lộ** 0,30 g ở đầu bài. Chính việc đổi vị trí cho trước làm bài toán đổi chiều.
-@
-## Từ bản ghi đá lộ đến tải ứng suất ở đáy hấp thụ
-Quay lại tệp đá lộ. Ngoài PGA = 0,30 g, giả sử vận tốc đỉnh sau xử lý là 0,25 m/s. Đá có ρ = 2.600 kg/m³ và Vs = 1.200 m/s. Do đó Z = 3,12 × 10⁶ Pa·s/m. Sóng tới có đỉnh vận tốc bằng 0,125 m/s.
-?Tại sao đã chia hai rồi đến tải quiet lại nhân hai?
-Trong cách đặt tải ngoài song song với bộ cản hấp thụ đáy, để phát một sóng đi lên, tải ngoài vừa phải truyền ứng suất Zv↑ vào miền, vừa phải bù lực cản Zv↑ tại biên. Với quy ước chiều thích hợp, độ lớn tải đặt có dạng
-=\tau_{\text{đặt}}(t)=2Z v_{\uparrow}(t)=Z v_{\mathrm{out}}(t)
-Đỉnh tải là 2 × 3,12 × 10⁶ × 0,125 = 780.000 Pa = 780 kPa. Hệ số 2 gắn với cách đặt tải này. Nếu phần mềm đã chuyển đổi nội bộ, nhân thêm sẽ tính hai lần. Phải chuyển toàn bộ chuỗi vận tốc có dấu, không thay nó bằng một giá trị đỉnh.
-## Kiểm tra trên mô hình nhỏ trước
-Trong SHAKE hãy ghi rõ lớp nhập và loại chuyển động. Trong FLAC, PLAXIS hoặc QUAKE/W, đối chiếu đúng loại biên và đại lượng nhập của phiên bản đang dùng. Đáy cưỡng bức áp đặt chuyển động và có thể phản xạ sóng trở về. Đáy mềm cho sóng đi ra qua điều kiện hấp thụ. Biên free-field bên hông mô phỏng phản ứng nền xa công trình.
->Nếu chưa chắc về hệ số 2, anh có cách kiểm tra nào trước khi dựng đập?|Chạy cột đá đồng nhất đàn hồi, không cản vật liệu, với mặt trên tự do và một xung biết trước. So dạng, dấu, thời gian truyền và biên độ mặt với mục tiêu đá lộ. Tiếp theo thử cột phân lớp rồi mới thêm công trình.
-Ở cột nằm ngang, mọi điểm cùng độ sâu có thể coi là tương đương. Điều ấy thay đổi ngay khi anh đào một hố mỏ hoặc đắp một thân đập. Đó là câu hỏi cuối Học phần 06.`,
-String.raw`Ở Bài 01, anh đứng dưới chân đập và muốn biết đỉnh đập sẽ rung thế nào. Đến đây ta đã truyền được sóng qua từng lớp theo chiều sâu. Nhưng nếu dịch ngang vài chục mét để đi từ chân lên đỉnh, mình vẫn đang đứng trên cùng một cột đất hay không?
-## 1D, 2D và 3D khác nhau trước hết ở điều gì được phép thay đổi
-Với mô hình SH một chiều, chuyển vị ngang thay đổi theo độ sâu và thời gian. Ta bỏ qua biến thiên ngang của địa tầng và trường sóng. Mô hình này hữu ích làm mốc kiểm tra ở vùng gần phân lớp ngang.
-Khi có mái dốc hoặc thung lũng, mặt tự do nghiêng làm thay đổi hướng phản xạ. Sóng từ đáy và sóng từ sườn có thể gặp nhau ở đỉnh. Địa tầng dạng bồn có thể giữ sóng lâu hơn và sinh thêm sóng ở mép bồn. Lúc này đáp ứng thay đổi theo cả chiều ngang lẫn chiều sâu.
-~
-?Nếu đã vẽ mặt cắt 2D của đập, có phải ứng suất dọc trục đập bằng 0?
-Trong **biến dạng phẳng** (plane strain), ta giả thiết biến dạng theo phương ngoài mặt cắt và hai biến dạng cắt liên quan bằng 0. Vật liệu bị ràng buộc vẫn có thể chịu ứng suất dọc trục. Trong **ứng suất phẳng** (plane stress), điều kiện đặt lên các thành phần ứng suất ngoài mặt, vật liệu có thể co giãn theo bề dày.
-Một đoạn đập dài tương đối đều có thể xấp xỉ bằng biến dạng phẳng ở giữa. Gần vai đập, góc lõm của moong, đoạn cong hoặc nêm trượt bị giới hạn bởi nhiều hệ khe, cần đánh giá phần hình học bị mất trước khi quyết định dùng 3D.
-## Từ một lát đất sang một phần tử có nhiều mặt
-Ở Bài 21, chênh ứng suất cắt trên hai mặt làm lát đất tăng tốc. Bây giờ cộng lực trên tất cả các mặt. Với phương x, cân bằng động trên một đơn vị thể tích cho
-=\rho\ddot u_x=\frac{\partial\sigma_{xx}}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+\frac{\partial\tau_{xz}}{\partial z}+b_x
-Ở đây bₓ là lực khối theo x tính trên một đơn vị thể tích. Viết tương tự cho các phương khác ta được hệ phương trình đa chiều. Nếu chỉ còn ứng suất cắt biến đổi theo z, bỏ lực khối ngang, anh nhận lại phương trình một chiều.
-## Lưới bao nhiêu là đủ?
-Muốn giữ đến 10 Hz trong vùng có Vs thấp nhất 150 m/s, bước sóng ngắn nhất xấp xỉ 150/10 = 15 m. Thử khoảng mười phần tử trên bước sóng cho kích thước ban đầu 1,5 m. Kiểm tra thêm nếu độ cứng suy giảm mạnh hoặc dùng phần tử và thuật toán khác.
-Chia đôi xuống 0,75 m, giả sử PSA ở điểm cần xét đổi từ 0,54 g lên 0,56 g. So với lưới mịn, sai khác bằng (0,56 − 0,54)/0,56 ≈ 3,57%. Anh còn cần đối chiếu pha, biến dạng cục bộ, chuyển vị dư, khoảng cách tới biên và bước thời gian theo mục tiêu dự án.
-## Trở lại lực 3.300 kN của Bài 01
-Chia khối trượt thành ba phần chiếm 20%, 30% và 50% khối lượng. Tại đúng cùng một thời điểm, gia tốc theo cùng trục lần lượt là 0,60 g, 0,35 g và −0,10 g. Cộng lực mᵢaᵢ từng phần rồi chia tổng khối lượng, ta được gia tốc đại diện tức thời.
-=\bar a=\frac{\sum_i m_i a_i}{\sum_i m_i}
-=\bar a/g=0{,}2(0{,}60)+0{,}3(0{,}35)+0{,}5(-0{,}10)=0{,}175
-Nếu tổng trọng lượng vẫn là 10.000 kN, độ lớn hợp lực quán tính theo phương xét ở thời điểm đó bằng 1.750 kN. Con số 3.300 kN ban đầu ứng với giả thiết mọi phần cùng gia tốc 0,33 g. Hai kết quả đến từ hai trường chuyển động khác nhau.
-@
->Có thể lấy PGA ở mỗi vùng nhân tỷ phần khối lượng rồi cộng không?|Các đỉnh có thể xảy ra khác lúc và khác dấu. Hãy tính trung bình có trọng số ở từng bước thời gian trước, rồi mới tìm đỉnh của cả chuỗi. Gia tốc này vẫn chưa tự xác định hệ số giả tĩnh thiết kế.
-!Đến đây anh có thể đi trọn đường từ mặt đứt gãy, qua bản ghi và cột đất, tới lực tác dụng trên khối đang xét. Mỗi lần chuyển bước đều có một giả thiết cần kiểm tra.
-Khi sang Học phần 07, mình sẽ đặt hợp lực quán tính lên một khối có mặt trượt, phân tích thành phần dọc và vuông góc với mặt đó, rồi xem áp lực nước làm thay đổi sức kháng như thế nào.`
-].map(c=>c.split("\n").map(x=>x.trim()).filter(Boolean));
+const teaching=[
+ [
+  "Imagine standing at the toe of a tailings dam. The ground shakes. A few minutes later a bulletin reports a magnitude 6.25 earthquake, with its epicenter 40 km away. A colleague asks, “How hard did the dam shake?”",
+  "?What can you actually tell your colleague?",
+  "You know something about the source and its location. You have yet to learn how the waves travelled, how the soil changed them or how the dam moved. Keep those distinctions in mind. By the end of this lesson you will calculate what happens to two different mechanisms at a mine when shaking starts.",
+  "## What moved first?",
+  "An earthquake is shaking caused by the sudden release of energy within the Earth. In a tectonic earthquake, a patch of fault slips and the surrounding rock partly recovers its elastic deformation. The patch where slip starts may be tiny compared with the final rupture.",
+  "A mine seismometer also records vibrations from other sources. Before interpreting a large peak, ask whether the event time agrees with an independent record.",
+  "|Possible source|Physical process|Evidence worth checking",
+  "|Tectonic earthquake|Rapid slip on a fault|Regional catalog, arrivals at several stations, mechanism",
+  "|Volcanic event|Fluid movement or rock fracture|Location of a seismic swarm and volcanic observations",
+  "|Collapse|Sudden loss of support|Excavations, cavities and mapped ground loss",
+  "|Human activity|A blast or slip triggered by a stress change|Blast log, source time, location and waveforms",
+  "The source sets the initial spectrum. Spreading, absorption and scattering change it along the path. The layers beneath the station can reinforce some frequencies and reduce others. A structure then responds to the motion at its foundation. Engineers call the first three parts **source, path and site**.",
+  "## Where does the energy come from?",
+  "Hook a spring to a book on a rough table. Slowly pull the free end. Your hand moves while the book stays still. If you stop pulling, you feel the spring pulling back.",
+  "?You have done work, but the book has no kinetic energy. Where did the work go?",
+  "The spring stretched. In its linear range Hooke’s law says the pulling force F equals stiffness k times extension x. The force rises from zero to kx. The average force is kx/2, so work equals that average times the distance x.",
+  "=e1",
+  "The integral is a sum of thin rectangles. At extension s, a small step ds costs k s ds of work. Add the rectangles and you recover the triangle below the straight line.",
+  "&",
+  "In the Earth, slow plate movement plays the role of your hand. Friction keeps part of the fault locked. The surrounding rock acts like the spring. Once slip becomes unstable, stored energy can drive rupture, generate heat, break rock and radiate waves. This is **elastic rebound**.",
+  "?How do you transfer the spring argument to a block of rock?",
+  "Take a block of height H and top area A. Hold its base fixed and displace its top sideways by x. Dividing the force by area gives shear stress τ. Dividing the relative movement by height gives the small engineering shear strain γ.",
+  "=e2",
+  "Divide the work by the volume AH. Force becomes stress and displacement becomes strain. If the response is linear, τ = Gγ, with shear modulus G.",
+  "=e3",
+  "A graph of shear stress against shear strain now tells you two different things. Its slope is stiffness. The area under a reversible loading path is stored energy per unit volume. Check the units by writing Pa as N/m² and multiplying numerator and denominator by one metre. You get J/m³. In Lesson 23 we will follow the unloading path to see how much energy comes back.",
+  "## What does the distance of 40 km measure?",
+  "The **hypocenter** is the point at depth where rupture starts. Its vertical projection onto the surface is the **epicenter**. A map shows the horizontal distance from the epicenter to the station. A wave travelling from the hypocenter has a vertical distance to cover as well.",
+  "$f1-0",
+  "For our station the two legs are 40 km and 15 km. You can square them separately before reaching for a calculator.",
+  "=e4",
+  "@",
+  "$f1-1",
+  "Try the same construction with a second station 24 km from an epicenter above a 7 km deep source. The path is √(576 + 49) = 25 km. At 5 km/s, the P arrival is 5 s after origin time. Both calculations idealize the ray as straight.",
+  "## Why can shaking continue after slip stops?",
+  "Imagine two patches, A and B. Patch A breaks first. The rupture must travel to B before B can release its own pulse. A station has to wait for both rupture propagation and wave travel.",
+  "$d1-1",
+  "Picture an origin 8 km down and 15 km away horizontally. Its point distance is 17 km. If the rupture extends beneath the station to a depth of 3 km, the nearest rupture distance can be just 3 km. Using 17 km for both questions gives a different physical model.",
+  "/Two patches 6 km apart rupture at 2.5 km/s. Waves travel at 3.5 km/s. What changes if the rupture reverses direction?|B radiates 6/2.5 = 2.40 s after A. Assume the patches and station lie on a straight line.|Moving toward the station saves 6/3.5 = 1.714 s in travel. Arrivals are 2.40 − 1.714 = 0.686 s apart.|Moving away adds that time. The separation becomes 4.114 s. This is a simple example of rupture directivity. Pulse signs and polarization still determine whether the peaks add.",
+  "## From magnitude 6.25 to an instrument reading",
+  "In Lesson 05 we will recover Mw 6.25 from a 20 km by 10 km rupture, a mean slip of 0.5 m and a shear modulus of 30 GPa. For now, compare that source description with what an instrument can measure.",
+  "~",
+  "Suppose the peak horizontal acceleration measured at the toe is 0.33 g. This is a separate observation. You cannot deduce it uniquely from the magnitude and distance. In a linear frequency-domain model the source spectrum is multiplied by path, site and instrument transfer functions. Instrument correction removes one of these influences.",
+  "$d1-3",
+  ">Is the toe always an ideal rock reference?|It may be weathered, near a reflecting slope or affected by machinery. Repeat the comparison across several events and check the instruments before attributing the difference to topography.",
+  "## Why does 0.33 g give 3,300 kN?",
+  "Take a rigid block weighing 10,000 kN. Here W denotes weight in kN. Earlier W denoted work in joules. The units tell you which meaning applies. Assume that at this instant every part of the block accelerates horizontally at 0.33 g, or about 3.24 m/s².",
+  "Newton’s second law requires mass. The problem gives weight. Since W = mg, the mass is W/g. Substitute it before multiplying the numbers.",
+  "=e5",
+  "=e6",
+  "In a frame accelerating with the block, the equivalent inertia force acts opposite the acceleration. Think about the sensation of moving forward when a car brakes. A point acceleration measured at the toe need not occur simultaneously throughout the sliding mass.",
+  "## Open pit calculation · Why does the factor of safety fall from 1.213 to 0.879?",
+  "Keep the block on a plane dipping β = 30°. The effective friction angle φ′ is 35°. Ignore cohesion, water pressure, anchors and vertical inertia. For this separate comparison take a prescribed horizontal coefficient kₕ = 0.15. It is independent of the earlier 0.33 g observation.",
+  "?Why are there two angles?",
+  "The dip describes geometry. It determines how much of the weight acts downhill. The friction angle describes contact resistance. Roughening the contact may change the second angle without changing the first.",
+  "**Step 1.** Resolve weight parallel and perpendicular to the plane. The downhill component is W sin β. The compressive component is W cos β. Set β to zero mentally. A level floor carries the whole weight and has no downhill component, so the sine and cosine are in the right places.",
+  "**Step 2.** Limiting friction equals the compressive force multiplied by tan φ′. Divide resistance by the downhill force. Weight cancels.",
+  "=e7",
+  "**Step 3.** Draw a horizontal inertia force pointing out of the slope, toward the downhill side. Part of it pulls the block down the plane. The remaining component lifts the block away from the contact. This explains the opposite signs in the next two lines.",
+  "=e8",
+  "=e9",
+  "**Step 4.** Multiply 0.79103 by tan 35° to obtain resistance of 0.55388 W. Divide by the driving force of 0.62990 W.",
+  "=e10",
+  "|Quantity|Static|Outward inertia",
+  "|Driving force / W|0.5000|0.6299",
+  "|Normal force / W|0.8660|0.7910",
+  "|Friction / W|0.6064|0.5539",
+  "|Factor of safety|1.213|0.879",
+  "Cover the last line. You can already see why the ratio falls by about 27.5%. Resistance decreased at the same time as demand increased.",
+  "*",
+  "## Can you find the acceleration at first slip?",
+  "Set FS = 1 and collect every term containing the horizontal coefficient on the same side. Call this limiting value kᵧ.",
+  "=e11",
+  "Divide through by cos β. The result is the tangent subtraction identity.",
+  "=e12",
+  "The yield acceleration is about 0.0875 g in this idealization. The assumed kₕ of 0.15 is larger, consistent with FS below unity. Cohesion, water forces or vertical inertia require a fresh force balance.",
+  ">Does FS = 0.879 tell us how many metres the slope moved?|A force ratio has no unit of length. We need the duration of acceleration above yield, the braking intervals and the times when the block stops. Lesson 09 integrates that history. Lesson 30 examines which acceleration the block actually experiences.",
+  "## TSF calculation · How much resistance remains when water carries more load?",
+  "Consider a saturated element in a tailings storage facility (TSF). Hold the total normal stress at 300 kPa. Initial pore pressure is 100 kPa, φ′ = 30° and c′ = 0.",
+  "**Before shaking.** Water carries 100 kPa. The skeleton carries 300 − 100 = 200 kPa. The available frictional strength is 200 tan 30° = 115.47 kPa.",
+  "**During shaking.** Suppose grains tend to pack more tightly while water cannot escape quickly. Let the excess pore pressure be 150 kPa. The word *excess* matters. This is the increase above the existing pressure.",
+  "=e13",
+  "=e14",
+  "**Check without a calculator.** The effective stress has fallen to a quarter of its initial value. With zero cohesion and unchanged friction angle, strength should also fall to a quarter. The 75% loss passes that check.",
+  "?What if you entered excess pressure as total pressure?",
+  "You would calculate 300 − 150 = 150 kPa and a strength of 86.60 kPa, three times the intended value. Keep separate columns for initial pressure, pressure change and current pressure.",
+  "!This is a local effective-stress comparison. Assessing liquefaction, post-cyclic strength or whole-dam stability requires the material state, stress path and response history. A hazard describes the chance of shaking. Risk also depends on exposure, vulnerability and consequences."
+ ],
+ [
+  "A fault can stay locked for centuries while the rock on either side moves. How can both statements be true? Put a mark on each side of the locked patch, then put another pair much farther away. The far marks can move relative to each other while the rock between them distorts.",
+  "## What keeps loading the spring?",
+  "The crust and the strong uppermost mantle form the lithosphere. It behaves as plates over a weaker part of the upper mantle, the asthenosphere. A material can transmit shear waves in seconds yet creep over millions of years. Imagine the difference between tapping a stiff substance and leaving a weight on it for years.",
+  "Cold, dense oceanic lithosphere descending into a subduction zone can pull the rest of its plate along. This is slab pull. The gravitational tendency of elevated lithosphere near a spreading ridge to move toward lower elevations contributes ridge push. Mantle motion and forces at plate edges also matter.",
+  "|Relative motion|Likely deformation|What to look for",
+  "|Divergence|Extension|Rifts and normal faults",
+  "|Convergence|Shortening or subduction|Folds, reverse faults or a plate interface",
+  "|Transform motion|Horizontal shear|A lateral offset of a road or channel",
+  "Plate boundaries concentrate much seismic activity. Stress can also reactivate inherited faults inside plates. A location far from a plate boundary still needs a source assessment.",
+  "## What does a slip deficit mean?",
+  "At 10 mm/year for 200 years the far field moves 2,000 mm, or 2 m. If the fault creeps at 4 mm/year during that same interval, the deficit rate is only 6 mm/year and the deficit is 1.2 m. Subtract slip already accommodated before interpreting stored deformation.",
+  "Now use a fully locked segment accumulating 2 mm/year for 500 years.",
+  "=e15",
+  "Suppose the entire metre is released as mean slip on a 30 km long rupture, 15 km wide down dip. The area is 450 × 10⁶ m². With shear modulus 30 GPa, use the moment definition from Lesson 05.",
+  "=e16",
+  "=e17",
+  "Taking the base-10 logarithm, subtracting 9.1 and multiplying by two thirds gives Mw ≈ 6.69. Releasing half the deficit halves moment and lowers Mw by about 0.20. The 500 years describe an assumed loading interval, not a prediction of the next event.",
+  "## Which direction is most compressed?",
+  "Imagine a vertical column of area A. In layer i its weight is γᵢhᵢA. The base force is the sum of these weights. Dividing by A removes the arbitrary area.",
+  "$f2-0",
+  "A plane through a point can carry normal stress and two shear components. There are three perpendicular principal directions for which shear traction vanishes on the corresponding faces. Take compression as positive and order the principal stresses σ₁ ≥ σ₂ ≥ σ₃.",
+  "A horizontal traction-free surface has no shear traction. In Anderson’s idealization one principal direction is vertical. Let SH and Sh be the larger and smaller horizontal principal stresses.",
+  "|Stress order|Regime|Relative motion",
+  "|Sv > SH > Sh|Normal|Hanging wall moves down",
+  "|SH > Sv > Sh|Strike-slip|Opposite sides move laterally",
+  "|SH > Sh > Sv|Reverse|Hanging wall moves up",
+  "/What regime fits the 400 m column if horizontal stresses are 8 and 6 MPa?|Calculate Sv = 10 MPa. Order 10, 8 and 6 MPa from greatest to least.|The vertical stress is σ₁. The ideal regional regime is normal faulting.|Now remove rock beside the column. A pit wall creates a new inclined free surface. Reassess local principal directions before applying the regional result.",
+  "## Why is the angle doubled on a Mohr circle?",
+  "Cut a plane whose normal makes an angle θ to σ₁ in the σ₁–σ₃ plane. Its unit normal has components cos θ and sin θ. The traction has components σ₁ cos θ and σ₃ sin θ. Project it back onto the normal and tangent.",
+  "=e18",
+  "=e19",
+  "$d2-1",
+  "$d2-2",
+  "@",
+  "## Where would a new fracture form?",
+  "The line τ = c′ + σ′ tan φ′ slopes at φ′ to the normal stress axis. At first tangency the circle radius is perpendicular to that line. Its angle to the positive horizontal axis is 90° + φ′. Halve this to obtain the angle between the plane normal and σ₁. Take its complement for the angle between the plane itself and σ₁.",
+  "$f2-1",
+  ">Does the most highly sheared plane always fail first?|The maximum shear plane has its normal at 45°. A frictional material also responds to normal compression. A weaker pre-existing joint may slip before intact rock reaches the tangency condition.",
+  "/For σ₁ = 300 and σ₃ = 100 kPa, find the pressure required for slip on a plane with normal at 60°, c′ = 10 kPa and φ′ = 30°.|C = 200, R = 100 kPa. At 120° on the circle, σₙ = 150 and τ = 86.60 kPa.|Set 86.60 = 10 + (150 − u) tan 30°. Solve for u ≈ 17.32 kPa.|This is the limiting pressure for the selected orientation at fixed total stress. Another plane needs its own projection."
+ ],
+ [
+  "Press two flat pieces of rock together. Push sideways, then reduce your grip while keeping the sideways push constant. The pieces can slide even though your pushing force never increased. What plays the role of your grip inside a wet slope?",
+  "## First describe the movement unambiguously",
+  "A fault plane intersects a horizontal surface along its **strike**. Its steepest downward angle from horizontal is its **dip** δ. Under the right-hand rule, look along strike. The plane falls away to your right. Add 90° to strike azimuth and wrap around 360° to obtain dip direction.",
+  "**Rake** λ locates slip within the plane. Take positive rake toward up-dip from the strike direction. Pure normal slip has rake −90°, reverse slip +90°. Strike-slip lies along strike in one of two directions.",
+  "~",
+  "Imagine unfolding the dipping face flat onto a drawing board. First resolve total slip D into a component along strike and a component in the dip line. Then tilt the board back. Only the second component contributes vertical movement.",
+  "=e20",
+  "=e21",
+  "For a metre of pure normal slip on a 60° plane, the vertical component is −0.866 m and the horizontal component along up-dip is −0.500 m. The negative signs mean downward and down-dip respectively. Squaring and adding recovers a metre of slip.",
+  "## What does water do to the contact?",
+  "Draw a patch of area A carrying total normal force N. A uniform water pressure u supports force uA. The grain contacts supply the difference N − uA.",
+  "=e22",
+  "$f3-0",
+  "$f3-1",
+  "## Hold the driving stress fixed",
+  "Take σₙ = 250 kPa, c′ = 10 kPa, φ′ = 30° and mobilized shear stress τ = 95 kPa. Calculate the available resistance separately from the applied stress.",
+  "|Quantity|u = 60 kPa|u = 120 kPa",
+  "|Effective normal stress|190 kPa|130 kPa",
+  "|Resistance|10 + 190 tan 30° = 119.70 kPa|10 + 130 tan 30° = 85.06 kPa",
+  "|Resistance minus demand|+24.70 kPa|−9.94 kPa",
+  "?Can you find the limiting pressure without trying more rows?",
+  "Set resistance equal to 95 kPa. Cohesion supplies 10 kPa, leaving 85 kPa for friction. Divide 85 by tan 30° to find the required clamping stress. Subtract that stress from 250 kPa.",
+  "=e23",
+  "A vibrating wire piezometer may measure a different hydraulic compartment. Verify connection to the potential sliding surface before comparing the reading with this calculation.",
+  "## Is a stress change favorable for slip?",
+  "Choose a possible slip direction. Define a positive change in shear as helping motion in that direction. With constant cohesion and friction, subtract the change in available strength from the change in driving stress.",
+  "$f3-2",
+  "/Let Δτ = 0.06 MPa, Δσₙ = 0.15 MPa, Δu = 0.08 MPa and μ = 0.6. Is the plane closer to slip?|The clamping increment is 0.15 − 0.08 = 0.07 MPa. Extra resistance is 0.042 MPa.|ΔCFS = 0.06 − 0.042 = 0.018 MPa, or +18 kPa.|Ignoring water gives 0.06 − 0.09 = −0.03 MPa. The conclusion changes sign. Neither calculation supplies the initial distance to failure.",
+  "## When does sliding become an earthquake?",
+  "Return to the spring. As the block slips, the spring unloads. Suppose shear resistance falls as well. If the resistance drops faster per millimetre than the loading system unloads, the excess driving stress grows. Slip can accelerate. A sufficiently stiff system can unload faster and permit stable sliding.",
+  "$d3-3",
+  "## What does the focal mechanism actually identify?",
+  "Stations record the initial polarity of P arrivals. A double-couple model projects compressional and dilatational quadrants on a focal sphere. The dividing curves represent nodal planes.",
+  "$d3-1",
+  "@",
+  ">Which nodal plane is the fault?|Look for a mapped trace, offsets, a consistent aftershock distribution or independent finite-fault evidence. First-motion polarity alone usually leaves the ambiguity."
+ ],
+ [
+  "Two groups of arrivals appear on one recording. Did the fault fail twice? Before looking for a second source, ask whether one rupture could have sent energy along two different wave modes.",
+  "## Which way does the rock move?",
+  "Push one end of a long spring along its axis. A compressed region travels down the spring, but each coil moves back and forth near its starting point. This is the geometry of a compressional P wave. Flick a stretched rope sideways and watch a marked point. The disturbance travels along the rope while the point moves across it. That is the geometry of a shear S wave.",
+  "|Wave|Particle motion|Physical consequence",
+  "|P|Parallel to the ray|Compression and extension, usually the earliest arrival",
+  "|SH|Transverse to the vertical plane of propagation|Horizontal shear, the basis of the vertical SH column",
+  "|SV|Perpendicular to the ray within that plane|Inclined incidence can couple SV and P",
+  "|Love|Horizontal and transverse near a layered surface|Horizontal shearing guided by the surface structure",
+  "|Rayleigh|Usually elliptical in a vertical plane|Coupled horizontal and vertical movements with depth-dependent amplitude",
+  "For a vertical S ray any horizontal polarization is possible. SH and SV then depend on the reference plane you choose. At a mine an air-pressure pulse can accompany a blast. Compare a microphone channel with ground-coupled instruments before treating it as ground motion.",
+  "## Why does P usually arrive first?",
+  "Think about a slice of rock. Pushing it longitudinally changes its volume and distorts its shape. Shearing it at small strain changes shape without a first-order volume change.",
+  "$d4-1",
+  "$f4-0",
+  "## Can one clock give a distance?",
+  "Assume P arrives at 3.2 s and S at 6.2 s on the same clock. We need not know the origin time t₀ if both waves started at the same instant and followed the same length R.",
+  "=e24",
+  "$f4-2",
+  ">Why is the origin time negative?|The recording clock can start after rupture began. A common time shift leaves the S–P interval unchanged. A single distance still leaves many possible directions.",
+  "## What happens at a layer boundary?",
+  "Mark two points along an interface. They must see the same time lag for the incident and transmitted wavefronts. If their separation is L, the path difference is L sin i for an angle measured from the normal. Divide by speed, then cancel L between the two expressions.",
+  "$f4-1",
+  "$d4-3",
+  "@",
+  "/An SH ray goes from 300 to 600 m/s. Compare incidence at 20° and 35°.|At 20°, sin i₂ = 2 sin 20° ≈ 0.684. The angle is about 43.2°.|The critical angle is arcsin(300/600) = 30°.|At 35° the expression becomes 1.147. There is no real transmitted SH ray at that angle."
+ ],
+ [
+  "You are standing on rock and a colleague is on soft sediment during the same earthquake. You report light shaking and your colleague reports objects falling from shelves. Can both observations be correct?",
+  "## What quantity is being reported?",
+  "**Magnitude** measures source size. **Intensity** describes observed effects at a location, such as those classified on the Modified Mercalli scale. An accelerometer supplies a physical time series. The peak of that series is yet another measure. A map can therefore show one event magnitude, several intensity levels and many different recorded peaks.",
+  "|Measure|Observation or calculation|Why the distinction matters",
+  "|ML|Instrument amplitude with distance correction|Originally calibrated for local events",
+  "|mb|Body-wave amplitudes over a specified band|Short periods may underrepresent very large ruptures",
+  "|Ms|Surface-wave amplitudes over a specified band|Depth and the selected wave period affect the result",
+  "|Mw|Moment of the slipping source|Relates directly to area, rigidity and average slip",
+  "The apparent disagreement between magnitude scales for large events can follow from the finite frequency band they observe. A longer fault may keep growing after its short-period amplitude changes little. Check the original magnitude type before merging catalogs.",
+  "## How large was the slipped patch?",
+  "Imagine two faults slipping the same half metre. The larger area requires a larger source description. The rigidity of the surrounding rock matters as well. Split the fault into small patches, then add up rigidity times slip times area for patches slipping coherently.",
+  "=e25",
+  "$f5-0",
+  "For the event in Lesson 01 take length 20 km and down-dip width 10 km. In metres the area is 20,000 × 10,000 = 2 × 10⁸ m². Rigidity is 30 × 10⁹ Pa and mean slip 0.5 m.",
+  "=e26",
+  "## Where do the logarithm and the 9.1 come from?",
+  "Moments span many orders of magnitude. A logarithmic measure compresses that range. Its scale and offset were calibrated for consistency with established magnitude observations where those measures worked well. They are part of a convention.",
+  "$f5-1",
+  "$d5-1",
+  "## Is all the released energy carried away by waves?",
+  "Some work creates new fracture surfaces or heats the sliding contact. Radiated seismic energy Es is the part carried away by waves. Its relation to magnitude is empirical, with event-to-event scatter.",
+  "$f5-2",
+  "@",
+  "$d5-3",
+  "/Two sources have M₀ = 3 × 10¹⁸ N·m and μ = 30 GPa. Measured energies are 1.5 and 3.0 × 10¹⁴ J. Compare them.|Both give the same Mw. Source A has Es/M₀ = 5 × 10⁻⁵ and apparent stress 1.5 MPa.|Source B has twice that energy per unit moment and apparent stress 3 MPa.|A source producing twice the radiated energy need not produce twice the acceleration at your instrument.",
+  ">Does a larger historical magnitude set the annual chance of a large motion?|No. You need occurrence rates, rupture locations and the conditional distribution of motion. Lessons 11–14 build those pieces."
+ ],
+ [
+  "A report gives you one number, PGA = 0.33 g. The instrument file contains thousands of signed samples. What was discarded when the report condensed the file to one line?",
+  "## Follow a paint mark on the ground",
+  "Position relative to a starting point is displacement d. The rate of change of displacement is velocity v. The rate of change of velocity is acceleration a. A car moving in a straight line at steady speed accumulates distance while its acceleration is zero. You feel the change when it brakes.",
+  "=e27",
+  "An accelerometer starts at the right-hand end of this chain. To work backward, first add signed acceleration areas to get velocity changes. Then add velocity areas to get displacement changes. You need two initial conditions.",
+  "~",
+  "$f6-0",
+  "## Do the integration by hand",
+  "Let the sampled acceleration be 0, 2 and 0 m/s² with Δt = 0.1 s and no initial motion. Approximate the area under each interval by a trapezoid. For the first interval the average acceleration is 1 m/s², so velocity gains 0.1 m/s.",
+  "|Time (s)|a (m/s²)|v (m/s)|Displacement by two trapezoidal integrations (m)",
+  "|0.0|0|0|0",
+  "|0.1|2|0.1|0.005",
+  "|0.2|0|0.2|0.020",
+  "?The last acceleration is zero. Why is the mark still moving?",
+  "Both intervals added positive area. The mark needs an opposite impulse to bring it to rest. At the middle sample the second trapezoidal integration approximates the curved velocity path. For exactly linear acceleration over the first step, exact displacement there would be 0.00333 m.",
+  "$d6-1",
+  "## Same PGA, very different travel",
+  "For one complete steady sinusoid write d = D sin(ωt). Differentiating gives v = ωD cos(ωt) and a = −ω²D sin(ωt). At the most distant point the mark stops momentarily. Its acceleration then points toward the center. Its largest speed occurs as it passes the center.",
+  "$f6-1",
+  "|Result|2 Hz|5 Hz",
+  "|Angular frequency|12.57 rad/s|31.42 rad/s",
+  "|PGV|0.156 m/s|0.0625 m/s",
+  "|PGD|12.4 mm|1.99 mm",
+  "@",
+  "Now reverse the question. A vibration monitor reads a peak particle velocity of 10 mm/s. At 5 Hz a pure tone gives peak acceleration 2π × 5 × 0.010 = 0.314 m/s². At 50 Hz it gives 3.14 m/s². A comparison of blast vibration and earthquake motion needs frequency and duration as well as the peak.",
+  "## Reopen the Kobe exercise",
+  "Use the particular processed classroom record labelled Kobe 1995. These summary values refer to that example. The original station and processing header would be needed to reproduce the waveform independently.",
+  "|Reported value|Conversion|SI value",
+  "|PGA 0.34470 g|× 9.81|3.3815 m/s²",
+  "|PGV 27.67793 cm/s|÷ 100|0.2767793 m/s",
+  "|PGD 9.67435 cm|÷ 100|0.0967435 m",
+  "/Can one sinusoid reproduce all three peaks?|Assume a sinusoid temporarily. Acceleration and velocity imply T = 2π PGV/PGA ≈ 0.514 s.|Acceleration and displacement imply T = 2π√(PGD/PGA) ≈ 1.063 s.|The periods disagree. The three peaks belong to a broadband motion. Their ratios describe different aspects of it.",
+  "## Which direction should you use?",
+  "$d6-3",
+  ">Can a permanent offset be real?|Yes. Permanent ground movement and instrument drift can both survive integration. Check independent displacement observations, instrument behavior and filter sensitivity before assigning a cause."
+ ],
+ [
+  "In Lesson 06 we chose 2 and 5 Hz ourselves. A real accelerogram arrives as a jagged trace. Where do the frequencies come from, and which of them might affect an embankment?",
+  "## Count cycles before using a spectrum",
+  "Follow one point through the center to the right, back across the center to the left and through the center in the original direction. That is one cycle. If it completes two cycles each second, one cycle takes half a second.",
+  "$f7-0",
+  "Try adding waves at 2, 7 and 12 Hz. Sometimes all three push in the same direction. Elsewhere they cancel. The time between adjacent crests of the sum is unreliable as an estimate of any one component. The demonstration isolates two of the waves so you can track their peaks.",
+  "@",
+  "?How does a calculation separate a rhythm you cannot see?",
+  "Multiply the signal by a trial cosine and add the products over the observation window. Identical, aligned cosines give nonnegative products. Distinct Fourier grid frequencies cancel when integrated over complete cycles. Repeat with a sine to catch a component that is a quarter cycle out of phase. Lesson 19 performs this operation with four samples.",
+  "## From sample interval to frequency axis",
+  "With 4,000 samples every 0.01 s, the instrument samples 100 times per second. A wave with one complete cycle over the 40 s DFT window occupies the first positive frequency bin. A wave with k cycles occupies bin k.",
+  "=e28",
+  "$f7-1",
+  "## What is a representative period?",
+  "A predominant period may be the reciprocal of a selected peak frequency. Check what curve the software searched. A mean period uses information across a band. In the following definition each period is weighted by squared Fourier amplitude.",
+  "$d7-1",
+  "/Two components at 2 and 7 Hz have amplitudes 0.15 and 0.06 g. Find the mean period.|Sum the squared amplitudes to obtain 0.0225 + 0.0036 = 0.0261.|The weighted sum is 0.0225/2 + 0.0036/7 = 0.0117643.|Divide to get 0.4507 s. The largest Fourier component alone would give 0.50 s. The faster component shortens the mean.",
+  "## Return to the Kobe exercise",
+  "The example lists Δt = 0.01 s, approximately 41 s of motion, predominant period 0.16000 s and mean period 0.54231 s. Converting 0.16 s gives 6.25 Hz. The reciprocal of 0.54231 s is about 1.84 Hz. That reciprocal is not generally the weighted mean frequency.",
+  "|Plot|Horizontal coordinate|Question",
+  "|Accelerogram|Clock time|When does the ground accelerate most strongly?",
+  "|Fourier amplitude|Frequency of an input component|Which sinusoids are prominent?",
+  "|Response spectrum|Natural period of a trial system|Which oscillator develops the largest response?",
+  "If comparing the KJMA and Takatori stations, check instrument component, filter limits and site conditions separately. First compare them at recorded amplitude. Then normalize both to the same PGA and compare PGV, duration and response spectra. Two records with identical Fourier amplitudes can arrange their phases differently and deliver different peak demands.",
+  "## Is the ground sensitive to the same rhythm?",
+  "Picture a soft layer 40 m thick above very stiff rock. The base hardly moves relative to the free surface in the fundamental standing-wave shape. A displacement node to the first antinode spans one quarter of a wavelength.",
+  "$f7-2",
+  ">Does a matching Fourier peak fix the amplification?|It identifies a frequency to investigate. Contrast, damping, duration and stiffness change the gain. A transfer function and response analysis quantify it."
+ ],
+ [
+  "Your file is 40 seconds long. It contains quiet lead-in, two strong bursts and a weak tail. Should a cyclic laboratory test run at full amplitude for 40 seconds? First decide which part of the motion you want the test to represent.",
+  "## Two clocks on the same trace",
+  "Draw lines at +0.05 g and −0.05 g. Say the absolute acceleration exceeds the threshold from 2 to 5 s and again from 9 to 11 s. For clarity, treat each interval as continuously above the threshold.",
+  "**Bracketed duration** starts at the first crossing and stops at the last. The clock runs from 2 to 11 s, giving 9 s. The four seconds of quiet remain inside the bracket.",
+  "**Uniform duration** adds only the times spent above the threshold. The result is (5 − 2) + (11 − 9) = 5 s. For a sampled signal, interpolate the two crossings of each excursion if the time step matters.",
+  ">If there is no crossing, is the duration always zero?|The accumulated above-threshold time is zero. There is no first or last crossing from which to define a bracket. State the reporting convention instead of silently inserting a fictitious time.",
+  "## Let the acceleration choose the active interval",
+  "Break the record into small intervals. Each contributes a²Δt. Squaring prevents positive and negative pulses from cancelling and gives more weight to higher accelerations. Accumulate these contributions from the start.",
+  "$f8-0",
+  "$f8-1",
+  "$d8-1",
+  "## Reconstruct the curve on paper",
+  "For the adjustable example below, let the magnitude of acceleration be 0.10 g for two seconds, zero for four seconds and 0.20 g for three seconds. Work with acceleration divided by g because the constant cancels.",
+  "The first burst contributes 0.10² × 2 = 0.020 s and the last contributes 0.20² × 3 = 0.120 s. The total is 0.140 s. The second burst starts at t = 6 s with the first 0.020 already in the account.",
+  "|Target|Required area|Calculation|Time",
+  "|5%|0.007|0.007/0.01|0.700 s",
+  "|75%|0.105|6 + (0.105 − 0.020)/0.04|8.125 s",
+  "|95%|0.133|6 + (0.133 − 0.020)/0.04|8.825 s",
+  "@",
+  "The durations are 7.425 and 8.125 s. Extend only the rest period. Both durations increase even though the total squared-acceleration integral remains unchanged. A rest interval may also allow some drainage or redistribution. A single duration cannot represent that mechanism.",
+  "## How many cycles should a test use?",
+  "For a stationary sinusoid at f Hz lasting D seconds, the cycle count is fD. For irregular loading, first obtain the stress history on the plane of interest. Remove or report the sustained shear bias separately. Identify reversals and use a declared counting method, such as rainflow counting with half cycles at unmatched ends.",
+  "$d8-4",
+  "Assume the laboratory curve has the form Nf = C τ raised to −m. Substituting it into the damage equality cancels C. This is how the power on the stress ratio enters the cycle count.",
+  "$f8-2",
+  "/Compare two cycles at 60 kPa and eight at 30 kPa using 60 kPa as the reference.|With m = 2 the eight smaller cycles contribute 2. The total is 4.|With m = 4 they contribute 0.5. The total is 2.5.|Exactly the same stress history gives different equivalent counts because the assumed resistance curves differ."
+ ],
+ [
+  "A pulse accelerates a particle in one direction and a second pulse brakes it to rest. The net velocity change is zero. Did the material experience no demand? Compare three ways of adding the same samples.",
+  "## Signed area, absolute area and squared area",
+  "Use four constant half-second segments at +0.10, −0.10, +0.02 and −0.02 g. Positive and negative velocities cancel in the signed acceleration integral. Taking absolute values counts every change in speed along the recording axis. Squaring gives stronger pulses more influence.",
+  "$f9-1",
+  "$f9-0",
+  "|Interval|CAV contribution|Integral of (a/g)²",
+  "|First second|2 × 0.10 × 0.5 = 0.10 g·s|0.0100 s",
+  "|Next second|2 × 0.02 × 0.5 = 0.02 g·s|0.0004 s",
+  "=e29",
+  "## How do real samples change the calculation?",
+  "A constant segment is convenient for hand calculations. A digitized record usually supplies values at successive instants. If you assume linear change between them, set a = aᵢ + (aᵢ₊₁ − aᵢ)x, where x runs from zero to one. Expand the square and integrate the constant, x and x² terms.",
+  "$d9-1",
+  "For CAV, a sign change creates two triangles. A straight line from +a to −a crosses zero halfway, giving total absolute area aΔt/2. Simply taking the absolute value of the net area gives zero.",
+  "## What exactly does standardized CAV discard?",
+  "Divide the processed trace into consecutive one-second windows using a documented time origin. Under the EPRI convention used here, retain the full absolute area of each window whose peak absolute acceleration reaches 0.025 g. This operation is a test on windows. It does not clip individual samples below the threshold.",
+  "The second window of our example peaks at 0.02 g. Standardized CAV is therefore 0.10 g·s. Double every acceleration and the second window now peaks at 0.04 g. Both windows qualify. Standardized CAV becomes 0.24 g·s, ordinary CAV doubles, and IA reaches about 0.641 m/s.",
+  "@",
+  "For the Kobe classroom summary, IA = 1.68744 m/s and CAV = 1,161.36764 cm/s = 11.61368 m/s. The implied squared-acceleration integral is 2gIA/π ≈ 10.54 m²/s³. The reported CAV alone cannot tell you how much survives one-second screening. You need the original windows.",
+  "## Which of these measures is energy in soil?",
+  "$f9-2",
+  "$f9-3",
+  "$d9-3",
+  "The key field question is which layer received the work. A surface accelerogram alone cannot supply the stress and strain at depth. A site response model supplies histories for a comparison with laboratory tests. Track pore pressure and deformation alongside energy.",
+  "## From shaking to a Newmark displacement",
+  "Imagine a block permitted to slide downhill only. Let the signed driving acceleration be positive downhill. At rest it starts moving when that acceleration exceeds aᵧ. While it moves, integrate a_drive − aᵧ. When velocity reaches zero, stop the sliding calculation until the next positive exceedance.",
+  "/A driving acceleration of 0.20 g lasts 0.20 s and then drops to zero. Let aᵧ = 0.10 g.|The net acceleration while driven is 0.981 m/s². At 0.20 s velocity reaches 0.1962 m/s. Area under this triangular velocity trace is 0.01962 m.|After the pulse the block is still moving. It brakes at 0.981 m/s², taking another 0.20 s to stop. The second triangle adds 0.01962 m.|Total movement is 0.03924 m or 39.24 mm. Stopping the integral as soon as demand falls below yield loses half the displacement.",
+  "*",
+  "## Where does an Arias-based regression fit?",
+  "For comparison, a historical USGS sliding-block regression uses the following fitted coefficients, with IA entered numerically in m/s, critical acceleration a_c as a fraction of g, and displacement in cm. Use only within an appropriate calibration context.",
+  "=e30",
+  "Take IA = 2 m/s and a_c = 0.15. The three terms give roughly 0.458 + 1.642 − 1.546 = 0.554. Raising 10 to that power gives about 3.58 cm. Changing IA to 1 gives about 1.25 cm. This empirical estimate and the two-triangle example use different inputs.",
+  ">Can two motions with equal IA move a block different distances?|Yes. Rearranging pulses preserves squared area yet changes the times at which a moving block decelerates to rest. Neither IA nor CAV preserves the full signed sequence."
+ ],
+ [
+  "A trace returns to nearly zero acceleration after shaking. Its integrated displacement continues to drift. Has the slope moved permanently? First calculate how much apparent movement a small instrument error can create.",
+  "## How a barely visible bias becomes 1.6 m",
+  "Suppose every sample contains a constant offset b = 0.002 m/s². Ignore the real motion for a moment and set initial errors to zero. The first integration gives a line. The second gives the area of a triangle beneath that line.",
+  "=e31",
+  "=e32",
+  "At 40 s the spurious velocity is 0.08 m/s. The triangle has area 40 × 0.08/2 = 1.6 m. The final displacement plot can look convincing even when the original error is only about 0.0002 g.",
+  "~",
+  "## Establish a defensible baseline",
+  "**Preserve the original.** Identify event, station, channel, orientation, sampling interval, time origin, units and processing status. Plot all components on a common time axis. Inspect gaps, constant plateaus, spikes, timing jumps and clipping. Filtering cannot recover saturated amplitudes.",
+  "**Check quiet intervals.** Estimate the pre-event mean where a stable quiet segment exists. Subtracting it corrects a constant offset. For a trend fit b₀ + b₁t by minimizing squared residuals over justified intervals. Document the intervals. A change of sensor tilt can require a piecewise model.",
+  "**Inspect all three histories.** Repeat the integration after each justified adjustment. Compare final velocity, displacement, pre-event noise and independent observations. Forcing both endpoints to zero can erase genuine permanent movement.",
+  "$f10-0",
+  "## Why is long-period motion so sensitive?",
+  "$d10-1",
+  "A high-pass filter suppresses slow drift. A low-pass filter suppresses rapid fluctuations, including noise above the useful band. A band-pass combines the two purposes. Choose the useful band by comparing signal and noise spectra with the frequencies needed for analysis.",
+  "$f10-1",
+  "=e33",
+  "@",
+  "?How could a reasonable filter remove the feature you want?",
+  "A system with period 2 s responds around 0.5 Hz. Putting the single-pass high-pass corner at exactly 0.5 Hz and filtering twice halves that frequency component. Compare candidate corners and inspect the resulting 2 s response. Zero-phase filtering is acausal. Pad the ends and inspect any motion appearing before the main pulse.",
+  "## Scale one ordinate or an entire band?",
+  "$f10-2",
+  "$d10-3",
+  "/The target-to-record ratios at two equally weighted periods are 2.0 and 1.125. Find the best common multiplier.|Average the two logarithms. Exponentiating gives √(2 × 1.125) = 1.5.|The scaled record is 1.5/2 = 75% of the first target and 1.5/1.125 = 133.33% of the other.|The log errors have opposite signs and equal magnitude. Meeting a mean-error objective does not ensure agreement at both periods.",
+  "## What spectral matching changes",
+  "A scalar multiplier preserves relative phases and normalized Arias duration. Matching adjusts the waveform, often with time-localized corrections. Calculate the response, locate misfits, apply constrained corrections and recalculate. Check the acceleration trace, velocity pulses, displacement, duration, IA, CAV, component consistency and usable period range again.",
+  ">Should you keep matching until every record is identical to the target?|That can suppress variability needed for the engineering question. Check the specified suite criterion and physical plausibility. A poor initial record may be better replaced by a compatible one."
+ ],
+ [
+  "On a map you see a fault trace close to a mine and a dense cluster of recorded earthquakes farther away. Which belongs in the hazard model? The line and the dots describe different evidence. We need a model that accounts for that evidence without counting the same activity twice.",
+  "## A trace is only the first line of a source model",
+  "A line on a map gives a surface position and strike. To construct a rupture plane you also need dip, depths to the upper and lower edges, length, segmentation, mechanism and uncertainty. A fault with evidence of young displacement deserves investigation even if no large event appears in the instrumental catalog. State the activity definition and time window used by the study.",
+  "|Source representation|Suitable evidence|Question for review",
+  "|Finite fault|Mapped geometry and a basis for recurrence|Can adjacent segments rupture together?",
+  "|Area or volume source|Seismicity with uncertain individual faults|How do depth and mechanism vary across the region?",
+  "|Smoothed seismicity|Spatial patterns in a sufficiently complete catalog|How does smoothing spread activity into quiet areas?",
+  "|Background component|Events unassigned to mapped sources|Has the mapped-fault contribution already been removed?",
+  "~",
+  "## Why counting dots per year can be misleading",
+  "Imagine the network doubles its number of stations. More small earthquakes become visible. A jump in the catalog rate may reflect detection. Plot counts through time in separate magnitude bands. Examine cumulative frequency against magnitude for breaks and repeat by period and subregion.",
+  "Merge duplicate agency entries carefully. Keep the original magnitude types, conversion relationships and residual uncertainty. Check depths and locations, identify possible blasts and decide how to handle aftershocks for the chosen occurrence model. Declustering changes the statistical population.",
+  "**Completeness magnitude Mc** is the lower magnitude above which the catalog is considered adequately recorded for a stated space and time window. An older catalog may be usable for large events over a much longer period. Divide counts by the appropriate duration for each band.",
+  "## From a frequency plot to a rate",
+  "$f11-0",
+  "@",
+  "$d11-1",
+  "## Is the largest observed event the largest possible event?",
+  "The catalog may span only a fraction of a fault cycle. Constrain maximum magnitude with rupture dimensions, segmentation, paleoseismic evidence, regional analogues and applicable scaling relationships. Retain defensible alternatives when the evidence cannot distinguish them.",
+  "$d11-3",
+  "/For b = 1, bounds 5 and 7, and a bounded rate 0.11/year, calculate two bin rates.|The retained probability before normalization is 1 − 10⁻² = 0.99.|The 5–6 bin receives (1 − 0.1)/0.99 = 0.90909. The 6–7 bin receives (0.1 − 0.01)/0.99 = 0.09091.|Multiply by 0.11 to obtain 0.10 and 0.01 per year. The sum returns the source rate.",
+  "## Check the slip budget independently",
+  "$f11-1",
+  "$f11-2",
+  ">Why did the regional calculation give 100 years but the fault calculation give 500?|The first counts every regional event of magnitude at least 6. The second assumes repeated characteristic rupture on one segment. They cover different populations.",
+  "## Which distance belongs in the next equation?",
+  "R_epi reaches the epicenter, R_hyp reaches the hypocenter, R_rup reaches the nearest point of the actual rupture surface, and R_JB reaches its horizontal projection. Rx is a signed horizontal distance referenced to the upper edge under a model-specific convention. Move the point where rupture begins without changing the rupture rectangle. Rhyp changes while Rrup can stay fixed."
+ ],
+ [
+  "Hold magnitude and rupture distance fixed. Could two events still produce different records? Change the direction of rupture, the fractured rock along the ray path or the soil beneath the receiver. A ground motion model (GMM), also called a ground motion prediction equation (GMPE), describes a distribution conditional on the predictors it includes.",
+  "## Why are distances and logarithms in the model?",
+  "Imagine the same radiated power crossing progressively larger spherical shells. Shell area scales with R². If wave energy flux scales with amplitude squared, doubling distance reduces amplitude to roughly half in this ideal body-wave picture. For waves confined to a shallow surface band, ideal cylindrical spreading can instead give a factor proportional to 1/√R.",
+  "Real materials also lose mechanical energy. Let amplitude decay by a small fraction over each distance step. A constant fractional decay gives an exponential after many steps.",
+  "$d12-1",
+  "Multiply a source term, a spreading term, an absorption term and a site term. Taking logs turns products into sums. Large events also change duration, rupture dimensions and frequency content, so magnitude scaling may include quadratic terms or a change of slope.",
+  "$f12-0",
+  "## Compute a median before computing a percentile",
+  "For a transparent hand calculation use a teaching model with R in km, Vs30 in m/s and Re = √(R² + 6²). Take strike-slip as the reference mechanism. Set A₀ to 0.25 g for PGA and 0.50 g for PSA at 0.8 s. These coefficients are illustrative and are independent of published NGA-West2 coefficients.",
+  "$d12-3",
+  "## Why 0.20 g can become 0.33 g",
+  "Consider a separate model with a PGA median of 0.20 g. Some earthquakes are consistently stronger than predicted across many receivers. Stations within one event also scatter around the event trend. Write ln Y = μ + η + δ, separating the between-event term η from the within-event term δ.",
+  "$f12-1",
+  "$f12-2",
+  "@",
+  "At T = 0.8 s another example has median PSA 0.45 g and σ = 0.60. At ε = 1 the answer is 0.45 exp(0.60) ≈ 0.820 g. Both the median and sigma can change with oscillator period.",
+  "/Return to the teaching equation with τ = 0.30 and φ = 0.40. Compute the two upper ordinates.|The common factor in this particular example is exp(0.5) = 1.64872.|Use unrounded medians. PGA is about 0.769 g. PSA at 0.8 s is about 1.538 g.|Setting Vs30 back to 760 m/s removes the site term. Re-evaluate rather than subtracting a constant g value.",
+  "## Selecting a model for a site in Vietnam",
+  "Classify the tectonic environment first. A model fitted to active shallow crustal earthquakes needs an applicability argument before transfer to another setting. Check the range of magnitudes, distances, mechanisms, measured site proxies, period range and horizontal component. Compare regional recordings in matching units and look for systematic residuals.",
+  "|NGA-West2 family|Distance inputs to inspect|Other controls to verify",
+  "|ASK14|Rrup, Rjb, Rx|Hanging wall, geometry and site response",
+  "|BSSA14|Rjb|Fault style, regional adjustments and site response",
+  "|CB14|Rrup, Rjb, Rx|Basin depth and hanging wall",
+  "|CY14|Rrup, Rjb, Rx|Rupture top, geometry and site response",
+  "|Idriss 2014|Rrup|Velocity domain, mechanism and applicability limits",
+  ">Why can low Vs30 stop increasing the short-period response at high input?|Soft soil can lose stiffness and dissipate more energy under strong strain. A nonlinear site term may then reduce short-period gain. Check the reference condition before applying an additional site-response model."
+ ],
+ [
+  "A nearby fault can produce a moderate event. A more distant fault can produce a large one. Which should control the check? Instead of deciding by magnitude or distance alone, calculate both motions at the same receiver.",
+  "## Set up comparable scenarios",
+  "Define the site point, horizon, velocity, damping, output component and intensity measures. Identify active sources and alternative segment combinations. Construct a credible rupture on each. A large magnitude requires enough rupture area. You cannot independently maximize magnitude and minimize distance if the two choices are geometrically incompatible.",
+  "A maximum credible earthquake (MCE) is a source or scenario concept under a specified framework. The shaking percentile used with it is an additional choice. A deterministic calculation states what the site may experience under a scenario without assigning that scenario a calendar date.",
+  "## Rebuild the three-source classroom example",
+  "Use the historical Cornell relationship in the teaching example. A is numerical peak horizontal acceleration in Gal, which means cm/s², and R is the distance in kilometres under that relation. This historical calculation illustrates the workflow. Use a justified contemporary model for a project.",
+  "=e34",
+  "?Why does the calculator display a number greater than six for acceleration?",
+  "For source 2, M = 7.7 and R = 25 km. The second 25 belongs to the equation. The logarithm acts on 50, giving ln 50 = 3.9120.",
+  "=e35",
+  "The result 6.31266 is still ln A. Exponentiate first to obtain 551.51 cm/s², then divide by 981 cm/s² per g. Repeat the same operations for each source.",
+  "|Source|M|R (km)|ln A|A (Gal)|PGA (g)",
+  "|1|7.3|23.7|6.0165|410.13|0.418",
+  "|2|7.7|25.0|6.3127|551.51|0.562",
+  "|3|5.0|60.0|3.0382|20.87|0.021",
+  "The larger magnitude of source 2 adds 0.859 × 0.4 ≈ 0.344 relative to source 1. Extra distance removes 1.80 ln(50/48.7) ≈ 0.047. Compare the two changes in the same log units to see why source 2 wins.",
+  ">What if a drawing gives 26.91 km while the table uses 25 km?|At 26.91 km the same equation gives about 0.526 g. This is more than rounding. Check which point, rupture geometry and distance measure the author used. Record both computations until the discrepancy is resolved.",
+  "## Construct a deterministic response spectrum",
+  "For a separate two-source comparison take A at Mw 6.3 and Rrup = 12 km and B at Mw 7.1 and Rrup = 40 km. Suppose the same damping and site convention apply to all spectral ordinates.",
+  "$f13-0",
+  "$f13-1",
+  "@",
+  "With σ = 0.50 everywhere, ε = 1 gives the envelope (0.462, 1.072, 0.594) g. Now remove that simplifying assumption. Use the new values of σ in the table below.",
+  "|Period|Median A / B (g)|σ A / B|A / B at ε = 1 (g)|Controls",
+  "|PGA|0.28 / 0.19|0.45 / 0.65|0.439 / 0.364|A",
+  "|0.2 s|0.65 / 0.42|0.50 / 0.60|1.072 / 0.765|A",
+  "|0.8 s|0.34 / 0.31|0.40 / 0.65|0.507 / 0.594|B",
+  "|1.0 s|0.22 / 0.36|0.50 / 0.60|0.363 / 0.656|B",
+  "## Why did the controlling source change at 0.8 s?",
+  "$d13-1",
+  "/At 0.8 s, determine the crossover and the error from keeping only A.|ε* = ln(0.34/0.31)/(0.65 − 0.40) ≈ 0.369. A controls at the median, B above this crossing.|At ε = 1, A gives 0.507 g and B gives 0.594 g.|Keeping A would understate this upper envelope by about (0.594 − 0.507)/0.594 = 14.6%. Compute the percentile first and envelope second."
+ ],
+ [
+  "Suppose two faults can both produce 0.25 g at a site. One ruptures more frequently. The other is less active but more likely to produce strong shaking when it does rupture. Which contributes more to hazard? Count expected exceedances from each.",
+  "## Build the Cornell–McGuire integral",
+  "Draw boxes in magnitude and rupture distance. A source produces ν events per year above the chosen minimum magnitude. A fraction pⱼ of these lie in magnitude bin j. Of those, pₖ|ⱼ fall within distance bin k. Larger ruptures can reach closer to a site, so keeping the conditional distance matters.",
+  "=e36",
+  "The first term gives the units. Each probability discards events outside the condition. Summing mutually exclusive bins is the law of total probability applied to rates. Shrink the bins to obtain the continuous expression.",
+  "$f14-0",
+  "$f14-1",
+  "## Two cells, one site",
+  "Take the bins below as the entire source model for a teaching calculation. Their event rates already include magnitude and distance weights.",
+  "|Bin|Events per year|P(PGA > 0.25 g given event)|Exceedances per year",
+  "|A|0.020|0.08|0.0016",
+  "|B|0.005|0.10|0.0005",
+  "|Total|0.025|Weighted average 0.084|0.0021",
+  "?Why does A dominate if it is less likely to exceed 0.25 g per event?",
+  "A sends four times as many events into the calculation. The two contributions are rates, so add them. Recompute this table at every threshold to trace a decreasing hazard curve. The plot uses a smooth illustrative power law through our one calculated point.",
+  "@",
+  "## Convert a rate into an exposure probability",
+  "Divide t years into n short intervals. In a stationary Poisson model, the probability of zero exceedances in one small interval is approximately 1 − λt/n. Multiply over independent intervals. As n tends to infinity the product tends to exp(−λt). The complement counts one or more occurrences.",
+  "$f14-2",
+  "$f14-3",
+  "|Return period in years|475|1,000|2,475|5,000|10,000",
+  "|P in 50 years|9.99%|4.88%|2.00%|1.00%|0.50%",
+  "## Which events should we investigate?",
+  "$d14-1",
+  "A broad or multimodal distribution deserves several scenarios. A mean magnitude paired with a mean distance may fall in an almost empty bin. Examine the joint distribution and repeat at the periods relevant to the wall or dam.",
+  "~",
+  "## Construct the UHS, one period at a time",
+  "Hold damping and the annual rate fixed. At each oscillator period T, build the hazard curve for the spectral ordinate. Read off the motion at the target rate, then plot the ordinates against T. This makes a **uniform hazard spectrum**.",
+  "$d14-3",
+  "*",
+  "## Mean hazard and fractiles",
+  "/Three plausible models give annual rates 0.001, 0.002 and 0.005 at 0.25 g. Their logic-tree weights are 0.2, 0.5 and 0.3. Find the mean and two fractiles.|The weighted average is 0.0002 + 0.0010 + 0.0015 = 0.0027/year.|Cumulative weights in ascending order are 0.2, 0.7 and 1.0. Using the weighted step distribution, the 50th fractile is 0.002 and the 84th is 0.005/year.|To obtain a mean-hazard UHS, form the mean hazard curve at each period first and invert it. Averaging branch spectra after inversion generally gives another result.",
+  ">Does one record have a 1/500 annual rate of exceeding the whole UHS?|The equal rates apply separately at individual periods. Joint exceedance requires a dependence model. Different ruptures may dominate different parts of the spectrum."
+ ],
+ [
+  "Two dams could have identical shaking hazard and very different downstream consequences. Conversely, two facilities with the same consequence class can have very different design accelerations. Separate the consequences, the loading criterion and the engineering response.",
+  "## What must still work after shaking?",
+  "Read each acronym together with its definition in the design basis. Organizations can attach different names to similar checks.",
+  "|Term|Question to ask|Example evidence",
+  "|OBE · Operating Basis Earthquake|Which functions must remain available or quickly recoverable?|Access, drainage, equipment and inspection capability",
+  "|MDE · Maximum Design Earthquake|Which severe loading is being used in design?|Approved motions and acceptance criteria for each failure mode",
+  "|SEE · Safety Evaluation Earthquake|Can the facility maintain essential safety functions under a severe evaluation event?|Containment, residual geometry, seepage control and post-shaking stability",
+  "|MCE · Maximum Credible Earthquake|Which severe rupture is considered physically credible at a specified source?|Magnitude, rupture geometry, closest approach and ground motion convention",
+  "An MCE is a source concept. Obtaining a site spectrum also requires the ground motion model, damping, site condition and a treatment of variability. A design basis may explicitly relate MDE and SEE. Read those definitions before ordering earthquake levels by severity.",
+  "~",
+  "## How does a consequence class enter the calculation?",
+  "Consider credible release scenarios and downstream exposure. Evaluate potential loss of life, affected population, environmental damage, health, social and cultural effects, and infrastructure and economic effects. An assessment can change as downstream development or storage geometry changes. Neither dam height alone nor a computed factor of safety establishes the class.",
+  "The following is a reading aid for the **2020 Global Industry Standard on Tailings Management**, Annex 2, Table 3. Entries give reciprocal annual exceedance probabilities for seismic loading. Check the full table, its notes, alternatives, lifecycle provisions and applicable requirements before using a value.",
+  "|Consequence class|Operations and closure, active care|Post-closure, passive care",
+  "|Low|200|10,000",
+  "|Significant|1,000|10,000",
+  "|High|2,475|10,000",
+  "|Very High|5,000|10,000",
+  "|Extreme|10,000|10,000",
+  "A label from another system needs its own consequence definitions. Do not infer a GISTM class from a similar-sounding project label. This lesson assigns no actual facility a class.",
+  "## Is a rare earthquake irrelevant over a short project life?",
+  "$f15-0",
+  "@",
+  "## From a criterion to a spectrum",
+  "Suppose the approved return period is 2,475 years for one check. Obtain the hazard model for the reference rock condition, horizontal component convention and damping. Read PGA and spectral accelerations from their respective curves. Illustrative ordinates might be 0.25 g PGA, 0.60 g at 0.2 s and 0.40 g at 1.0 s. Their ratios to PGA are 2.4 and 1.6. Scaling PGA alone cannot establish those ratios.",
+  "Compare relevant deterministic scenarios under the chosen criteria. Account for site response once, develop the specified design spectrum, and select compatible records covering duration, direction and relevant periods. Compute the performance quantity with a model capable of representing it.",
+  "?How do the guidance documents fit together in Vietnam?",
+  "Review the governing jurisdiction and facility scope with the responsible engineer. Distinguish statutory requirements, approved project criteria and adopted international guidance. Read ICOLD dam seismic guidance alongside any specified CDA or ANCOLD guidance, including their editions and definitions of consequences and performance. Record assumptions and resolve differences explicitly.",
+  "For a Vietnamese project, check the scope and adopted editions of the TCVN 9386 earthquake-resistance series, including Parts 1 and 5, along with applicable mining, dam and tailings provisions. A building spectrum alone cannot establish containment performance. Keep a register of the document, provision, scope, loading, failure mode and acceptance test.",
+  "## A complete freeboard check",
+  "$f15-1",
+  "$d15-2",
+  "/What if a local segment settles 0.60 m instead of 0.35 m?|The lowest crest elevation becomes 101.40 m. The water elevation in this combination is 100.20 m.|Available freeboard falls to 1.20 m. The margin becomes −0.05 m.|The local section misses this assumed requirement. Check the deformation distribution, uncertainty and load combination, then investigate mitigations. A negative margin alone does not predict a breach.",
+  ">Would a positive freeboard margin finish the review?|No. Investigate cracking, loss of strength, damaged filters, deformation of outlets, new seepage paths and delayed instability. Each mechanism needs a separate performance check."
+ ],
+ [
+  "Place a small mass on a flexible rod fixed to a moving table. Slide the table slowly and the mass follows. Jerk the table to the right. At first the mass appears to move left when viewed from the table. A camera fixed to the room sees almost no motion of the mass at that instant. Both observations can be correct.",
+  "## What does one degree of freedom mean?",
+  "One independent coordinate u describes the deformation. The support displacement u_g is already prescribed. Its time dependence does not add another unknown. Imagine the distributed inertia of a machine platform concentrated in mass m, with restoring stiffness k and a viscous damper c between mass and base.",
+  "|Quantity|What would you measure?|SI unit",
+  "|m|Force needed per unit acceleration|kg",
+  "|k|Increase in restoring force per unit deformation|N/m",
+  "|c|Increase in resisting force per unit relative speed|N·s/m",
+  "|u|Position of the mass relative to its base|m",
+  "|x|Position of the mass in an inertial frame|m",
+  "=e37",
+  "A dot means one time derivative. Two dots give acceleration. Move the slider and subtract the support reading from the mass reading. The drawing illustrates coordinate addition with prescribed positions.",
+  "@",
+  "## Isolate the mass and draw its forces",
+  "Choose rightward positive. A stretched spring pulls the mass back with force −ku. A dashpot opposes the **difference** in velocities with force −c u̇. Newton's second law uses acceleration measured in the room. With no applied force on the mass, start here.",
+  "=e38",
+  "Collect terms containing the unknown u on the left. The known base acceleration moves to the right.",
+  "=e39",
+  "$f16-0",
+  "## What sets the time scale?",
+  "$f16-1",
+  "$f16-2",
+  "~",
+  "## One instant during the earthquake",
+  "$d16-1",
+  "/At this same instant a_g = +0.33 g. How can the relative acceleration be negative?|Convert the ground acceleration to 3.2373 m/s². The ground accelerates faster to the right than the mass.|Subtract it from the absolute acceleration. The result is ü = 2.10 − 3.2373 = −1.1373 m/s².|Check in the relative equation. The left side is −1,137.3 − 100 − 2,000 = −3,237.3 N, matching the effective input.",
+  "## How do we advance through a whole record?",
+  "A second-order equation needs two initial conditions, usually u₀ and v₀. Obtain the initial acceleration from equilibrium. An infinitesimal ground acceleration acting over ds changes the relative velocity by −a_g(s) ds. Let that kick decay freely until t, then add the contributions of earlier kicks.",
+  "$d16-3",
+  ">Try a 20,000 kg system with k = 8 MN/m, ξ = 5% and a sudden 0.20 g base acceleration from rest.|ωₙ = 20 rad/s, Tₙ = 0.314 s and c = 40,000 N·s/m. At the onset u = u̇ = 0, so ẍ = 0 and ü = −0.20 g. Moments later the internal forces develop."
+ ],
+ [
+  "Pull the oscillator aside by 10 mm, hold it still and release it. You know the displacement and velocity at release. Why does it pass through equilibrium instead of stopping there? The spring has converted its stored energy into speed. At zero extension the restoring force vanishes, while the mass is still moving.",
+  "## Start with no energy loss",
+  "Set the external force and ground acceleration to zero. Divide the remaining equation by m. In the undamped case ü = −ωₙ²u. Sine and cosine both satisfy this relation, so combine them with two independent coefficients.",
+  "=e40",
+  "At t = 0 the cosine coefficient supplies u₀. Differentiate and evaluate again at zero. The sine coefficient times ωₙ must equal v₀. For u₀ = 0 and v₀ = 0.05 m/s with ωₙ = 10 rad/s, the amplitude is 5 mm. Maximum displacement occurs a quarter-cycle after the velocity kick.",
+  "## Add a dashpot",
+  "Try u = exp(st). Every derivative multiplies by s. The nonzero exponential cancels and leaves a quadratic equation.",
+  "=e41",
+  "$d17-1",
+  "=e42",
+  "$f17-0",
+  "$f17-1",
+  "$d17-2",
+  "## What happens at and above critical damping?",
+  "For ξ = 1 the roots coincide. Use t times the exponential as the second independent solution. For ξ > 1 the two different real roots give two decays. The slowly decaying term can make a very heavily damped system take a long time to return.",
+  "=e43",
+  "=e44",
+  "@",
+  "## Estimate damping from measured peaks",
+  "Mark consecutive maxima of the same sign relative to the true equilibrium line. After one damped period T_d the trigonometric factor repeats. Its ratio cancels, leaving only the exponential decay.",
+  "=e45",
+  "$f17-2",
+  "/The elapsed time between those peaks is 1.8 seconds. Recover the frequency and predict the next peak.|T_d = 1.8/3 = 0.60 s. Then Tₙ = T_d √(1 − ξ²) = 0.5993 s and fₙ ≈ 1.669 Hz.|The amplitude ratio for one cycle is exp(−0.30543) ≈ 0.737. The next peak should be near 2.95 mm.|Plot ln of all resolvable peak amplitudes against cycle number. A changing slope can indicate amplitude-dependent damping, beating or a noisy record.",
+  "## Where did the energy go?",
+  "$f17-3",
+  ">Can we assign all of this decay to soil hysteresis?|A measured mode can also lose energy to radiating waves, joints, apparatus friction or adjacent modes. A controlled hysteresis test estimates material loss from loop area. Compare like strain amplitudes and boundary conditions."
+ ],
+ [
+  "A ground record contains three cosine waves. Their amplitudes are 0.08 g, 0.04 g and 0.15 g. A structure responds most strongly to the **0.04 g** component. How can the smallest input become the largest output? Imagine pushing a swing. The timing of each push matters as much as its size.",
+  "## Direct force on a fixed-base oscillator",
+  "First apply a force P₀ cos ωt directly to the mass. A linear oscillator has a free transient determined by the initial conditions and a forced part at the driving frequency. For positive damping the transient eventually decays. To find the steady part write the cosine as the real part of a rotating complex number.",
+  "=e46",
+  "The symbol i satisfies i² = −1. Differentiating a rotating vector multiplies it by iω. Differentiating twice multiplies it by −ω². Cancel the common exponential from the force equation.",
+  "$f18-0",
+  "$d18-1",
+  "$f18-1",
+  "## Change the experiment to a moving base",
+  "A ground acceleration amplitude A_g produces an effective load of −mA_g. The relative displacement amplitude is A_g DMF/ωₙ². To recover absolute acceleration, add the ground term as a complex vector before taking the magnitude.",
+  "=e47",
+  "$f18-2",
+  "## Reconstruct the three-frequency response",
+  "Let fₙ = 1.5 Hz and ξ = 5%. Tₙ is 0.6667 s. The cosines below have frequencies 0.5, 1.5 and 4 Hz because the argument of each cosine is 2πft.",
+  "=e48",
+  "|f in Hz|r|Absolute gain|Output amplitude|Phase shift",
+  "|0.5|0.333|1.125|0.0900 g|−0.24°",
+  "|1.5|1.000|10.050|0.4020 g|−84.29°",
+  "|4.0|2.667|0.169|0.0254 g|−162.57°",
+  "/Recover the absolute acceleration in steady state.|Multiply each input amplitude by its gain. Put the corresponding phase shift inside each cosine, converting degrees to radians if needed.|At t = 0 the input is 0.27 g. The output is about 0.0900 cos(−0.24°) + 0.4020 cos(−84.29°) + 0.0254 cos(−162.57°) = 0.1058 g.|Search over the common repeat interval of 2 s. The largest absolute value is approximately 0.4987 g near 0.1411 s. The sum of amplitudes, 0.5174 g, is only an upper bound.",
+  "*",
+  "## What if shaking lasts just one cycle?",
+  "Steady state assumes the loading has continued long enough. To start from rest, add the free solution of Lesson 17 with initial displacement and velocity opposite to those of the particular solution. At cutoff carry the actual displacement and velocity forward into free decay.",
+  "$d18-3",
+  "@",
+  "/Apply 0.05 g to a 2 Hz oscillator at resonance with 5% damping.|ωₙ = 4π rad/s. The steady relative amplitude is 0.4905 × 10/(4π)² = 0.0311 m.|The steady absolute acceleration amplitude is 0.05√101 = 0.5025 g.|The transient time scale 1/(ξωₙ) = 1.59 s exceeds a one-cycle input of 0.50 s. The transient envelope still retains exp(−0.5/1.59) ≈ 73% of its starting scale. Solve the finite history for the actual peak.",
+  "~",
+  ">Why is high damping helpful near resonance but sometimes less effective at high frequency?|A dashpot removes energy each cycle. It also provides a velocity-dependent transmission path. At large r, absolute gain tends toward 2ξ/r for nonzero damping, compared with about 1/r² without damping."
+ ],
+ [
+  "In Lesson 18 someone gave us the frequencies of three waves. In a field record the instrument gives us thousands of numbers in time order. How do we identify the waves inside them? Try a candidate frequency and see whether the data keep adding in step with it.",
+  "## Why use complex numbers?",
+  "Plot z = a + ib as a vector from the origin to (a,b). Its length is √(a² + b²), its phase is atan2(b,a). Euler's identity eⁱᶿ = cos θ + i sin θ packages both projections. Multiplication by e⁻ⁱᶿ rotates the vector backwards by θ.",
+  "If a signal rotates at the proposed frequency, the backward rotation freezes it. A different frequency keeps rotating. Over an integer number of complete turns its opposing projections cancel. This cancellation is called orthogonality.",
+  "## Derive the Fourier series",
+  "Represent a repeating signal of period L as a sum of rotating waves at integer multiples of 1/L. Multiply by the conjugate of the mth wave and integrate over a period.",
+  "=e49",
+  "$d19-1",
+  "## From periodic waves to a transient",
+  "Let L grow while a finite pulse remains inside the interval. Frequency spacing Δf = 1/L shrinks. The coefficient cₖ equals the transform integral over that interval times Δf. The reconstruction sum approaches an integral.",
+  "$f19-0",
+  "=e50",
+  "## Four samples by hand",
+  "$f19-1",
+  "|n|xₙ|Rotation at k = 1|Product",
+  "|0|0|1|0",
+  "|1|1|−i|−i",
+  "|2|0|−1|0",
+  "|3|−1|i|−i",
+  "/Recover amplitude and phase.|The products sum to −2i. At k = 0 the sum is zero. At k = 2 the alternating sum is zero. At k = 3 the answer is the conjugate +2i.|The four coefficients are [0, −2i, 0, 2i]. The last bin represents −1 Hz. The one-sided 1 Hz amplitude is 2 × 2/4 = 1 m/s² and its phase is −π/2.|Reconstruct cos(2πt − π/2). The four sample values are exactly [0, 1, 0, −1]. Do not double DC or the unique Nyquist bin of an even-length record.",
+  "$d19-3",
+  "## What did the instrument lose?",
+  "At sampling frequency 20 Hz the samples of a 14 Hz cosine also fit a 6 Hz cosine. Once aliased they cannot be separated from the sampled values alone. Filter before reducing sample rate and allow a transition band below Nyquist.",
+  "@",
+  "A finite time cut multiplies a long record by a rectangular window. In frequency this spreads a tone across the window spectrum. A non-integer number of cycles makes the repeated ends disagree and leakage becomes conspicuous. Hann or tapered cosine windows reduce edge discontinuity at the cost of broadening peaks. Use the window mean to correct coherent tone amplitude and mean square for broadband power. Zero padding gives closer plotted samples of the transform while the actual observation duration still sets resolving power.",
+  "## Check the energy and estimate a site response",
+  "$f19-2",
+  "$f19-3",
+  "$d19-4",
+  ">Why can one unaveraged pair of transforms show perfect coherence?|For one nonzero pair the numerator and denominator cancel algebraically. Use meaningful averages or smoothing. Inspect stationarity, taper and sensor synchronization."
+ ],
+ [
+  "A report shows PGA = 0.30 g. At 0.66 s the plotted acceleration is 0.80 g. Was the ground acceleration measured incorrectly? Picture a row of small oscillators standing on a shaking table. One sensor on the table measures the input. Sensors on the oscillators see different motions because their springs and masses differ.",
+  "## What does one point on the spectrum mean?",
+  "Fix the damping ratio, for example 5%. Pick a period T. Give that oscillator the **entire** record, followed by enough time to capture free vibration. The horizontal coordinate T describes the oscillator. It does not mark the instant in the earthquake at which a peak occurred.",
+  "=e51",
+  "The dots refer to time. u is relative to the base. Dividing by mass makes the equation independent of the specific mass once T and ξ are set. For each period start again from the specified initial conditions.",
+  "$f20-0",
+  "## Why introduce pseudo quantities?",
+  "A designer often wants maximum spring force. Hooke's law gives that from maximum relative displacement. Dividing the force by m gives acceleration units. Equating peak elastic energy to an equivalent kinetic energy gives velocity units. Both use the same displacement peak.",
+  "$d20-3",
+  "$d20-4",
+  "$f20-1",
+  "## Revisit the 0.66 second oscillator",
+  "/Read an illustrative 5% damped spectrum at T = 0.66 s. PGA is 0.30 g, PSA is 0.80 g. What does each number imply?|ωₙ = 2π/0.66 = 9.520 rad/s. Thus k/m = 90.63 s⁻² and c/m = 0.952 s⁻¹. Convert PSA to 0.80 × 9.81 = 7.848 m/s².|Divide by 90.63 to get S_d = 0.0866 m, or 86.6 mm. Divide 7.848 by 9.520 to get PSV = 0.824 m/s.|The spectral ratio PSA/PGA is 2.67. The shaking table has a single acceleration history. The flexible oscillator develops a much larger restoring force per unit mass.",
+  "|Quantity|Illustrative value|How obtained",
+  "|PGA|0.30 g|Peak of the input",
+  "|S_d|86.6 mm|Peak relative movement",
+  "|S_v|0.900 m/s|Assumed separate reading of the velocity history",
+  "|PSV|0.824 m/s|ωₙ times S_d",
+  "|S_a,abs|8.05 m/s²|Assumed separate reading of absolute acceleration",
+  "|PSA|7.848 m/s²|ωₙ² times S_d",
+  "The two assumed history readings illustrate why saving only a PSA curve cannot recover all five spectra. A second way to see the difference is to compare the two computed traces below.",
+  "$f20-2",
+  "=e52",
+  "=e53",
+  "## Build the curve numerically",
+  "Use the average-acceleration Newmark integration method with β = 1/4 and γ = 1/2. Here a denotes the relative acceleration. Begin from u₀ = v₀ = 0 and a₀ = −a_g(0). At time step h form predictors excluding the new acceleration.",
+  "=e54",
+  "$d20-1",
+  "Repeat to the last time step. Update each maximum separately. Repeat for a grid of periods. Check by reducing the time step, refining near narrow peaks and ensuring the input sampling supports the frequency band. A stable integration method can still have period error.",
+  "## An independent record you can reproduce",
+  "The interactive calculation uses this artificial four-second input, followed by four seconds of zero input. It uses h = 0.005 s. This example has its own PGA and differs from the illustrative 0.80 g reading above.",
+  "=e55",
+  "@",
+  "|Period|PSA at 5%|Peak absolute acceleration at 5%",
+  "|0.20 s|0.3480 g|0.3492 g",
+  "|0.50 s|0.4436 g|0.4455 g",
+  "|0.66 s|0.8521 g|0.8564 g",
+  "|1.00 s|0.1601 g|0.1616 g",
+  "|1.50 s|0.0406 g|0.0415 g",
+  "*",
+  "## How to read a design plot",
+  "A tripartite plot uses log T and log PSV. Constant S_d gives PSV = 2πS_d/T, a line with slope −1. Constant PSA gives PSV = PSA × T/(2π), a line with slope +1. Constant PSV is horizontal. These diagonal scales read the same displacement-based solution.",
+  "At very short periods a stiff oscillator tends to follow the ground, so PSA tends to PGA for a suitably resolved record. At long periods a nearly stationary mass can see large relative displacement with small acceleration. Damping generally suppresses resonance peaks. A 5% reference describes the oscillator used to build the curve and does not assign the soil a uniform damping ratio.",
+  "An elastic spectrum uses a linear restoring force. For an inelastic calculation choose yield force, post-yield stiffness and a loading rule. Integrate the resulting history and measure ductility μ = max|u|/u_y. If 80 mm occurs with u_y = 40 mm the demand is 2. For a constant-ductility spectrum iterate the yield strength until the target μ is achieved at each period.",
+  "A design spectrum may involve smoothing, prescribed shapes and project factors. A UHS joins separate equal-rate ordinates from Lesson 14. A single-record spectrum belongs to one history. Check which curve is in front of you before reading an ordinate.",
+  ">Can I take 0.80 as the horizontal pseudo-static coefficient k_h?|That would assign the peak spring demand of one elastic oscillator to a sliding mass. Selecting k_h requires the mechanism, spatial averaging, allowable displacement, hazard level and applicable design method. PSA alone supplies none of those decisions."
+ ],
+ [
+  "Hold the bottom of a stack of soft rubber sheets and move the top sideways. Each sheet pulls its neighbor. When you make the material stiffer the disturbance travels faster. When you add mass, more force is needed for the same acceleration. The ratio between stiffness and density sets the square of the wave speed.",
+  "## Take a slice of thickness dz",
+  "Let z increase downward and u be horizontal displacement. If both faces move by the same amount there is translation but no distortion. The difference in their movements divided by their separation is engineering shear strain. In a very small elastic excursion the stress is proportional to strain.",
+  "=e56",
+  "The horizontal tractions on the two faces oppose one another. Their difference dτ acting on area A must accelerate a mass ρ A dz. This is Newton's second law applied locally.",
+  "=e57",
+  "Divide by A dz and take the limit of a vanishing slice. For a layer with constant G, insert the stress law.",
+  "=e58",
+  "=e59",
+  "?Where does the square come from?",
+  "Try any smooth pulse u = F(z − Vt). Differentiating twice with respect to z gives F″. Each time derivative brings down −V, so the second derivative in time gives V²F″. Both sides can agree for any pulse only when V² = G/ρ.",
+  "$f21-0",
+  "## Relate shear, compression and volume change",
+  "$f21-1",
+  "$f21-2",
+  "$d21-3",
+  "## From a laboratory arrival to stiffness",
+  "/Two bender element tips are 0.100 m apart. A shear arrival is marked at 0.55 ms. An independent system calibration gives 0.05 ms delay.|Subtract the delay. The travel time is 0.50 ms = 0.00050 s.|Divide path by corrected time. Vₛ = 200 m/s, so at 1,800 kg/m³ we recover Gmax = 72 MPa.|Ignoring delay gives 181.82 m/s and 59.50 MPa, about 17.4% too low. Confirm the arrival using polarity reversal, several frequencies and a defensible path length.",
+  "$d21-1",
+  "~",
+  "## Why does stiffness vary with depth?",
+  "Increasing mean effective stress p′ generally tightens grain contacts. Void ratio e, grading, cementation, fabric, stress history and overconsolidation ratio OCR can also change stiffness. A common empirical structure uses a pressure scale pₐ so the fitted coefficient is dimensionless.",
+  "=e60",
+  "If n = 0.5, doubling p′ at fixed state multiplies Gmax by √2 and Vₛ by 2 to the power ¼. Correlations with cone resistance or penetration counts can fill gaps when calibrated to local wave measurements. Record the material class, stress normalization and prediction scatter.",
+  "## Assemble the velocity profile",
+  "Use geological and CPTu boundaries to organize interval measurements. Compare downhole or seismic cone travel times with crosshole paths, and check whether MASW or SASW dispersion supports the same layering. Thin slow seams can be smoothed by surface-wave inversion. Retain alternate profiles that fit the resolution of the data.",
+  "$f21-3",
+  "@",
+  ">With density 1,900 kg/m³ in both layers, what moduli go into the model?|42.75 and 171 MPa. Assign them separately. A single Vₛ₃₀ cannot locate a soft seam or describe contrasts below 30 m."
+ ],
+ [
+  "A small wave gives Gmax = 80 MPa. Extrapolate that slope to 0.15% strain and you predict 120 kPa of shear stress. A cyclic test on the same material gives only 48 kPa at the reversal point. Which measurement should we use?",
+  "Both can be correct. A very small wave probes the stiffness of the existing contacts. Larger motion causes contact sliding and rearrangement. We need to state the amplitude and which slope we measured.",
+  "## Build a curve from two physical limits",
+  "At tiny positive strain require τ ≈ Gmax γ. At large strain suppose stress approaches a finite mathematical limit τ_lim. The Hardin–Drnevich hyperbola is a simple interpolation. Assume γ/τ varies linearly with γ. The intercept is fixed by initial compliance. The slope follows from the limiting stress.",
+  "=e61",
+  "$f22-0",
+  "## Two different slopes at one point",
+  "$f22-1",
+  "$f22-2",
+  "@",
+  "/Reconcile the two measurements at the start.|Convert 0.15% to 0.0015. Multiply the secant modulus 32,000 kPa by that strain to get 48 kPa.|A linear extrapolation would give 80,000 × 0.0015 = 120 kPa. Even the mathematical limit of the hyperbola is lower than this extrapolation.|At fixed density the compatible shear speed is √0.40 = 0.632 of the initial speed. A 200 m/s layer would slow to 126.5 m/s and its quarter-wave period would grow by a factor of 1.58.",
+  "## Fit a reduction curve to test data",
+  "$d22-1",
+  "Plasticity index PI measures the water-content interval between liquid and plastic limits. In the Vucetic–Dobry families higher PI typically shifts substantial modulus reduction toward larger strain. Use soil type and test conditions to judge the match. A high PI alone does not define a damping curve for every material.",
+  "$d22-3",
+  "For granular deposits the Menq framework uses grading and confinement. For example, a commonly used form for reference strain in percent uses the uniformity coefficient Cᵤ = D₆₀/D₁₀.",
+  "=e62",
+  "At Cᵤ = 4 and p′ = pₐ this gives about 0.0522%. Check grain size, fines, plasticity, stress range and preparation against the calibration. For crushed rock, cemented soils or tailings outside the source population, use measured curves and test sensitivity.",
+  "## Close the strain–stiffness calculation",
+  "Start with Gmax and small-strain damping. Compute the shear strain history. Suppose the peak is 0.20% and the selected effective factor is 0.65. Use 0.13% to read the curves. In the original hyperbola G becomes 80/(1 + 1.3) = 34.78 MPa. Update damping at the same strain and solve again. The next strain depends on the changed wave speed and resonance.",
+  ">Will repeating this loop reproduce degradation over 30 cycles?|Iteration updates one representative stiffness for the record. True cycle-by-cycle changes require constitutive memory or separate cycle-dependent tests. Iteration count is a numerical quantity."
+ ],
+ [
+  "Push a soil specimen sideways and bring it back. Loading and unloading follow different paths. The actuator did work on the outward trip and recovered less on the way back. Where is the missing work on a plot of shear stress against shear strain?",
+  "## Convert work into an area",
+  "Take a specimen of area A and height h. A small shear strain increment dγ moves the top by h dγ. The applied force is τA. Work divided by volume Ah is τ dγ. Around a closed cycle the signed integral encloses the hysteresis loop. Its magnitude is the energy dissipated per unit volume.",
+  "=e63",
+  "A kPa times a dimensionless strain is a kJ/m³. A chart drawn with a percent axis must be divided by 100 when measuring its area.",
+  "$d23-1",
+  "$d23-3",
+  "## Why is the denominator 4π?",
+  "Compare the loop with a viscous oscillator moving sinusoidally, u = U sin ωt. The dashpot power is c u̇². Average cos² over one period to get one half. Integrate over 2π/ω.",
+  "=e64",
+  "For the equivalent comparison at ω = ωₙ substitute c = 2ξmωₙ and k = mωₙ². The result is 2πξkU², or 4πξ times the peak reference energy ½kU². Apply the same ratio to work per unit volume. The triangular area uses secant stiffness.",
+  "$f23-0",
+  "@",
+  "## Describe losses in a wave calculation",
+  "$f23-1",
+  "**Masing unloading** starts at a reversal (γ₀, τ₀). For a symmetric backbone F, set τ − τ₀ = 2F[(γ − γ₀)/2]. The initial return slope recovers the small-strain tangent. Extended rules track nested reversals. Non-Masing models adjust these paths so loop widths can fit measured losses separately from stiffness.",
+  "$d23-7",
+  "$d23-6",
+  "## Radiation and numerical damping",
+  "Energy can also leave a model in outward-travelling waves. This radiation loss occurs even if the medium itself is elastic. Absorbing boundaries represent outgoing energy. Material hysteresis represents a different loss inside the soil.",
+  "$f23-2",
+  "$d23-8",
+  "*",
+  "## Compare two simulated cycles",
+  "|Cycle|γₐ|τₐ|ΔW in kJ/m³|Gsec|Equivalent damping",
+  "|1|0.40%|40 kPa|0.120|10 MPa|11.94%",
+  "|9|2.00%|36 kPa|0.720|1.8 MPa|15.92%",
+  "/Check cycle 9 and interpret its stiffness.|γₐ = 0.02. Gsec = 36/0.02 = 1,800 kPa. Wₛ = 0.5 × 36 × 0.02 = 0.36 kJ/m³.|ξ = 0.72/(4π × 0.36) = 15.92%. The stiffness ratio to cycle 1 is 1.8/10 = 0.18.|If an independent small-strain test gives Gmax = 60 MPa, G₉/Gmax = 0.03. Strain changed too, so this comparison alone cannot isolate cycle damage.",
+  ">What if the loop never closes?|Report permanent strain and the chosen cycle bounds. Separate stored work from dissipation where possible. Artificially joining distant endpoints can create an area the specimen never traced."
+ ],
+ [
+  "Picture two saturated specimens with equal density and identical stress pulses. Open the drainage valves of one. Keep the other closed. Both grain skeletons tend to contract under shearing. One specimen can settle while expelling water. What can the other one do?",
+  "## Follow the water and the grain contacts",
+  "In a sufficiently slow drained test, water escapes and the specimen can change volume. In rapid undrained shearing of a saturated specimen, water and grains are nearly incompressible. A contractive tendency raises pore pressure. Under unchanged total normal stress the effective contact stress falls by the same amount. A dilative tendency can reverse part of this rise.",
+  "=e65",
+  "Monotonic loading follows one principal direction toward a limiting state. Cyclic loading repeats or reverses increments. Each reversal can encounter a new fabric, effective stress and accumulated strain. A specimen with almost zero net shear strain after a cycle can still have generated pore pressure.",
+  "~",
+  "## Define the experiment before reporting a ratio",
+  "|Control|Held to the target|What reveals change",
+  "|Stress-controlled cyclic test|Stress amplitude and bias|Growing strain, drift and pore pressure",
+  "|Strain-controlled cyclic test|Strain amplitude and bias|Changing stress range and loop area",
+  "|Drained shear|Boundary pore pressure with time for drainage|Volume change",
+  "|Undrained shear|No net exchange of pore water|Excess pressure and effective stress path",
+  "$f24-0",
+  "$d24-1",
+  "## Add the static shear bias",
+  "/Set σ′ᵥ₀ = 200 kPa, τ_static = 30 kPa and τ_cyc = 40 kPa. Does the load reverse?|The static shear ratio α = 30/200 = 0.15. CSR = 0.20. Write τ(t) = 30 + 40 sin ωt in kPa.|The minimum is −10 and maximum +70 kPa. Actual shear direction reverses because the interval crosses zero.|With the same cyclic stress and a 50 kPa static bias the range would be +10 to +90 kPa. The same CSR can produce one-way accumulation.",
+  "$f24-1",
+  "## Contractive or dilative?",
+  "$f24-2",
+  "@",
+  "A critical state is continued shearing at approximately constant volume and stress. A dilative material may first contract and then regain effective stress during a large excursion. This can produce **cyclic mobility**, with large repeated strains and temporary strength recovery. Flow instability is possible if available strength after triggering cannot sustain the existing shear demand. Examine deformation and available strength alongside pore pressure.",
+  "## Track the change from one cycle to the next",
+  "$d24-2",
+  "**Ratcheting** is a progressive offset of the strain center. Track the average of positive and negative reversal strains each cycle. For rock joints record normal stress, roughness, dilation, infill and direction. Repeated shearing can wear asperities and accumulate slip even when a soil pore-pressure mechanism is irrelevant.",
+  "## Read a cyclic resistance curve",
+  "For each specimen choose a failure criterion in advance, such as a defined double-amplitude strain or pressure ratio. Plot the CSR that reaches it against the number of cycles N. Read CRR(N) at the target N. Account for equivalent cycle conventions and field stress corrections before comparing laboratory CRR with earthquake demand.",
+  "|Prior cycles|Post-cyclic strength|Strength retained|Margin over sustained 30 kPa",
+  "|0|50 kPa|100%|+20 kPa",
+  "|20|35 kPa|70%|+5 kPa",
+  "|50|25 kPa|50%|−5 kPa",
+  ">Does the table prove failure at exactly 35 cycles?|No. With continuous decline a crossing lies between the last two observations. Linear interpolation is an added assumption. These are local results and overall stability depends on the extent and connectivity of weakened material."
+ ],
+ [
+  "A laboratory offers twelve cyclic tests. Should you ask for twelve different stresses or repeat the same condition? Start with the uncertainty that could change the engineering decision. A site response model needs stiffness and damping. A triggering assessment needs resistance at a defined number of cycles. A post-shaking stability calculation needs the strength remaining after a stated history.",
+  "## Map each test to a decision",
+  "The ASTM identifiers are starting points for finding the governing procedures. Verify the edition, specimen limits, drainage assumptions and equipment with the laboratory before specifying a test.",
+  "|Method and reference|What to do|What to retain",
+  "|Bender elements · ASTM D8295|Transmit a shear pulse at known confinement and repeat with reversed polarity|Travel time picks, tip spacing, Vₛ and Gmax",
+  "|Resonant column · ASTM D4015|Sweep torsional frequency, identify resonance and repeat at increasing amplitude|Apparatus calibration, stiffness and damping versus strain",
+  "|Cyclic triaxial · ASTM D3999|Measure cyclic axial stress and strain with suitable resolution|Modulus, damping and dependence on amplitude",
+  "|Load-controlled cyclic triaxial · ASTM D5311|Apply repeated deviator load after saturation and consolidation|Cycles to the stated strength criterion and pressure history",
+  "|Cyclic direct simple shear · ASTM D8296|Control shear stress or displacement with constant volume as specified|Loops, strain accumulation and equivalent pressure",
+  "|Torsional ring shear · ASTM D6467|Shear appropriate fine-grained soil over large displacement under drained conditions|Drained residual strength at selected normal stresses",
+  "Cyclic direct simple shear (CDSS) distorts a short specimen under lateral restraint. A conventional split direct shear box imposes a shear plane. Substituting one for the other changes the stress path and its interpretation.",
+  "## Prepare a specimen you can trace",
+  "Record location, depth, orientation, recovery, disturbance, storage and water content. For reconstituted tailings preserve the intended gradation, fines and pore fluid. Slurry deposition, moist tamping and dry pluviation can generate different fabrics at equal density. Report both as-prepared and post-consolidation void ratios. Check grain size relative to apparatus dimensions.",
+  "For saturated triaxial work calibrate pressure systems, remove trapped air, increase back pressure while controlling effective stress, allow equalization and check the response under closed drainage. Monitor volume change and leakage.",
+  "$f25-0",
+  "Choose isotropic, anisotropic or K₀ consolidation to represent the intended state. Track drainage and deformation to the adopted endpoint. Apply any static shear bias as specified. Record the effective stresses immediately before cycling.",
+  "~",
+  "## How the instruments produce model parameters",
+  "$f25-1",
+  "In a resonant column the specimen supplies torsional stiffness and the drive system contributes inertia. Fit the measured resonance using the actual end conditions and calibrated inertia. Obtain damping from decay or a suitable resonance bandwidth. Correct for apparatus loss. Check overlap with bender or cyclic measurements at comparable strain.",
+  "$d25-3",
+  "$d25-1",
+  "## Plan a cyclic resistance matrix",
+  "$f25-2",
+  "|Initial effective vertical stress|CSR 0.10|CSR 0.15|CSR 0.20",
+  "|100 kPa|10 kPa|15 kPa|20 kPa",
+  "|200 kPa|20 kPa|30 kPa|40 kPa",
+  "|400 kPa|40 kPa|60 kPa|80 kPa",
+  "The cells are single-amplitude shear stresses. Pilot the middle condition and bracket the target life. A 0.5 Hz sinusoid requires 40 seconds for 20 cycles. Confirm actuator tracking, drainage conditions and pressure response. Prespecify endpoints such as double-amplitude strain, a pressure threshold and a maximum cycle count. Report a specimen that survived the limit as a censored observation.",
+  "@",
+  "/Four specimens reach the same criterion at 5, 10, 20 and 40 cycles under CSR 0.28, 0.23, 0.18 and 0.15. Estimate CRR at 15 cycles.|Bracket 15 between 10 and 20. The fraction on a log scale is ln(15/10)/ln(20/10) = 0.585.|Interpolate CRR = 0.23 × (0.18/0.23)^0.585 ≈ 0.1993. At 200 kPa this corresponds to about 39.9 kPa.|Check scatter from repeat specimens. Do not extrapolate to different density, static bias or failure definition without evidence.",
+  "## What to measure after the cycles",
+  "Continue selected triaxial specimens monotonically without unintended drainage to measure immediate post-cyclic resistance. Run a separate series after reconsolidation for delayed conditions. For a critical-state program shear specimens prepared at several states and confinements to sufficiently large strain. Establish whether stress and volume have stabilized before fitting e_cs versus ln p′ and the critical q/p′ ratio. A peak stress alone cannot define the critical state.",
+  "## Cross-check the laboratory against the field",
+  "MASW extracts surface-wave dispersion at multiple receivers. SASW uses phase differences across receiver spacings. Invert with plausible layer boundaries and show alternative profiles. Downhole testing (ASTM D7400) uses a surface source and receivers at depth. Correct for path geometry. Crosshole testing (ASTM D4428) requires surveyed borehole separations. SCPTu ties interval velocity to cone resistance, sleeve friction and pore pressure. Compare surveys at common elevations and stress levels.",
+  ">What must accompany the final curves?|Raw synchronized channels, specimen logs, calibration and compliance records, cycle plots, strain definitions, excluded data with reasons, fitted curves and uncertainty ranges. Check units, loop closure, phase offsets and repeatability before model calibration."
+ ],
+ [
+  "A vertically travelling shear wave passes from stiff rock into soft soil. The transmitted acceleration amplitude is larger than the incident amplitude. Has the soil created energy? Follow particle motion, shear stress and energy flux separately through the interface.",
+  "## Turn a traveling displacement into traction",
+  "Use depth z positive downward. Consider horizontal shear motion perpendicular to the propagation direction. A pulse travelling upward has the form F(t + z/Vₛ). At greater depth the same peak arrives earlier. A downward pulse has the opposite sign inside F.",
+  "$f26-0",
+  "## Match both sides of the interface",
+  "For normal incidence in elastic media call the incident, reflected and transmitted velocity amplitudes I, B and C. Perfect bonding prevents a velocity jump. An interface with no concentrated mass requires continuous shear stress.",
+  "=e66",
+  "$f26-1",
+  "## Check the energy balance",
+  "Power crossing unit area is traction times particle velocity. For a sinusoid the average of the squared cosine is ½. The magnitude of mean energy flux is therefore ½Z times the squared velocity amplitude.",
+  "$f26-2",
+  "## Within, incident and outcrop motion",
+  "At a traction-free surface set Z₂ to zero in the reflection result. R tends to +1. The two velocities add, while their shear stresses cancel. A rock outcrop would record twice the incident motion under this idealization. At a buried interface the returning wave depends on the cover, including its travel time and phase.",
+  "$d26-1",
+  "## From a single interface to a layer",
+  "Use harmonic time dependence exp(iωt). The wave equation becomes U″ + k²U = 0 with k = ω/Vₛ. A free surface at z = 0 has U′(0) = 0. This removes the sine term, leaving U(z) = U₀ cos(kz). Its stress is −GkU₀ sin(kz). At the base combine velocity and stress to recover twice the upward rock motion.",
+  "$f26-3",
+  "@",
+  "Repeated reflections reinforce the surface response at odd quarter wavelengths for this soft layer. Half-wavelength thickness gives unit magnitude in this ideal model. At other depths upgoing and downgoing waves may cancel. Material damping reduces the returning amplitude. An earthquake contains many frequencies, so the maximum transfer gain cannot simply multiply PGA.",
+  "## Add more layers",
+  "$d26-3",
+  "/With the impedances in the plot, compare one interface with the full layer.|R = (2.50 − 0.38)/(2.50 + 0.38) = 0.7361. T = 1.7361.|The one-pass energy fractions are 54.2% and 45.8%. Their sum checks the boundary equations.|A 1.25 Hz surface response compares all repeated reflections with the outcrop reference. Its gain of 6.58 answers a different question from T = 1.7361.",
+  ">How does this enter SHAKE?|For each frequency propagate compatible displacement and stress through the layers, apply the specified input condition and scale the solution. Reconstruct time histories by inverse Fourier transform before taking peaks."
+ ],
+ [
+  "A rock outcrop input is scaled to 0.20 g. A surface record reaches about 0.50 g. Yet the upper 5 ft of the profile has a tiny peak shear strain. How can the surface shake so hard without severely distorting the material right beneath it? We will answer the question twice, first from a wave solution and then from a layered exercise.",
+  "## What a linear site response calculation solves",
+  "Assume horizontal layers, vertically travelling SH waves and a traction-free surface. Assign each layer thickness, density, shear speed and damping. Set the reference rock and declare whether the supplied history is outcrop or within motion. For small strains set G = ρVₛ². For each frequency in the processed accelerogram solve the layer equations of Lesson 26.",
+  "=e67",
+  "H(z,f) is complex. Multiplication adjusts phase as well as amplitude. The inverse transform gives acceleration at each depth. For fixed linear properties, multiplying every input sample by three multiplies the entire output by three. Keep that simple test for checking your model.",
+  "$d27-1",
+  "$d27-2",
+  "## Why repeat the entire analysis?",
+  "The stiffness used to calculate strain depends on the strain we just calculated. An equivalent-linear analysis seeks a compatible pair of properties for each layer over the full record. One iteration is a complete wave solution.",
+  "$f27-0",
+  "=e68",
+  "$f27-1",
+  "=e69",
+  "=e70",
+  "=e71",
+  "/Run the wave solution again with the new pair. Why does G go up at iteration 3?|At the start of iteration 2 use G = 42.658 MPa and ξ = 8.581%. The changed wave field gives γ_max = 0.06291% and surface amplitude 0.08783 g.|γ_eff ≈ 0.04089%. Now R ≈ 0.7098, giving G ≈ 53.94 MPa and ξ ≈ 6.35% for iteration 3.|The reduced strain moved the representative point back along the curve. These are successive estimates for the entire record. They are not successive load cycles.",
+  "$f27-2",
+  "@",
+  "The final surface gain is about 2.40 for this one sustained harmonic. Change the outcrop amplitude. The ratio changes because each run finds its own compatible material properties. If a calculation oscillates between two states, inspect the input definition, strain range, layer discretization and update scheme.",
+  "## Rebuild the Yerba Buena classroom exercise",
+  "This separate broadband example uses a teaching profile and a record from the 1989 Loma Prieta earthquake. The figures below reconstruct exercise inputs and rounded readings. They are not a new computation from a downloaded accelerogram or a surveyed mine section.",
+  "The YBI-090 exercise record has 2,000 values at 0.020 s intervals. Sampling frequency is 50 Hz and Nyquist frequency 25 Hz. The DFT window is 40 s. If the first value is at t = 0, the last timestamp is 39.98 s. A peak of 0.06714 g needs a multiplier of 0.20/0.06714 = 2.97885. Apply it once to every signed sample.",
+  "|Depth in ft|Thickness in ft|Vₛ in ft/s|One-way time in s",
+  "|0–5|5|2,100|0.00238",
+  "|5–12|7|1,050|0.00667",
+  "|12–40|28|480|0.05833",
+  "|40–53|13|540|0.02407",
+  "|53–90|37|540 assumed extension|0.06852",
+  "|Rock below 90|Half-space|3,000|Excluded",
+  "Check the total travel time, 0.15997 s. The approximate quarter-wave period is 4 × 0.15997 = 0.640 s, giving about 1.56 Hz. Compare this estimate with the transfer peak. Impedance, damping and strain-compatible velocities can shift the actual peak.",
+  "*",
+  "## Read the output without mixing quantities",
+  "Run the unscaled and scaled cases with fixed properties first. Then repeat with compatible properties. Keep the outcrop reference fixed. Request surface output, 30 ft output within the 12–40 ft layer, and the base history. Split a layer without changing its material when an output interface is required. Thirty feet means 9.144 m. Ninety feet means 27.432 m.",
+  "|Exercise interval|Peak shear strain in %|Peak as a fraction|Effective strain in % at 0.65",
+  "|0–5 ft|0.000916|0.00000916|0.0005954",
+  "|53–90 ft|0.2715|0.002715|0.176475",
+  "?Why is the lower value almost 296 times the upper one?",
+  "Two neighboring surface points can accelerate rapidly together. Their displacement difference can still be small. Shear strain measures that difference divided by separation. The free boundary also requires zero surface shear traction. A deeper zone transmits forces to the material above it. Strain depends on both that stress field and local stiffness.",
+  "~",
+  ">Can I multiply all rock spectral ordinates by 0.50/0.20 = 2.5?|That ratio compares two rounded PGAs. For a spectral ratio at 0.66 s, drive the same 5% oscillator separately with surface and rock histories. Divide the two PSA values. A Fourier transfer magnitude is yet another quantity."
+ ],
+ [
+  "A 20 kPa stress state receives a shear strain increment. The next increment unloads it. If we know only the current strain, can we recover stress? An elastic material has a unique answer. A yielding specimen remembers how far it slid, which way it last moved and how much pore pressure it developed.",
+  "## Turn a wave equation into nodal forces",
+  "Divide the column into elements. Approximate displacement inside each element using nodal values and interpolation functions N. The displacement gradient gives strain through B = ∂N/∂z. Multiply the local momentum balance by a virtual displacement and integrate over depth. Integration by parts moves the stress derivative to the interpolation function, leaving a boundary traction and an internal force.",
+  "=e72",
+  "$f28-0",
+  "$d28-1",
+  "## Advance one time step",
+  "$f28-1",
+  "Explicit integration needs a stable time step governed by element size, wave speeds and formulation. Implicit integration can require iterations for equilibrium and still needs temporal resolution. Check time step and mesh separately. Commit state only after accepting a step.",
+  "## Perform a plastic correction by hand",
+  "Imagine a spring in series with a friction slider. The spring can unload elastically, while the slider retains slip. Use a perfectly plastic material for one transparent calculation. Let G = 50 MPa and the shear yield magnitude be 30 kPa.",
+  "=e73",
+  "=e74",
+  "/Begin at +20 kPa, with zero prior plastic strain. Apply +0.0004 shear strain, then unload to zero stress.|The starting elastic strain is 20/50,000 = 0.0004. The trial stress is 20 + 50,000 × 0.0004 = 40 kPa.|Stress is limited to 30 kPa. The plastic increment is (40 − 30)/50,000 = 0.0002. The total strain is now 0.0008, of which 0.0006 is elastic.|Unloading by 0.0006 removes the spring stress. A residual 0.0002 strain remains. If uniform across 5 m it corresponds to 1 mm of relative shear displacement.",
+  "The model demonstrates a mechanism for residual deformation. It has no pressure generation law, cyclic mobility or evolving yield surface. Validate more complete rules against independent cyclic paths, including reversals and static bias.",
+  "## Total stress or effective stress?",
+  "$f28-2",
+  "A nonlinear total-stress analysis can model hysteretic stress–strain response without explicitly predicting pressure. A coupled effective-stress formulation also requires a constitutive relation for contraction and dilation, fluid storage, permeability, drainage boundaries and consistent initial stress. Calibrate the time development of pressure and permanent strain as well as the backbone.",
+  "$d28-3",
+  "@",
+  "## Test the result before interpreting displacements",
+  "Run a low-amplitude elastic benchmark first. Compare travel time, free-surface reflection and transfer function against Lesson 26. Then test one material point, repeat a column at successively smaller time steps and inspect work input, kinetic energy, recoverable energy, plastic dissipation and boundary radiation. Continue after strong shaking to distinguish residual movement from an unfinished oscillation.",
+  ">What if post-cyclic resistance is 20 kPa under sustained shear of 25 kPa?|The local margin is −5 kPa. Investigate whether weakened zones connect and whether stress redistribution can be sustained. The local calculation alone cannot determine a runout distance or whole-dam stability."
+ ],
+ [
+  "You receive a file marked “0.30 g rock motion.” A colleague halves it before applying it to a model. Another enters the full record. A third converts it to stress. To judge their choices we need the reference location, the wave components in the file and the physical quantity expected at the boundary.",
+  "## Label the record before changing its amplitude",
+  "$f29-0",
+  "Record event, station, channel, sample interval, units, orientation, elevation, material, damping assumptions and processing history. Inspect baseline, taper and reliable frequency limits before integration. Residual velocity after a pulse may become a spurious sustained boundary stress.",
+  "## Convolution and its inverse",
+  "For a linear, time-invariant site let h(t) be the output from a unit impulse. A short input segment at time s contributes x(s) ds times the delayed impulse response. Sum these contributions.",
+  "=e75",
+  "A Fourier transform changes the time shifts into complex phase factors. The integral becomes multiplication, Y = HX. To find the reference motion from a target surface record, division by H seems natural. The difficulty appears when the transfer function is near zero.",
+  "$f29-1",
+  "## A different problem with the same 0.30 g number",
+  "Now **surface** motion is prescribed at 0.30 g for a single harmonic. Use the undamped 40 m layer from Lesson 26 with Vₛ = 200 m/s and impedance ratio 0.152. Infer the outcrop motion and total motion at the base of the layer.",
+  "$d29-1",
+  "@",
+  "At 1 Hz, kH = 1.257 radians. O/S ≈ 0.309 + 0.145i. Its magnitude is about 0.341. Thus O ≈ 0.102 g in amplitude while W ≈ 0.0927 g. Restore phase when generating the time history. If the soil is strongly nonlinear, a fixed H cannot represent all input levels. Iterate a forward model against the target and report the mismatch.",
+  "## Rigid, compliant, quiet and free-field boundaries",
+  "|Boundary|What it does|What to check",
+  "|Rigid prescribed base|Imposes the specified motion at base nodes|Compatibility with total motion there and reflections of returning waves",
+  "|Compliant base|Allows the base to move in response to incident and outgoing waves|Rock impedance, input convention and wave radiation",
+  "|Quiet or viscous boundary|Uses dashpot tractions to absorb outgoing energy|Direction, polarization, damping and limitations for oblique incidence",
+  "|Free-field sides|Couple the lateral boundary to a far-field column and absorb differences|Matching strata, static state, input timing and intended far-field assumptions",
+  "$d29-4",
+  "$f29-2",
+  "/Convert an outcrop sinusoid of 0.20 g at 2 Hz using Z = 2.50 MPa·s/m.|Acceleration amplitude is 1.962 m/s². Integrate the harmonic, retaining the quarter-cycle phase shift. Velocity amplitude = 1.962/(4π) = 0.15613 m/s.|Incident amplitude is 0.07807 m/s. The peak applied traction is 2 × 2.50 × 0.07807 MPa ≈ 390.33 kPa.|The corresponding applied force amplitude on 2 m² is 780.66 kN. Do not add the earlier instantaneous dashpot reaction to this peak without aligning times.",
+  "## Verify the implementation in a small column",
+  "|Workflow|First decision|Verification",
+  "|SHAKE family|Select input layer and outcrop or within interpretation|Propagate to the target elevation and compare histories and spectra",
+  "|FLAC family|Identify prescribed motion versus applied wave stress on a viscous base|Check impedance, stress sign, side conditions and whether conversion is already included",
+  "|PLAXIS Dynamics|Identify the base type and expected motion definition for that version|Verify reference motion, multiplier units, side boundaries and initial stresses",
+  "|QUAKE/W|Identify the selected analysis, record units and supported base and side constraints|Confirm the imposed motion and the reported accelerations using a test column",
+  ">How do I catch a factor-of-two error without a full dam analysis?|Run homogeneous elastic rock with an isolated incident pulse, negligible material damping and a free top. Check sign, travel delay H/Vₛ, doubling at the top and outgoing reflections. Then add layering and compare with the analytical solution."
+ ],
+ [
+  "In Lesson 01 we stood near the toe of a dam. Walk toward the crest. The thickness of soil changes, the ground surface slopes and the distance to a valley wall can shrink. Two points at the same depth may now receive different waves. Which of those differences can your model represent?",
+  "## Balance forces on every face",
+  "In a one-dimensional column only the vertical change in horizontal shear traction drives the horizontal slice. For a three-dimensional volume add the differences of forces on opposite faces in each coordinate direction. Divide by the volume and let the sides shrink.",
+  "=e76",
+  "$d30-1",
+  "$f30-0",
+  "~",
+  "## What plane strain actually constrains",
+  "A long straight dam with nearly uniform cross-section may permit an interior plane-strain approximation. Constrain out-of-plane strain and out-of-plane shear strains. The material can develop stress along the dam axis to satisfy this restriction. In plane stress a thin plate is free to change thickness under loading.",
+  "$d30-3",
+  "## Why a crest can respond differently",
+  "Topographic amplification occurs when incoming and reflected or diffracted waves superpose near a ridge or crest. The outcome depends on wavelength relative to slope height and width, incidence, geometry and damping. A high point can also lie near a cancellation zone at some frequencies.",
+  "Soft basin fill slows waves. Reflections at the basin floor and waves generated at the edges can extend shaking. Abrupt changes in material or surface shape scatter energy into different directions. A 1D column cannot reproduce lateral arrivals from a distant basin edge.",
+  "$d30-6",
+  "$f30-3",
+  "## Choose the least complicated model that resolves the mechanism",
+  "|Model|Useful starting case|What may require the next dimension",
+  "|1D|Horizontal layers and near-vertical propagation|Bench geometry, valley flanks or laterally varying foundation",
+  "|2D|Long uniform wall or dam cross-section|Abutments, bends, finite wedges or oblique arrival along the axis",
+  "|3D|Pit corner, asymmetric basin, short dam or intersecting discontinuities|Still needs verified geometry, input coherence and calibrated materials",
+  "Compare a flat model with identical layering first. Then introduce actual geometry, then spatial changes in material. This sequence helps distinguish a stiffness effect from topography. A model with additional dimensions can introduce uncertainty if its extra parameters are unconstrained.",
+  "## Numerical dispersion and mesh sensitivity",
+  "$f30-1",
+  "Numerical dispersion means the discretized waves travel at speeds that depend artificially on frequency and mesh. Repeat with smaller time steps and more distant boundaries. Compare arrival phase, transfer functions, peak stress, strain localization and residual movements. A change from 0.54 g to 0.56 g is 0.02/0.56 = 3.57% relative to the fine mesh. One stable peak cannot establish convergence everywhere.",
+  "## Return to the sliding block of Lesson 01",
+  "$f30-2",
+  "=e77",
+  "/Use the 10,000 kN weight from the opening example. What force would the mass experience at this instant?|The resultant magnitude is (W/g) × 0.175 g = 1,750 kN. Its equivalent inertia is opposite the signed acceleration.|A uniform illustrative coefficient of 0.33 would yield 3,300 kN. These values describe different assumptions about the acceleration field.|Compute the mass average at every instant before finding its peak. For a rotational mechanism also examine force distribution and moments. A single snapshot does not choose a design coefficient.",
+  "@",
+  ">Why does the weighted average of three positive peaks exceed the peak of the average in some cases?|The largest values may occur at different times. The triangle inequality makes the weighted sum of individual absolute maxima an upper bound. Try zero phase difference in the plot and then introduce a delay."
+ ]
+]

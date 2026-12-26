@@ -1,97 +1,95 @@
 'use strict'
-// The explanation uses the very same input as the graph.
 function readPlot(id,v){
  const d=dec,x=d(v,3),a=v*PI/180
  switch(id){
  case 1:{
  const r=Math.hypot(40,v)
- return [`Chiếu chấn tiêu lên mặt đất. Cạnh ngang bằng 40 km, cạnh đứng bằng ${x} km.`,`Rhyp² = 40² + ${x}² = ${d(r*r)} km². Lấy căn được ${d(r,3)} km.`,`Sóng P đi thẳng mất ${d(r,3)} / 5 ≈ ${d(r/5,3)} s. Không dùng khoảng cách này thay cho khoảng cách gần nhất đến mặt vỡ khi mô hình yêu cầu Rrup.`]}
+ return [`Project the hypocenter vertically onto the surface. The horizontal leg is 40 km. Depth is ${x} km.`,`R² = 40² + ${x}² = ${d(r*r)} km². Taking the square root gives ${d(r,3)} km.`,`At 5 km/s, straight-line P travel time = ${d(r/5,3)} s. A model requiring Rrup needs distance to the closest point of the rupture.`]}
  case 2:{
  const c=200-v,p=c-50
- return [`Tâm vòng ứng suất hữu hiệu C′ = (300 + 100)/2 − ${x} = ${d(c)} kPa. Bán kính vẫn bằng 100 kPa vì cả hai ứng suất chính cùng giảm u.`,`Góc trên vòng tròn bằng 2 × 60° = 120°. Đọc σ′n = ${d(c)} + 100 cos 120° = ${d(p)} kPa và |τ| = 100 sin 120° ≈ 86,60 kPa.`,`Sức kháng trên mặt xét là 10 + ${d(p)} tan 30° ≈ ${d(10+p/sq(3))} kPa. Tăng u đẩy vòng sang trái, làm giảm thành phần ma sát.`]}
- case 3:return [`Đo phương đường thứ nhất từ Bắc theo chiều kim đồng hồ, được ${x}°. Hai đầu đường kính cách nhau 180°.`,`Phương mặt thứ hai là (${x}° + 90°) lấy theo chu kỳ 180°, được ${(v+90)%180}°. Bốn góc phần tư xen kẽ nén và giãn.`,`Giả sử một đứt gãy đã lập bản đồ có phương ${x}°. Đây là căn cứ ưu tiên mặt thứ nhất. Riêng cực tính sóng P vẫn cho hai khả năng.`]
- case 4:return [`Thông số tia p = sin(${x}°) / 300 ≈ ${d(1000*sin(a)/300,4)} s/km. Đại lượng này liên tục qua biên phẳng.`,`sin r = 600p với p theo s/m, tức 2 sin(${x}°) ≈ ${d(2*sin(a),4)}. Góc tới hạn bằng arcsin(300/600) = 30°.`,v<30?'Dùng hàm arcsin để tìm r. Vì lớp dưới nhanh hơn nên tia lệch xa pháp tuyến khi góc tới khác 0.':v===30?'Tia truyền nằm dọc biên. Thành phần thông lượng năng lượng pháp tuyến của tia này bằng 0.':'Không có góc thực thỏa mãn. Trường sóng phía dưới suy giảm theo chiều sâu trong mô hình SH đàn hồi.']
- case 5:return [`Lấy chênh lệch độ lớn ΔMw = ${x} − 6 = ${d(v-6)}.`,`Khi trừ hai phương trình log₁₀E, hằng số 4,8 bị khử. Còn log₁₀(E/E₆) = 1,5 × (${d(v-6)}) = ${d(1.5*(v-6))}.`,`Lấy 10 lũy thừa giá trị này để được tỷ số. Tỷ số năng lượng tại nguồn không cho biết trực tiếp tỷ số PGA tại mỏ.`]
+ return [`C′ = (300 + 100)/2 − ${x} = ${d(c)} kPa. Both principal stresses drop equally, so the radius stays at 100 kPa.`,`Use twice the 60° rotation. Normal stress = ${d(c)} + 100 cos 120° = ${d(p)} kPa. Shear magnitude = 100 sin 120° ≈ 86.60 kPa.`,`Strength = 10 + ${d(p)} tan 30° ≈ ${d(10+p/sq(3))} kPa. Higher water pressure shifts the circle left and reduces friction.`]}
+ case 3:return [`Measure clockwise from north to get ${x}°. The opposite end is another 180° around the circle.`,`Rotate by 90° and reduce modulo 180°. The other strike is ${(v+90)%180}°. Compression and dilation alternate.`,`A mapped fault striking ${x}° supports the first candidate. The polarity pattern alone leaves two possibilities.`]
+ case 4:return [`Horizontal slowness p = sin(${x}°)/300 = ${d(1000*sin(a)/300,4)} s/km.`,`Multiply by 600 m/s. The sine required in layer 2 is ${d(2*sin(a),4)}.`,v<=30?`The angle to the normal is ${d(Math.asin(2*sin(a))*180/PI)}°. At 30° incidence the transmitted ray grazes the boundary.`:'The required sine exceeds one. The transmitted field decays away from the boundary.']
+ case 5:return [`Magnitude difference = ${x} − 6 = ${d(v-6)}.`,`Subtract the two log energy equations. The intercept cancels, leaving log₁₀(E/E₆) = ${d(1.5*(v-6))}.`,`Take 10 to that power. The ratio is ${d(10**(1.5*(v-6)),4)}. Equal magnitude increments give equal multipliers.`]
  case 6:{
  const w=2*PI*v
- return [`Đổi PGA = 0,20 × 9,81 = 1,962 m/s². Tần số góc ω = 2π × ${x} ≈ ${d(w,3)} rad/s.`,`Tích phân sóng sin một lần chia biên độ cho ω. PGV = 1,962 / ${d(w,3)} ≈ ${d(1.962/w,5)} m/s.`,`Tích phân lần nữa cho PGD = 1,962 / ${d(w,3)}² ≈ ${d(1962/(w*w),3)} mm sau đổi đơn vị. Thử tăng tần số gấp đôi để thấy PGD còn một phần tư.`]}
- case 7:return [`Tại t = 0,125 s, thành phần thứ nhất bằng 0,15 sin(π/2) = 0,15 g.`,`Thành phần thứ hai bằng 0,06 sin(2π × ${x} × 0,125) ≈ ${d(.06*sin(PI*v/4),4)} g. Giá trị cộng tại mẫu này là ${d(.15+.06*sin(PI*v/4),4)} g.`,`Phổ biên độ cho biết độ cao hai vạch. Muốn dựng lại đúng từng mẫu phải giữ cả pha, kể cả khi pha ban đầu như ví dụ này bằng 0.`]
- case 8:return [`Chia gia tốc cho g trước khi bình phương. Diện tích chuẩn hóa của hai cụm là 0,1² × 2 + 0,2² × 3 = 0,14 s. Cụm đầu chiếm 0,02/0,14 = 14,29%.`,`Mốc 5% nằm trong cụm đầu nên t₅ = 0,05 × 0,14 / 0,01 = 0,70 s. Mốc 75% nằm sau khoảng nghỉ, t₇₅ = 2 + ${x} + (0,75 × 0,14 − 0,02)/0,04 = ${d(4.125+v,3)} s.`,`Tương tự t₉₅ = 2 + ${x} + (0,95 × 0,14 − 0,02)/0,04 = ${d(4.825+v,3)} s. Trừ t₅ để được thời lượng. Khoảng nghỉ làm tăng thời lượng nhưng không làm tăng tích phân Arias.`]
- case 9:return [`Dùng lại hai cụm ở Bài 08. CAV ban đầu bằng (0,1 × 2 + 0,2 × 3) × 9,81 = 7,848 m/s. IA ban đầu bằng π × 9,81 × 0,14/2 ≈ 2,157 m/s.`,`CAV sau nhân biên độ = 7,848 × ${x} ≈ ${d(7.848*v,3)} m/s. IA mới = (π × 9,81 × 0,14/2) × ${x}² ≈ ${d(PI*9.81*.07*v*v,3)} m/s.`,`Nếu tính CAV chuẩn hóa, bước chọn các cửa sổ 1 giây phải làm lại sau khi nhân biên độ. Một số cửa sổ có thể đổi trạng thái vượt ngưỡng.`]
+ return [`A = 0.20 × 9.81 = 1.962 m/s². Angular frequency = 2π × ${x} = ${d(w,3)} rad/s.`,`Integration divides harmonic amplitude by ω. Peak speed = ${d(1.962/w,4)} m/s.`,`Divide again. Peak displacement = ${d(1962/w**2,3)} mm. This assumes steady sinusoidal motion.`]}
+ case 7:return ['At 0.125 s the first component is 0.15 sin(π/2) = 0.15 g.',`The second is 0.06 sin(2π × ${x} × 0.125) = ${d(.06*sin(.25*PI*v),4)} g.`,`The signed sum is ${d(.15+.06*sin(.25*PI*v),4)} g. Only a shared peak would justify adding both peak amplitudes.`]
+ case 8:return ['The normalized squared-acceleration integral is 0.10² × 2 + 0.20² × 3 = 0.14 s.','At 5% the accumulated area is 0.007 s. Divide by 0.01 to get 0.70 s.',`At 95%, subtract 0.02 s from 0.133 s. The remaining 0.113/0.04 = 2.825 s lies inside packet two, which starts at ${d(2+v)} s. D5–95 = ${d(4.125+v,3)} s.`]
+ case 9:return ['For the two packets, original CAV = (0.10 × 2 + 0.20 × 3) × 9.81 = 7.848 m/s.',`The original Arias intensity is π × 9.81 × 0.14/2 = ${d(PI*9.81*.07,4)} m/s.`,`At scale ${x}, CAV = ${d(7.848*v,4)} m/s and Arias intensity = ${d(PI*9.81*.07*v*v,4)} m/s. Thresholded CAV requires rechecking each window.`]
  case 10:{
  const b=1/(1+v**8)
- return [`Đọc tại f = 1 Hz. Tỷ số fc/f = ${x}. Với bậc 4, số mũ trong mẫu bình phương là 2 × 4 = 8.`,`Qua một lượt, |H| = 1/√(1 + ${x}⁸) ≈ ${d(sq(b),5)}. Lọc thêm lượt ngược làm biên độ còn |H|² ≈ ${d(b,5)}.`,`Nếu sóng vào ở 1 Hz có biên độ 0,20 g thì biên độ ra khoảng ${d(.2*b,5)} g. Kiểm tra cả dải tần của công trình trước khi chấp nhận bản ghi.`]}
-
+ return [`At 1 Hz the ratio of cutoff to signal frequency is ${x}. The exponent is 2 × 4 = 8.`,`Single-pass gain = 1/√(1 + ${x}⁸) = ${d(sq(b),4)}.`,`Two passes give ${d(b,4)}. At the cutoff the gain is 0.5. Check the effect on the periods needed for analysis.`]}
  case 11:{
  const rate=10**(-1-v)
- return [`Tại M = 5, log₁₀ ν = log₁₀ 0,1 = −1. Dạng qua điểm cố định là log₁₀ ν = −1 − ${x}(M − 5).`,`Đặt M = 6, suy ra ν = 10^(${d(-1-v)}) ≈ ${d(rate,6)} lần/năm. Dùng chính suất này để tính khoảng lặp 1/ν.`,`Ở M = 7, ν còn ${d(rate*10**(-v),7)} lần/năm. Thử thay b trong khi giữ mốc M = 5 để thấy phần đuôi thay đổi mạnh thế nào.`]}
+ return [`At M = 5, log₁₀ ν = −1. The intercept a = −1 + 5 × ${x} = ${d(5*v-1)}.`,`At M = 6, log₁₀ ν = −1 − ${x}. Rate = ${d(rate,6)}/year.`,`The average interval is ${d(1/rate)} years. A larger slope reduces the rate of larger earthquakes at this fixed anchor.`]}
  case 12:{
  const y=.2*Math.exp(.5*v)
- return [`Chuyển ε sang độ lệch logarit. ΔlnPGA = σ × ε = 0,50 × (${x}) = ${d(.5*v,3)}.`,`PGA = 0,20 exp(${d(.5*v,3)}) ≈ ${d(y,5)} g. Tại ε = 0, giá trị này trở về trung vị.`,`Vùng tô là tích phân mật độ chuẩn từ ε đến phía phải, xấp xỉ bằng tổng các lát mỏng đến 8. Để chuyển sang suất vượt hằng năm còn cần tần suất xuất hiện các kịch bản.`]}
+ return [`Begin at ln(0.20) = ${d(Math.log(.2),4)} in g units.`,`Add εσ = ${d(v*.5,3)}. Exponentiate the result to obtain ${d(y,4)} g.`,'The shaded right tail is conditional exceedance probability for one scenario. At ε = 0 it is 50%.']}
  case 13:{
  const scale=Math.exp(v*.5)
- return [`Hệ số chung exp(0,5 × ${x}) ≈ ${d(scale,4)}. Phép nhân này áp dụng cho cả A và B vì hai nguồn được gán cùng độ lệch chuẩn.`,`Tại 0,2 s, A cho 0,65 × ${d(scale,4)} ≈ ${d(.65*scale,4)} g, B cho ${d(.42*scale,4)} g. Chọn A cho tung độ này.`,`Tại 1 s, A chỉ cho ${d(.22*scale,4)} g, B cho ${d(.36*scale,4)} g. Vì vậy phổ bao đổi nguồn chi phối. Tính thêm các chu kỳ trung gian nếu muốn xác định điểm chuyển.`]}
+ return [`With equal σ = 0.50 the multiplier for both sources is exp(0.50 × ${x}) = ${d(scale,4)}.`,`At 0.2 s, A gives ${d(.65*scale,3)} g and B gives ${d(.42*scale,3)} g. Keep A.`,`At 1 s, A gives ${d(.22*scale,3)} g and B gives ${d(.36*scale,3)} g. Keep B. With unequal σ, recheck the controlling source at each percentile.`]}
  case 14:{
  const b=Math.cbrt(.0021*v)
- return [`Khoảng lặp ${x} năm tương ứng λ = 1/${x} ≈ ${d(1/v,7)} lần/năm. Tung độ đang đọc là log₁₀ λ ≈ ${d(-Math.log10(v),4)}.`,`Đảo phương trình bằng cách lấy căn bậc ba. y/0,25 = ∛(0,0021 × ${x}) ≈ ${d(b,5)}. Nhân 0,25 để trở lại đơn vị g.`,`Thử kiểm tra xác suất vượt trong 50 năm. Với mô hình Poisson, 1 − exp(−50/${x}) ≈ ${d(-100*Math.expm1(-50/v),3)}%.`]}
- case 15:return [`Lấy đường Tᵣ = 2.475 năm làm ví dụ. Số lần vượt kỳ vọng trong ${x} năm là ${x}/2.475 ≈ ${d(v/2475,6)}.`,`Xác suất không có lần vượt nào bằng exp(−${x}/2.475) ≈ ${d(100*Math.exp(-v/2475),4)}%. Phần bù đến 100% là xác suất có ít nhất một lần vượt.`,`Hai đường còn lại thay 2.475 bằng 475 và 10.000. Các mốc này dùng để so sánh xác suất. Muốn chọn tải thiết kế phải xét phân loại hậu quả, giai đoạn và tiêu chí áp dụng.`]
- case 16:return [`Tại pha θ = ${x}°, lấy chuyển vị nền ug = 10 sin θ = ${d(10*sin(a),3)} mm và chuyển vị tương đối u = 15 cos θ = ${d(15*cos(a),3)} mm.`,`Cộng đại số tại cùng thời điểm, x = ug + u ≈ ${d(10*sin(a)+15*cos(a),3)} mm. Khi trái dấu, hai thành phần bù nhau.`,`Nếu k = 2 MN/m thì lực lò xo tác dụng lên khối là −ku ≈ ${d(-30*cos(a),3)} kN. Chọn 90° để quan sát trường hợp nền đang dịch chuyển khỏi gốc nhưng lò xo chưa biến dạng.`]
+ return [`A return period of ${x} years requires λ = ${d(1/v,7)} per year.`,`Invert the power law. The ratio to 0.25 g is the cube root of 0.0021 × ${x} = ${d(.0021*v,6)}.`,`Multiply 0.25 by ${d(b,4)} for ${d(.25*b,4)} g. This particular curve is illustrative.`]}
+ case 15:return [`On the 2,475-year curve the expected count is ${x}/2,475 = ${d(v/2475,6)}.`,`The probability of zero exceedances is exp(−${x}/2,475) = ${d(Math.exp(-v/2475),6)}.`,`The complement is ${d(-100*Math.expm1(-v/2475),4)}%. Compare all three curves at this same exposure.`]
+ case 16:return [`At θ = ${x}°, base displacement is 10 sin θ = ${d(10*sin(a))} mm.`,`Relative displacement is 15 cos θ = ${d(15*cos(a))} mm.`,`Their signed sum gives x = ${d(10*sin(a)+15*cos(a))} mm. Only the relative component stretches the spring.`]
  case 17:{
  const z=v/100,w=2*PI,r=sq(Math.abs(1-z*z))
- return [`Từ Tₙ = 1 s, tính ωₙ = 2π rad/s. Tỷ số cản ξ = ${x}/100 = ${d(z,3)}. Dấu của ξ² − 1 quyết định loại nghiệm.`,z<1?`ωd = ωₙ√(1 − ξ²) ≈ ${d(w*r,4)} rad/s. Thỏa v₀ = 0 bằng u(t) = 10 exp(−ξωₙt) [cos(ωdt) + (ξωₙ/ωd) sin(ωdt)] mm.`:z===1?'Hai nghiệm trùng nhau. Với v₀ = 0, u(t) = 10(1 + 2πt) exp(−2πt) mm.':'Hai nghiệm thực là '+d(w*(-z+r),4)+' và '+d(w*(-z-r),4)+' s⁻¹. Gọi chúng là s₁ và s₂, khi đó u = 10[s₂ exp(s₁t) − s₁ exp(s₂t)]/(s₂ − s₁) mm.',`Thế t = 1 s để đối chiếu giá trị dưới hình. Tăng ξ qua 1 sẽ làm mất dao động. Nếu tăng tiếp, nghiệm suy giảm chậm sẽ chi phối phần cuối.`]}
+ return [`Tₙ = 1 s gives ωₙ = 2π rad/s. The damping ratio as a fraction is ${d(z,3)}.`,z<1?`ωd = ${d(w*r,4)} rad/s. The exponential factor after 1 s is ${d(Math.exp(-z*w),4)}.`:z===1?'The roots coincide. The solution is 10(1 + 2πt) exp(−2πt) mm.':`The real roots are ${d(w*(-z+r),3)} and ${d(w*(-z-r),3)} per second.`,'The release has zero initial speed. Check that the curve begins horizontally, then compare the time to return near zero.']}
  case 18:{
  const w=2*PI,r=sq(1-.05**2),c=Math.exp(-.05*w*v)
- return [`Đúng cộng hưởng, biên độ xác lập chia cho P₀/k là 1/(2ξ) = 10. Để hệ xuất phát từ nghỉ phải cộng thêm phần dao động tự do.`,`Ngắt tải ở t = ${x} s. Đặt θ = 2πt√(1 − 0,05²). Hệ số suy giảm exp(−0,05 × 2πt) ≈ ${d(c,5)}. Đúng lúc đó phần xác lập bằng −10, phần tự do là 10 exp(−0,05 × 2πt)[cos θ + 0,05 sin θ/√(1 − 0,05²)].`,`Tổng chuyển vị lúc ngắt tải bằng ${d(10*(-1+c*(cos(w*r*v)+.05/r*sin(w*r*v))),4)} lần P₀/k. Lấy cả chuyển vị và vận tốc ở đây làm điều kiện đầu cho đoạn tiếp theo, rồi tìm đỉnh tuyệt đối trên cả hai đoạn.`]}
- case 19:return [`Máy lấy 20 mẫu/giây nên Δt = 0,05 s. Tại mẫu n = 1, cos(2π × ${x} × 0,05) ≈ ${d(cos(2*PI*v*.05),5)}.`,`Xét tần số đối xứng 20 − ${x} = ${d(20-v)} Hz. Tại cùng mẫu, cos[2π(20 − ${x}) × 0,05] ≈ ${d(cos(2*PI*(20-v)*.05),5)}. Với n nguyên, hai kết quả vẫn bằng nhau.`,v===10?'Đúng Nyquist, các mẫu cos đổi dấu liên tiếp nhưng một sin cùng tần số và pha đầu bằng 0 lại cho mẫu toàn 0. Cần chừa dải chuyển tiếp cho bộ lọc.':'Chỉ nhìn chuỗi mẫu không thể phân biệt hai sóng. Lọc chống chồng phổ trước khi lấy mẫu hay giảm tần số lấy mẫu.']
+ return ['The forcing is resonant. The steady displacement gain is 1/(2 × 0.05) = 10.',`After ${x} cycles, the transient exponential factor is ${d(c,4)}. The damped frequency is ${d(w*r,4)} rad/s.`,`The normalized displacement when forcing stops is ${d(10*(-cos(w*v)+c*(cos(w*r*v)+.05/r*sin(w*r*v))),4)}. Continue from this displacement and its velocity to find the largest response.`]}
+ case 19:return [`At 20 samples/s the first sample after t = 0 is cos(2π × ${x} × 0.05) = ${d(cos(PI*v/10),4)}.`,`The apparent frequency is ${d(v>10?20-v:v)} Hz. Check the dots rather than the curves between them.`,'A continuous record allows many possible paths through the same dots. An anti-alias filter must act before downsampling.']
  case 20:{
  const w=2*PI/.66,[p,b]=response(.66,v/100),sd=9.81*p/(w*w)
- return [`Đọc một điểm cố định trên phổ, T = 0,66 s. Ta có ωₙ = 2π/0,66 ≈ ${d(w,4)} rad/s, c/m = 2 × ${d(v/100,2)} × ωₙ ≈ ${d(2*v/100*w,4)} s⁻¹.`,`Sau 1.600 bước tích phân, chuyển vị tương đối lớn nhất về trị tuyệt đối là Sd ≈ ${d(sd*1000,3)} mm. Suy ra PSV = ωₙSd ≈ ${d(sd*w,4)} m/s và PSA = ωₙ²Sd/9,81 ≈ ${d(p,4)} g.`,`Lấy max |ü + ag| theo từng bước được Sa tuyệt đối ≈ ${d(b,4)} g. Đây là kết quả ở 0,66 s. Đỉnh của cả phổ còn phụ thuộc những chu kỳ khác.`]}
-
+ return [`At T = 0.66 s, ωₙ = ${d(w,4)} rad/s. For ${x}% damping, c/m = ${d(2*w*v/100,4)} per second.`,`At 0.005 s intervals, solve for eight seconds. The largest relative displacement is ${d(sd*1000,3)} mm.`,`PSA = ωₙ² Sd / 9.81 = ${d(p,5)} g. The largest absolute acceleration is ${d(b,5)} g. The two maxima are evaluated independently.`]}
  case 21:{
  const t=10/v+20/300
- return [`Lớp trên mất 10/${x} ≈ ${d(10/v,5)} s. Lớp dưới mất 20/300 ≈ 0,06667 s. Sóng phải đi lần lượt qua cả hai lớp.`,`Lấy 30 m chia cho tổng thời gian ${d(t,5)} s, thu được Vs30 ≈ ${d(30/t,2)} m/s. Thử đặt lớp trên bằng 300 m/s để kiểm tra trường hợp đồng nhất.`,`Nếu đúng 30 m đất này nằm trên đá rất cứng, ước lượng sơ bộ theo một phần tư bước sóng cho T₀ ≈ 4 × ${d(t,5)} = ${d(4*t,4)} s. Vs30 riêng lẻ không cho biết đá gốc thực sự ở đâu.`]}
+ return [`Top-layer time = 10/${x} = ${d(10/v,5)} s.`,`Add 20/300 s to get ${d(t,5)} s through 30 m.`,`Vs30 = 30/${d(t,5)} ≈ ${d(30/t)} m/s. This preserves travel time through both layers.`]}
  case 22:{
  const r=v/.10
- return [`Chia biến dạng cho giá trị tham chiếu theo cùng đơn vị. γ/γr = ${x}% / 0,10% = ${d(r)}. Khi tính ứng suất phải đổi γ về ${d(v/100,5)}.`,`Gsec = 80/(1 + ${d(r)}) ≈ ${d(80/(1+r),3)} MPa. Nhân Gsec với γ và đổi MPa sang kPa, thu được τ ≈ ${d(800*v/(1+r),3)} kPa.`,`Lấy đạo hàm của τ theo γ được Gtan = 80/(1 + ${d(r)})² ≈ ${d(80/(1+r)**2,3)} MPa. Tại γr, hai mô đun lần lượt bằng một nửa và một phần tư Gmax.`]}
- case 23:return [`Đổi γa = 0,1% = 0,001. Diện tích tam giác đàn hồi Ws = ½ × 50.000 Pa × 0,001 = 25 J/m³.`,`Ứng suất lệch pha tại γ = 0 có biên độ 2ξ × 50 = ${x} kPa. Diện tích elip bằng π × 0,001 × ${d(v*1000)} Pa ≈ ${d(PI*v,4)} J/m³.`,`Kiểm tra ngược ξ = diện tích elip / (4π × 25) = ${d(v/100,4)}. Khi đọc số liệu thí nghiệm, tính diện tích trực tiếp từ chuỗi điểm đo vì vòng thực có thể khác hình elip.`]
+ return [`Convert ${x}% to ${d(v/100,5)}. The ratio to 0.10% is ${d(r)}.`,`Gsec = 80/(1 + ${d(r)}) = ${d(80/(1+r))} MPa. Multiplying by strain gives ${d(800*v/(1+r))} kPa.`,`The local tangent is 80/(1 + ${d(r)})² = ${d(80/(1+r)**2)} MPa. It describes an additional small increment.`]}
+ case 23:return ['The reference triangle is ½ × 50,000 × 0.001 = 25 J/m³.',`At ${x}% damping the loop dissipates 4π × ${d(v/100,4)} × 25 = ${d(PI*v,4)} J/m³.`,`The loss modulus is 2ξG′ = ${d(v)} MPa. Increasing loss widens this ellipse without changing the secant.`]
  case 24:{
  const cs=.8-.06*Math.log(2)
- return [`Tại p′ = 200 kPa, lấy ln(200/100) = 0,6931. Đường trạng thái tới hạn cho e ở mức 0,80 − 0,06 × 0,6931 ≈ ${d(cs,5)}.`,`Giữ nguyên p′ rồi lấy hiệu theo phương đứng. ψ = ${x} − ${d(cs,5)} ≈ ${d(v-cs,5)}. Không đo khoảng cách vuông góc đến đường cong.`,`Chuyển từ e = 0,75 sang 0,77 để quan sát ψ đổi dấu. Cần xét thêm đường tải, ứng suất cắt ban đầu và thoát nước trước khi suy luận về khả năng mất ổn định.`]}
+ return ['Use the same mean effective stress for the soil state and critical state.',`At 200 kPa, e_cs = 0.80 − 0.06 ln 2 = ${d(cs,5)}.`,`The vertical offset ψ = ${x} − ${d(cs,5)} = ${d(v-cs,5)}. Check the inferred tendency against an actual test.`]}
  case 25:{
  const [[n,c],[m,b]]=(v<=10?[[5,.28],[10,.23]]:v<=20?[[10,.23],[20,.18]]:[[20,.18],[40,.15]])
  const w=Math.log(v/n)/Math.log(m/n)
- return [`Hai điểm dùng để nội suy là (${n} chu kỳ, ${d(c)}) và (${m} chu kỳ, ${d(b)}). Chỉ so các thí nghiệm có cùng tiêu chí đạt ngưỡng.`,`Trọng số t = ln(${x}/${n}) / ln(${m}/${n}) ≈ ${d(w,5)}. Trong hệ log–log, CRR = ${d(c)} × (${d(b)}/${d(c)})^t ≈ ${d(c*(b/c)**w,5)}.`,`Theo quy ước DSS, nhân CRR với ứng suất đứng hữu hiệu ban đầu để ra biên độ cắt. Không lấy trực tiếp biên độ lệch trục của thí nghiệm ba trục để thay thế.`]}
+ return [`Use the interval from ${n} to ${m} cycles, with resistances ${c} and ${b}.`,`Logarithmic fraction = ln(${x}/${n}) / ln(${m}/${n}) = ${d(w,4)}.`,`CRR = ${c} × (${b}/${c}) raised to this fractional power = ${d(c*(b/c)**w,4)}. Multiply by initial effective vertical stress for the equivalent amplitude.`]}
  case 26:{
  const b=2*PI*v*40/200
- return [`Thời gian cắt qua lớp là 40/200 = 0,20 s. Góc pha kH = 2π × ${x} × 0,20 ≈ ${d(b,4)} rad.`,`Với cản bằng 0, mẫu số của biên độ hàm truyền là √[cos²(kH) + 0,152² sin²(kH)] ≈ ${d(1/oneLayer(v).gain,5)}. Lấy nghịch đảo để được đường thứ nhất.`,`Đổi G thành G(1 + 0,10i) cho cản 5%. Phải tính lại cả vận tốc sóng phức và trở kháng. Với đá lộ 0,05 g, biên độ mặt ở tần số này xấp xỉ ${d(.05*oneLayer(v,76,.05).gain,5)} g.`]}
+ return [`kH = 2π × ${x} × 40/200 = ${d(b,4)} radians.`,`With α = 0.152, the undamped denominator magnitude is √(cos² kH + α² sin² kH) = ${d(Math.hypot(cos(b),.152*sin(b)),5)}.`,`Its reciprocal gives ${d(oneLayer(v).gain,4)}. The second curve uses complex stiffness at 5% damping. This is a harmonic gain.`]}
  case 27:{
  const arr=iterate(v),r=arr[0],last=arr.at(-1)
- return [`Vòng 1 giữ G = 76 MPa và ξ = 2%. Hệ số khuếch đại bằng 5,4494. Nhân với ${x} g được ${d(r[4],5)} g tại mặt. Từ gradient chuyển vị, γmax ở giữa lớp bằng ${d(r[3],5)}%.`,`γeff = 0,65 × ${d(r[3],5)}% ≈ ${d(.65*r[3],6)}%. Với R = 1/(1 + γeff/0,10%), ta có G₂ = 76R ≈ ${d(arr[1][1],3)} MPa và ξ₂ = 2% + 15% × (1 − R) ≈ ${d(arr[1][2],3)}%.`,`Giải lại sóng với bộ thông số mới. Đến vòng ${last[0]}, tỷ số biên độ mặt trên đá lộ bằng ${d(last[4],5)} / ${x} ≈ ${d(last[4]/v,4)}. Các hàng trong bảng là lần cập nhật thông số, không phải chu kỳ tải.`]}
+ return [`Start with G = 76 MPa and 2% damping. At ${x} g the first mid-depth peak strain is ${d(r[3],5)}%.`,`Multiply by 0.65 to obtain ${d(.65*r[3],5)}%. Next G = 76/(1 + γeff/0.10%) = ${d(76/(1+6.5*r[3]),3)} MPa.`,`After ${last[0]} passes the surface amplitude is ${d(last[4],5)} g. The gain is ${d(last[4]/v,3)}. Read stress and strain in the depth profiles below the table.`]}
  case 28:{
  const w=sq(.4*76e6*sq(1-v)/1900)
- return [`Áp lực nước tăng Δu = ${x} × 200 = ${d(v*200)} kPa. Trừ Δu khỏi 200 kPa được ứng suất đứng hữu hiệu còn lại.`,`Gmax mới = 76√(1 − ${x}) ≈ ${d(76*sq(1-v),3)} MPa. Dùng hệ số suy giảm 0,40 cho Gsec ≈ ${d(.4*76*sq(1-v),3)} MPa.`,`Vs = √(Gsec/ρ) với Gsec tính theo Pa, ρ = 1.900 kg/m³. Thế vào T ≈ 4H/Vs cho H = 40 m, được T ≈ 160/${d(w,2)} = ${d(160/w,4)} s. Đây là chu kỳ ước tính tại trạng thái đang chọn.`]}
+ return [`Remaining effective stress = 200 × (1 − ${x}) = ${d(200*(1-v))} kPa.`,`Gmax = 76√(1 − ${x}) = ${d(76*sq(1-v),3)} MPa. Apply the assumed 0.40 reduction factor.`,`The compatible speed is ${d(w,3)} m/s. The quarter-wave period for 40 m is ${d(160/w,3)} s. This is a state estimate, not a coupled solution.`]}
  case 29:{
  const b=2*PI*v*40/200,h=oneLayer(v)
- return [`Tính kH = 2π × ${x} × 40/200 ≈ ${d(b,5)} rad. Hàm truyền từ đá lộ lên mặt có mô đun 1/|cos(kH) + 0,152i sin(kH)| ≈ ${d(h.gain,5)}.`,`Cần biên độ đá lộ O = 0,30 / ${d(h.gain,5)} ≈ ${d(.3/h.gain,5)} g. Chia O cho 2 để lấy sóng tới khi dùng đúng quy ước SH đá lộ.`,`Trong cột đất, W = 0,30 × |cos(kH)| ≈ ${d(.3*h.within,5)} g. Đây là mô đun của tổng phức sóng tới và phản xạ. Tại 1,25 Hz, W triệt tiêu trong mô hình lý tưởng dù sóng tới vẫn khác 0.`]}
+ return [`At ${x} Hz, kH = ${d(b,4)} radians. Hold the surface amplitude at 0.30 g.`,`Multiply 0.30 g by the complex denominator. Outcrop magnitude = ${d(.3/h.gain,5)} g. Halve this to get the incident amplitude.`,`The buried magnitude is 0.30 times the absolute cosine of kH = ${d(.30*h.within,5)} g. Check the sign and phase before reconstructing a history.`]}
  case 30:{
  const A=.12+.105*cos(a/2)+.05*cos(a),B=.105*sin(a/2)+.05*sin(a)
- return [`Nhân biên độ từng vùng với tỷ phần khối lượng. Ba đóng góp có biên độ lần lượt 0,120 g, 0,105 g và 0,050 g, có pha 0°, ${d(v/2)}° và ${x}°.`,`Khai triển sin tổng góc. Hệ số của sin(2πt) là A = 0,120 + 0,105 cos(${d(v/2)}°) + 0,050 cos(${x}°) ≈ ${d(A,5)} g. Hệ số của cos(2πt) là B = 0,105 sin(${d(v/2)}°) + 0,050 sin(${x}°) ≈ ${d(B,5)} g.`,`Đỉnh thực của tổng điều hòa là √(A² + B²) ≈ ${d(Math.hypot(A,B),5)} g. Trung bình đỉnh riêng bỏ qua pha, chênh khoảng ${d(.275-Math.hypot(A,B),5)} g so với đỉnh của tổng.`]}
+ return [`Weight the amplitudes to obtain 0.120, 0.105 and 0.050 g. Retain phases 0°, ${d(v/2)}° and ${x}°.`,`Expand the three sines. The combined sine coefficient is ${d(A,5)} g and the cosine coefficient is ${d(B,5)} g.`,`Their vector length gives ${d(Math.hypot(A,B),5)} g. Compare this with the phase-independent upper bound of 0.275 g.`]}
  }
 }
+
 function stepsForPlot(id,value){
- return `<div class="plotSteps extended"><h3>Tính theo thông số đang chọn</h3><ol>${readPlot(id,value).map(s=>`<li>${escapeText(s)}</li>`).join('')}</ol></div>`
+ return `<div class="plotSteps extended"><h3>Calculation at the selected setting</h3><ol>${readPlot(id,value).map(s=>`<li>${escapeText(s)}</li>`).join('')}</ol></div>`
 }
 
 
 // Companion drawings for the quantities otherwise hidden inside a transfer function.
 function moreDrawing(id,v){
- if(id===8)return lines('Thời gian (s)','|a| / g',[0,14],[0,.24],[['Cụm 1 và cụm 2',[[0,.1],[2,.1],[2,0],[2+v,0],[2+v,.2],[5+v,.2],[5+v,0],[14,0]]],['Ngưỡng 0,05 g',t=>.05,'6 5']])
+ if(id===8)return lines('Time (s)','|a| / g',[0,14],[0,.24],[['Two packets',[[0,.1],[2,.1],[2,0],[2+v,0],[2+v,.2],[5+v,.2],[5+v,0],[14,0]]],['0.05 g threshold',t=>.05,'6 5']])
  if(id===9){
   const b=.981,acc=Math.max(0,.2*v*9.81-b),top=.2*acc,ts=.2+top/b
   const D=1000*.5*top*ts
-  return `<p class="minihead">Cùng hệ số nhân, khối trượt dịch chuyển bao xa?</p>`+
-   lines('Thời gian (s)','Vận tốc trượt (m/s)',[0,1.2],[0,1.04],[['Khối trượt một chiều',[[0,0],[.2,top],[ts,0],[1.2,0]]]],{marker:.2,shade:(x,y)=>poly([[x(0),238],[x(.2),y(top)],[x(ts),238]],'none',0,'var(--shade)')})+
-   `<p>Thử một xung riêng có gia tốc dẫn động 0,20 g × ${dec(v)} trong 0,20 s và ngưỡng trượt 0,10 g. ${top?'Cuối xung, vận tốc trượt đạt '+dec(top,4)+' m/s. Diện tích tam giác là ½ × '+dec(ts,4)+' × '+dec(top,4)+' ≈ '+dec(D,2)+' mm sau khi đổi đơn vị.':'Tải chưa vượt ngưỡng nên không phát sinh chuyển vị trượt.'} Chọn hệ số 1 để đối chiếu với bài tập cuối bài.</p>`
+  return `<p class="minihead">How far does a block slide at the same scale factor?</p>`+
+   lines('Time (s)','Sliding speed (m/s)',[0,1.2],[0,1.04],[['One-way sliding block',[[0,0],[.2,top],[ts,0],[1.2,0]]]],{marker:.2,shade:(x,y)=>poly([[x(0),238],[x(.2),y(top)],[x(ts),238]],'none',0,'var(--shade)')})+
+   `<p>Apply a separate pulse of 0.20 g × ${dec(v)} for 0.20 s with a yield acceleration of 0.10 g. ${top?'At cutoff the sliding speed is '+dec(top,4)+' m/s. The triangular area is ½ × '+dec(ts,4)+' × '+dec(top,4)+' ≈ '+dec(D,2)+' mm after unit conversion.':'The pulse does not exceed the yield acceleration, so no sliding develops.'} Set the scale factor to 1 to check the worked example.</p>`
  }
  if(id===27){
   const [,G,D]=iterate(v).at(-1),{profile}=oneLayer(1.25,G,D/100,v)
@@ -105,31 +103,32 @@ function moreDrawing(id,v){
    body+=poly(series.map((row,j)=>[x+143*row[i]/cap,52+2*j]),C[i])
    for(let j=0;j<=100;j+=25)body+=spoint(x+143*series[j][i]/cap,52+2*j,C[i],4)
   }
-  return `<p class="minihead">Đọc dọc theo cột đất từ 0 đến 40 m</p>`+graph(body)+`<p>Ba trục ngang có thang đo riêng. Tại mặt tự do, đường ứng suất cắt về 0. Đường gia tốc không có ràng buộc đó.</p>`
+  return `<p class="minihead">Follow the column from 0 to 40 m</p>`+graph(body)+`<p>Each horizontal axis has its own scale. Shear stress vanishes at the free surface. Acceleration has no such constraint.</p>`
  }
  if(id===29){
   const h=oneLayer(v),o=.3/h.gain,f=2*PI*v*.2
-  let body=slabel(147,25,'Cột đất trên đá')+slabel(465,25,'Đá lộ giả định')+
+  let body=slabel(147,25,'Soil over rock')+slabel(465,25,'Rock outcrop')+
   `<rect x="17" y="74" width="265" height="105" fill="var(--tint)"/><rect x="17" y="179" width="265" height="106" fill="var(--soft)"/><rect x="331" y="179" width="265" height="106" fill="var(--soft)"/>`+
-  sline(17,179,282,179)+sline(331,179,596,179)+sline(17,74,282,74,tealC,3)+slabel(150,61,'Mặt đất  ·  0,30 g',tealC)+slabel(43,132,'40 m',inkC,'start')+
+  sline(17,179,282,179)+sline(331,179,596,179)+sline(17,74,282,74,tealC,3)+slabel(150,61,'Surface  ·  0.30 g',tealC)+slabel(43,132,'40 m',inkC,'start')+
   poly(seq(61,i=>[250-93*Math.abs(cos(i*f/60)),74+105*i/60]),ochreC,3)+sline(250,74,250,179,inkC,1,'4 5')+
-  slabel(465,146,'Mặt tự do trên đá')+slabel(465,168,'O = '+dec(o,5)+' g',tealC)+slabel(150,202,'W = '+dec(.3*h.within,5)+' g',ochreC)
+  slabel(465,146,'Free rock surface')+slabel(465,168,'O = '+dec(o,5)+' g',tealC)+slabel(150,202,'W = '+dec(.3*h.within,5)+' g',ochreC)
   for(const xx of [150,465]){
    body+=sline(xx-31,256,xx-31,217,tealC,3)+poly([[xx-37,224],[xx-31,215],[xx-25,224]],tealC)+slabel(xx-45,240,'I',tealC)+sline(xx+31,217,xx+31,256,purpleC,3)+poly([[xx+25,249],[xx+31,258],[xx+37,249]],purpleC)+slabel(xx+48,240,xx===150?'R':'I',purpleC)+slabel(xx,279,'I = '+dec(o/2,5)+' g')
   }
-  return graph(body,['Sóng tới','Biên độ trong đất','Sóng phản xạ'])+'<p>Hai cột dùng cùng sóng đi lên. Mũi tên chỉ hướng truyền. Sóng đi xuống bên phải bằng sóng tới tại mặt đá tự do, còn bên trái phải thỏa điều kiện liên tục đất–đá.</p>'
+  return graph(body,['Incident','Amplitude in soil','Reflected'])+'<p>The upward wave is the same in both columns. At right the downward wave matches the incident wave at the free surface. At left the two media must satisfy interface continuity.</p>'
  }
  if(id===30){
-  let body=slabel(141,24,'Mỏ lộ thiên')+slabel(463,24,'Đập và hồ quặng đuôi')
+  let body=slabel(141,24,'Open pit')+slabel(463,24,'Tailings dam and pond')
   const polyFill=(pts,c)=>poly(pts,inkC,1.6,c)
   body+=polyFill([[11,75],[74,75],[102,121],[135,121],[163,168],[193,168],[220,215],[291,215],[291,262],[11,262],[11,75]],'var(--soft)')
   body+=polyFill([[325,216],[400,216],[463,72],[499,72],[586,216],[610,216],[610,262],[325,262],[325,216]],'var(--soft)')+
-  polyFill([[325,113],[445,113],[400,216],[325,216],[325,113]],'var(--tint)')+sline(325,112,445,112,tealC,3)+slabel(370,139,'Hồ',tealC)+slabel(142,245,'Đá nền')+slabel(472,245,'Nền đập')
+  polyFill([[325,113],[445,113],[400,216],[325,216],[325,113]],'var(--tint)')+sline(325,112,445,112,tealC,3)+slabel(370,139,'Pond',tealC)+slabel(142,245,'Rock')+slabel(472,245,'Foundation')
   const phase=(xx,yy,i)=>spoint(xx,yy,C[i],7)+slabel(xx,yy-15,'V'+(i+1),C[i])
   body+=phase(68,75,0)+phase(154,168,1)+phase(233,215,2)+phase(483,72,0)+phase(546,150,1)+phase(594,216,2)
   body+=sline(309,51,309,268,gridC,1.5,'5 5')
-  return graph(body,['V1 · 0°','V2 · '+dec(v/2)+'°','V3 · '+dec(v)+'°'],275)+'<p>Ba vị trí minh họa cách lấy lịch sử gia tốc đại diện cho vùng đỉnh, vùng giữa và vùng chân. Trọng số phải tính theo khối lượng của từng vùng trong cơ chế đang xét. Không gán trọng số theo số cảm biến. Hai mặt cắt giả định không theo tỷ lệ.</p>'
+  return graph(body,['V1 · 0°','V2 · '+dec(v/2)+'°','V3 · '+dec(v)+'°'],275)+'<p>Use synchronized histories in the upper, middle and lower zones. Weight them by the mass of each zone in the mechanism. Sensor count alone cannot determine the weights. Both sections are schematic.</p>'
  }
  return ''
 }
+
 

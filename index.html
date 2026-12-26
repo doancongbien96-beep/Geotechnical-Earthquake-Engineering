@@ -1,47 +1,49 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GeoSeis · Địa kỹ thuật động đất</title>
-<meta name="description" content="Ôn tập Địa kỹ thuật động đất từ 6 học phần và 30 bài giảng từ hiện tượng đến phép tính, với 155 công thức tra cứu được giải thích từng bước, ảnh tư liệu, video CEEN 545, ví dụ tính, ứng dụng Open Pit và TSF.">
+<title>GeoSeis · Geotechnical Earthquake Engineering</title>
+<meta name="description" content="Study earthquake engineering through 30 illustrated lessons, 155 explained equations, worked examples and applications to open pits and tailings storage facilities.">
 <meta name="theme-color" content="#007e73">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="font/700.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="img/mine.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try{if(localStorage.getItem('geo-theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
-<script defer src="lessons.js"></script>
-<script defer src="library.js?v=6"></script>
-<script defer src="lab.js"></script>
-<link rel="stylesheet" href="study.css?v=4">
-<script defer src="notes.js?v=2"></script>
-<script defer src="math.js?v=2"></script>
-<script defer src="steps.js?v=6"></script>
-<script defer src="figures.js?v=6"></script>
-<script defer src="depth.js?v=6"></script>
-<link rel="stylesheet" href="guide.css?v=5">
-<script defer src="primer.js?v=5"></script>
-<script defer src="media.js?v=5"></script>
-<script defer src="guide.js?v=5"></script>
-<link rel="stylesheet" href="reader.css?v=6">
-<script defer src="teaching.js?v=6"></script>
-<script defer src="lessonmath.js?v=6"></script>
-<script defer src="reader.js?v=6"></script>
-<script defer src="app.js?v=6"></script>
+<script defer src="lessons.js?v=7"></script>
+<script defer src="library.js?v=7"></script>
+<script defer src="lab.js?v=7"></script>
+<link rel="stylesheet" href="study.css?v=7">
+<script defer src="notes.js?v=7"></script>
+<script defer src="math.js?v=7"></script>
+<script defer src="steps.js?v=7"></script>
+<script defer src="figures.js?v=7"></script>
+<script defer src="depth.js?v=7"></script>
+<link rel="stylesheet" href="guide.css?v=7">
+<script defer src="primer.js?v=7"></script>
+<script defer src="media.js?v=7"></script>
+<script defer src="guide.js?v=7"></script>
+<link rel="stylesheet" href="reader.css?v=7">
+<script defer src="teaching.js?v=7"></script>
+<script defer src="lessonmath.js?v=7"></script>
+<script defer src="experiments.js?v=7"></script>
+<script defer src="reader.js?v=7"></script>
+<script defer src="app.js?v=7"></script>
 </head>
 <body>
-<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Đến nội dung</a>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
 <header><div class="wrap top">
 <a href="#home" class="brand"><img src="mark.svg" alt="" width="38" height="38"><span>Geo<span>Seis</span></span></a>
-<nav id="nav" aria-label="Điều hướng chính"></nav>
+<nav id="nav" aria-label="Main navigation"></nav>
 <div class="actions">
-<button id="find" aria-label="Tìm kiếm bài học và công thức"></button>
-<button id="theme" class="ico" aria-label="Chế độ tối"></button>
+<button id="find" aria-label="Search lessons and formulas"></button>
+<button id="theme" class="ico" aria-label="Dark mode"></button>
 </div>
 </div></header>
-<main class="wrap" id="main" tabindex="-1"><noscript>Hãy bật JavaScript để đọc 30 bài và làm bài tập tương tác.</noscript></main>
-<footer class="wrap"><div><a class="footbrand" href="#home">GeoSeis</a> <span>Địa kỹ thuật động đất</span></div><a href="#sources">Tài liệu tham khảo</a><a href="https://github.com/doancongbien96-beep/Geotechnical-Earthquake-Engineering" target="_blank" rel="noopener">GitHub</a></footer>
-<dialog id="search" aria-label="Tìm kiếm toàn thư viện"><div class="searchbar"><span id="loupe"></span><input id="searchbox" type="search" aria-label="Tìm kiếm" placeholder="Tìm bài học, thuật ngữ, công thức…" autocomplete="off"><button id="close" class="ico" aria-label="Đóng tìm kiếm"></button></div><div id="results"></div></dialog>
+<main class="wrap" id="main" tabindex="-1"><noscript>Enable JavaScript to read the 30 lessons and use the interactive exercises.</noscript></main>
+<footer class="wrap"><div><a class="footbrand" href="#home">GeoSeis</a> <span>Geotechnical Earthquake Engineering</span></div><a href="#sources">References</a><a href="https://github.com/doancongbien96-beep/Geotechnical-Earthquake-Engineering" target="_blank" rel="noopener">GitHub</a></footer>
+<dialog id="search" aria-label="Search the library"><div class="searchbar"><span id="loupe"></span><input id="searchbox" type="search" aria-label="Search" placeholder="Search lessons, terms and formulas…" autocomplete="off"><button id="close" class="ico" aria-label="Close search"></button></div><div id="results"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 </body></html>
+

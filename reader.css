@@ -90,3 +90,83 @@
 
 .classLink{font-weight:600;color:var(--teal);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;white-space:nowrap}
 .classLink:hover,.classLink:focus-visible{text-decoration-color:currentColor}
+
+/* Integrated classroom edition */
+.hero h1{max-width:16em;text-wrap:balance}
+.hero .eyebrow{letter-spacing:.105em}
+#nav a{white-space:nowrap}
+.sticky{max-height:calc(100vh - var(--head) - 34px);overflow:auto;overscroll-behavior:contain}
+.article .lessonEq,.article>.worked,.article .experiment{margin:23px 0}
+.lessonEq .mathCard p{font-size:1.035rem;line-height:1.8;margin-block:10px 0}
+.lessonEq .mathCard .derive .probe{margin-top:14px}
+.mathCard .derive summary{padding-bottom:7px}
+.article .eng{font-size:1.055rem;line-height:1.5}
+.chapterTools,.knobs,.readings{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.chapterTools{color:var(--muted);justify-content:space-between;font-weight:500;font-size:.895rem;margin-bottom:1.3rem}
+.chapterTools .link{font-size:inherit}
+.article:not(.guided) .chapterTools span,.brief .chapterTools,.brief .figure,.brief .lab,.brief #quick{display:none}
+.article:not(.guided) .chapterTools{justify-content:flex-end}
+.article .reading{position:sticky;top:calc(var(--head) - 1px);background:var(--bg);z-index:5;padding:9px 0;margin-bottom:16px}
+#outline{position:sticky;top:calc(var(--head) + 61px);max-height:calc(89vh - var(--head) - 60px);overflow:auto;overscroll-behavior:contain;z-index:6;box-shadow:0 12px 36px #192e3d1b}
+.article [id]{scroll-margin-top:calc(var(--head) + 82px)}
+.article #reading{scroll-margin-top:var(--head)}
+.article .beginning{font-size:1.13rem;font-weight:500;letter-spacing:-.013em}
+.article .talk em{font-style:italic}
+.walkTable td,.walkTable th{white-space:normal;text-align:left;vertical-align:top;line-height:1.6}
+.walkTable th{font-size:.92rem}
+.walkTable td{font-size:.95rem}
+.walkTable td:first-child{min-width:7.4em}
+.walkTable table{min-width:min(525px,110vw)}
+.walkTable :is(th,td){min-width:6em}
+.walkTable :is(th,td):nth-child(n+2){min-width:7em}
+.experiment,.sim{padding:22px 25px}
+.experiment h3,.sim h3{margin:15px 0 9px;line-height:1.4}
+.experiment p,.sim p{margin:6px 0;color:var(--fg);font-size:1rem;line-height:1.75}
+.experiment .link{font-size:.91rem}
+.experiment .knobs{margin:20px 0 25px;gap:12px 20px}
+.knobs label{min-width:min(235px,100%);flex:1;color:var(--fg);font-size:.93rem;font-weight:600}
+.knobs output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}
+.knobs input{display:block;width:100%;cursor:pointer;accent-color:var(--teal);margin:12px 0 0}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+.readings div{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;background:var(--tint);padding:13px 12px;border-radius:10px;color:var(--fg);font-size:.815rem;line-height:1.4}
+.readings strong{display:block;font-size:1.08rem;color:var(--teal);margin-top:6px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.sim{display:flex;flex-direction:column;transition:box-shadow 160ms}
+.sim:hover{box-shadow:0 6px 18px #10292c18}
+.sim .link{margin-top:auto;padding-top:1rem}
+.sims{align-items:stretch}
+.mathCard h3,.sim h3,.article .topic{text-wrap:pretty}
+.article .moment strong,.mathCard strong{font-weight:650}
+.article:not(.guided) .talk.beginning{font-weight:400}
+@media(max-width:740px){
+ .article .eng,.article .beginning,.lessonEq .mathCard p{font-size:1rem}
+ .article .reading{gap:4px}
+ .article .reading button{padding:7px 7px}
+ .article .reading .lessonMenu{gap:3px}
+ .article .reading .lessonMenu svg{width:14px}
+ .chapterTools{font-size:.8rem;gap:7px}
+ .experiment,.sim{padding:16px}
+ .readings{grid-template-columns:1fr;margin-top:15px;gap:5px}
+ .readings div{flex-direction:row;align-items:center;padding:9px 12px}
+ .readings strong{margin:0;font-size:.98rem}
+ .article .walkTable table{min-width:0;width:100%}
+ .walkTable td,.walkTable th{font-size:.87rem;padding:10px}
+ .walkTable :is(th,td){min-width:6.6em}
+ .experimentResult .legend{font-size:.8rem}
+}
+@media(max-width:425px){
+ .article .reading button{font-size:.76rem;padding:7px 5px}
+ .article .reading .lessonMenu{font-size:.77rem}
+ .article .reading div{gap:1px}
+}
+@media(max-width:365px){
+ .article .reading .lessonMenu svg{display:none}
+ .article .reading>div button{padding:7px 4px;font-size:.70rem}
+ .chapterTools span{display:none}
+}
+@media print{
+ .chapterTools,.knobs,.experiment .link{display:none!important}
+ .experiment,.lessonEq,.worked,.sim{box-shadow:none;break-inside:avoid}
+ .article .draw>svg{max-height:250px}
+ .article .reading,#outline{display:none!important}
+}
+

@@ -1,12 +1,441 @@
-const fieldPhotos = [
+const ceenHome="https://www.youtube.com/playlist?list=PLzBZ3hmMnx1ItfMeO9aGQ5PnC65_TeTBv"
+const ceen=[
+ {
+  "name": "Introduction",
+  "title": "Lecture 1 · Office Hours",
+  "key": "TExLq0jEKWc",
+  "id": 1
+ },
+ {
+  "name": "Significant Historical Earthquakes",
+  "title": "Lecture 2 · Office Hours",
+  "key": "T7CLkYvicJI",
+  "id": 2
+ },
+ {
+  "name": "Basic Seismology, Structure of the Earth, and Plate Tectonics",
+  "title": "Lecture 3 · Office Hours",
+  "key": "AjKetC2zSVs",
+  "id": 3
+ },
+ {
+  "name": "Elastic Rebound Theory, Fault Types, Magnitudes, and Intensity",
+  "title": "Lesson 4 · Office Hours",
+  "key": "xJ8ZvYMN2Yc",
+  "id": 4
+ },
+ {
+  "name": "Some Basics on Earthquake Statistics",
+  "title": "Supplemental Lecture · Office Hours",
+  "key": "ajzx1W8LY4M",
+  "id": 5
+ },
+ {
+  "name": "Ground Motion Parameters and Signal Processing",
+  "title": "Lecture 6 · Office Hours",
+  "key": "sCic4wnH1Lk",
+  "id": 6
+ },
+ {
+  "name": "SeismoSignal Software Demonstration",
+  "title": "Supplemental Lecture · Office Hours",
+  "key": "J78plaIYoek",
+  "id": 7
+ },
+ {
+  "name": "Attenuation Relationships",
+  "title": "Lecture 7 · Office Hours",
+  "key": "sv5lxy74hxo",
+  "id": 8
+ },
+ {
+  "name": "NGA West2 PEER Spreadsheet",
+  "title": "Supplemental Lecture · Office Hours",
+  "key": "-ojLjyup3wE",
+  "id": 9
+ },
+ {
+  "name": "Seismic Hazard Analysis",
+  "title": "Lecture 8 (Part 1) · Office Hours",
+  "key": "4fk5zwAMR7c",
+  "id": 10
+ },
+ {
+  "name": "Seismic Hazard Analysis",
+  "title": "Lecture 8 (Part 2) · Office Hours",
+  "key": "jZXtPTHGGEA",
+  "id": 11
+ },
+ {
+  "name": "Seismic Source Characterization",
+  "title": "Lecture 9 · Office Hours",
+  "key": "aGBvX8GqZfI",
+  "id": 12
+ },
+ {
+  "name": "Local Site Effects on Earthquake Ground Motions",
+  "title": "Lecture 10 · Office Hours",
+  "key": "KAFMymPx-JY",
+  "id": 13
+ },
+ {
+  "name": "UPDATED Introduction to Ground Motions from Seismic Building Code",
+  "title": "Lectures 11 and 12 · Office Hours",
+  "key": "sYrOgUBbIvE",
+  "id": 14
+ },
+ {
+  "name": "Conditional Mean Spectrum",
+  "title": "Lecture 13 · Office Hours",
+  "key": "ymaW4Ru6H5I",
+  "id": 15
+ },
+ {
+  "name": "Time History Development",
+  "title": "Lecture 14 · Office Hours",
+  "key": "2lC1wMq4c_w",
+  "id": 16
+ },
+ {
+  "name": "Time History Selection and Scaling",
+  "title": "Supplemental Lecture LIVE · Office Hours",
+  "key": "-Wwe4KQvnMk",
+  "id": 17
+ },
+ {
+  "name": "Spectral Matching with SeismoMatch",
+  "title": "Supplemental Lecture · Office Hours",
+  "key": "OshW1tL3zqo",
+  "id": 18
+ },
+ {
+  "name": "Introduction to Vibratory Motion",
+  "title": "Lecture 15 · Office Hours",
+  "key": "PoqwezAnANc",
+  "id": 19
+ },
+ {
+  "name": "Wave Propagation, Part I",
+  "title": "Lecture 16 · Office Hours",
+  "key": "tYlwwHoWhN4",
+  "id": 20
+ },
+ {
+  "name": "Wave Propagation, Part II",
+  "title": "Lecture 17 · Office Hours",
+  "key": "Imy5Xxsnck8",
+  "id": 21
+ },
+ {
+  "name": "Dynamic Soil Properties (Part I)",
+  "title": "Lecture 18 · Office Hours",
+  "key": "01_KWg3QriE",
+  "id": 22
+ },
+ {
+  "name": "Dynamic Soil Properties (Part 2)",
+  "title": "Lecture 19 · Office Hours",
+  "key": "Mngr3tujIjM",
+  "id": 23
+ },
+ {
+  "name": "Linear Site Response",
+  "title": "Lecture 20 · Office Hours",
+  "key": "7Xn7h8MwB0k",
+  "id": 24
+ },
+ {
+  "name": "Nonlinear Site Response",
+  "title": "Lecture 21 · Office Hours",
+  "key": "Pth_BID0b0Y",
+  "id": 25
+ },
+ {
+  "name": "Introduction to Soil Structure Interaction",
+  "title": "Lecture 22 · Office Hours",
+  "key": "FDQsUmvS76A",
+  "id": 26
+ },
+ {
+  "name": "Soil Liquefaction (Part 1)",
+  "title": "Lecture 23 · Office Hours",
+  "key": "Id3ktqZDv8A",
+  "id": 27
+ },
+ {
+  "name": "Soil Liquefaction (Part 2)",
+  "title": "Lecture 24 · Office Hours",
+  "key": "I4GuEH7Sg8c",
+  "id": 28
+ },
+ {
+  "name": "Soil Liquefaction (Part 3)",
+  "title": "Lecture 25 · Office Hours",
+  "key": "fZoy-GKBOsY",
+  "id": 29
+ },
+ {
+  "name": "Seismic Compaction and Lateral Spread",
+  "title": "Lecture 26 · Office Hours",
+  "key": "lZaguQnSF_g",
+  "id": 30
+ },
+ {
+  "name": "Introduction to Ground Improvement",
+  "title": "Lecture 27 · Office Hours",
+  "key": "9q668hIbM2k",
+  "id": 31
+ },
+ {
+  "name": "Seismic Slope Displacements",
+  "title": "Lecture 28 · Office Hours",
+  "key": "uB_2gWoBUtc",
+  "id": 32
+ },
+ {
+  "name": "Newmark Sliding Block Models for Predicting Seismic Slope Deformations",
+  "title": "Lecture 29 · Office Hours",
+  "key": "JPR5ZxG0M2A",
+  "id": 33
+ },
+ {
+  "name": "Seismic Lateral Earth Pressures",
+  "title": "Lecture 30 · Office Hours",
+  "key": "pYHHVvdOrCQ",
+  "id": 34
+ }
+]
+const watching=[
+ [
+  [
+   1,
+   2
+  ],
+  "Pick one historical event. Write one observation each about the source, propagation path and local site."
+ ],
+ [
+  [
+   3,
+   4
+  ],
+  "Sketch the plate setting and indicate the principal stress directions you would expect. What cannot be inferred from the plate boundary alone?"
+ ],
+ [
+  [
+   4,
+   12
+  ],
+  "Draw the two possible nodal planes. What observations would help identify the plane that ruptured?"
+ ],
+ [
+  [
+   3,
+   20
+  ],
+  "Mark the arrival of P and S waves and compare particle motion with propagation direction."
+ ],
+ [
+  [
+   4,
+   5
+  ],
+  "Separate source magnitude from local effects. Check which scale the lecturer uses."
+ ],
+ [
+  [
+   6,
+   7
+  ],
+  "Record the units displayed before integration. Which operations change the velocity and displacement baselines?"
+ ],
+ [
+  [
+   19,
+   6
+  ],
+  "Identify a period with strong excitation and convert it to frequency. Compare that frequency with the natural frequency of a simple oscillator."
+ ],
+ [
+  [
+   6,
+   7
+  ],
+  "Look for the start and end of strong shaking. Which definition of duration would include a quiet interval?"
+ ],
+ [
+  [
+   6,
+   33
+  ],
+  "Compare a cumulative intensity measure with a sliding-block calculation. What timing information is lost by taking one integral?"
+ ],
+ [
+  [
+   6,
+   16,
+   17,
+   18
+  ],
+  "Track a record from selection through scaling. Compare phase and duration before and after spectral matching."
+ ],
+ [
+  [
+   12,
+   5
+  ],
+  "Make a list of evidence for source geometry, activity and maximum magnitude. Separate observation from model choice."
+ ],
+ [
+  [
+   8,
+   9
+  ],
+  "Identify the required distance measure, site parameter and standard deviation convention before reading a prediction."
+ ],
+ [
+  [
+   10,
+   8
+  ],
+  "Write down the scenario variables that stay fixed and the percentile at which shaking is evaluated."
+ ],
+ [
+  [
+   10,
+   11,
+   15
+  ],
+  "Trace one source contribution from event rate to a hazard curve. Compare a uniform hazard spectrum with a conditional spectrum."
+ ],
+ [
+  [
+   14,
+   15,
+   16
+  ],
+  "Identify the reference site, oscillator damping and intended performance before comparing spectra across guidance documents."
+ ],
+ [
+  [
+   19,
+   26
+  ],
+  "Decide what moves relative to what. Identify the mass, restoring force and input coordinate."
+ ],
+ [
+  [
+   19
+  ],
+  "Sketch the decaying response. How could you estimate damping from three complete cycles?"
+ ],
+ [
+  [
+   19,
+   24
+  ],
+  "Look for the relationship between forcing frequency and response. Consider how a short excitation would change the peak."
+ ],
+ [
+  [
+   19,
+   6
+  ],
+  "Compare the frequency content of an input record with the response of an oscillator driven by that record."
+ ],
+ [
+  [
+   19,
+   14,
+   15
+  ],
+  "Read the spectrum axes and damping convention. Identify whether the ordinate is a true or pseudo acceleration."
+ ],
+ [
+  [
+   22,
+   20
+  ],
+  "Trace the units from wave speed and mass density to a small-strain shear modulus."
+ ],
+ [
+  [
+   23,
+   22
+  ],
+  "Draw the initial, tangent and secant slopes. Locate the strain at which the secant stiffness is half the initial value."
+ ],
+ [
+  [
+   22,
+   23
+  ],
+  "Compare loop area at two amplitudes. What other ways can energy leave the test system?"
+ ],
+ [
+  [
+   27,
+   28,
+   29,
+   30
+  ],
+  "Separate triggering, deformation and post-shaking consequences. Which measurements are needed for each?"
+ ],
+ [
+  [
+   22,
+   23,
+   27
+  ],
+  "For each soil property, identify the loading path and the specimen state needed to measure it."
+ ],
+ [
+  [
+   20,
+   21,
+   24
+  ],
+  "Mark the incident, reflected and transmitted waves. Which quantity is continuous at a bonded interface?"
+ ],
+ [
+  [
+   24,
+   25
+  ],
+  "Write the fixed properties in a linear run and identify which ones must be updated in an equivalent-linear analysis."
+ ],
+ [
+  [
+   25,
+   27
+  ],
+  "Which quantities are stored and updated during loading? Does the selected formulation model pressure generation?"
+ ],
+ [
+  [
+   20,
+   21,
+   24
+  ],
+  "Identify the location of the input motion and the physical boundary it represents before comparing amplification."
+ ],
+ [
+  [
+   13,
+   21,
+   26
+  ],
+  "Look for a setting in which lateral wave paths change the interpretation of a one-dimensional analysis."
+ ]
+]
+const fieldPhotos=[
  {
   "id": 1,
   "src": "media/station22.jpg",
   "w": 512,
   "h": 384,
-  "name": "Đặt máy đo tiếp xúc với nền",
-  "alt": "Một nhà địa chấn học lắp cảm biến trong hố đo.",
-  "look": "Tìm phần cảm biến nằm trong hố. Trạm ghi chuyển động ngay tại nơi đặt máy. Để tìm nguồn dưới sâu phải kết hợp thời điểm sóng đến từ nhiều trạm và mô hình vận tốc.",
+  "name": "Installing a ground sensor",
+  "alt": "A seismologist sets a sensor in a shallow pit.",
+  "look": "Find the contact with the ground. A loose housing can move independently of the ground we want to measure.",
   "by": "USGS · Cascades Volcano Observatory",
   "license": "usgs",
   "url": "https://www.usgs.gov/media/images/usgs-seismologist-installs-a-seismometer-part-a-volcano-monitoring-network"
@@ -16,9 +445,9 @@ const fieldPhotos = [
   "src": "media/fault1.jpg",
   "w": 1024,
   "h": 768,
-  "name": "Mặt đường lệch qua đứt gãy Denali",
-  "alt": "Tuyến đường Richardson ở Alaska bị dịch ngang tại vị trí đứt gãy năm 2002.",
-  "look": "Lần theo hai mép đường về phía xa. Độ lệch còn lại sau sự kiện cho thấy dịch chuyển tương đối hai phía đứt gãy. Muốn đo độ trượt cần cặp mốc tương ứng và tỷ lệ thực địa. Từ ảnh này không suy ra PGA.",
+  "name": "Offset across the Denali fault",
+  "alt": "The Richardson Highway in Alaska was displaced during the 2002 earthquake.",
+  "look": "Follow the road across the rupture. An offset marker helps identify slip direction, but a plan view alone cannot give the full slip vector.",
   "by": "Peter Haeussler · USGS",
   "license": "usgs",
   "url": "https://www.usgs.gov/media/images/denali-fault-highway-offset"
@@ -28,9 +457,9 @@ const fieldPhotos = [
   "src": "media/trace10.jpg",
   "w": 768,
   "h": 536,
-  "name": "Ba thành phần của bản ghi Landers",
-  "alt": "Ba đường ghi theo các phương đông–tây, bắc–nam và thẳng đứng tại Morongo Valley, California, năm 1992.",
-  "look": "Chọn cùng một thời điểm trên ba đường. Hai thành phần ngang không nhất thiết đạt đỉnh cùng lúc. Muốn tìm chuyển động dọc mặt cắt phải xoay từng cặp mẫu đồng thời. Trước khi đọc PGA cần kiểm tra loại tín hiệu và thang đo gốc.",
+  "name": "The 1992 Landers earthquake",
+  "alt": "East–west, north–south and vertical traces recorded at Morongo Valley, California.",
+  "look": "Read the channel and units before comparing amplitudes. Locate the largest excursion in each trace. Do their peak times coincide?",
   "by": "S. E. Hough · USGS Earthquake Science Center",
   "license": "usgs",
   "url": "https://www.usgs.gov/media/images/landers-seismogram"
@@ -40,9 +469,9 @@ const fieldPhotos = [
   "src": "media/station7.jpg",
   "w": 512,
   "h": 384,
-  "name": "Một trạm địa chấn ở Tutuila",
-  "alt": "Nhà khoa học lắp trạm ngoài hiện trường với hộp thiết bị và tấm pin mặt trời tại Samoa thuộc Mỹ, 2022.",
-  "look": "Nhận diện thiết bị ghi và nguồn điện. Trước khi lọc một tệp dữ liệu, cần tìm hồ sơ trạm để biết hướng trục, loại cảm biến, độ nhạy và tần số lấy mẫu. Các thông tin này không thể suy ra chỉ từ biên độ đường ghi.",
+  "name": "A seismic station on Tutuila",
+  "alt": "Field installation with an instrument enclosure and solar panel in American Samoa in 2022.",
+  "look": "Identify the power supply and enclosure. Ask how orientation, mounting, timing or loss of power might affect a record before filtering it.",
   "by": "A. Ellis · USGS",
   "license": "usgs",
   "url": "https://www.usgs.gov/media/images/september-14-2022-tutuila-seismic-station-installation"
@@ -52,9 +481,9 @@ const fieldPhotos = [
   "src": "media/haz4.jpg",
   "w": 791,
   "h": 1024,
-  "name": "Mô hình hiểm họa thay đổi khi có thêm dữ liệu",
-  "alt": "Đồ họa USGS về phiên bản năm 2023 của mô hình hiểm họa địa chấn Hoa Kỳ.",
-  "look": "Nhìn các dấu hiệu về nguồn đứt gãy, động đất và điều kiện nền. Kiểm tra năm của mô hình trước khi so bản đồ. Đổi mô hình nguồn hay suy giảm đều có thể làm kết quả thay đổi.",
+  "name": "Revising a national hazard model",
+  "alt": "USGS graphic for the 2023 US National Seismic Hazard Model.",
+  "look": "Separate changes in earthquake source information from changes in the model used to predict ground motion. Which can alter median shaking for a specified rupture?",
   "by": "USGS · National Seismic Hazard Model",
   "license": "usgs",
   "url": "https://www.usgs.gov/media/images/national-seismic-hazard-model"
@@ -64,9 +493,9 @@ const fieldPhotos = [
   "src": "media/haz1.jpg",
   "w": 1336,
   "h": 891,
-  "name": "Đọc bản đồ PGA có xác suất vượt 2% trong 50 năm",
-  "alt": "Bản đồ hiểm họa của Hoa Kỳ với dải màu và khung đánh dấu vùng Yellowstone.",
-  "look": "Đọc ba điều kiện cùng nhau gồm PGA, mức vượt 2% trong 50 năm và nền đá tham chiếu. Màu thay đổi theo địa điểm với cùng xác suất đích. Đây là ví dụ học cách đọc bản đồ Hoa Kỳ, không dùng để lấy PGA cho Việt Nam.",
+  "name": "Reading a 2% in 50 years PGA map",
+  "alt": "US hazard map with a color scale and a box around Yellowstone.",
+  "look": "Read the mapped intensity measure, site condition and time window. The colors represent hazard levels. They cannot predict the epicenter of the next earthquake.",
   "by": "USGS · Yellowstone Volcano Observatory",
   "license": "usgs",
   "url": "https://www.usgs.gov/media/images/earthquake-hazard-map-showing-peak-ground-accelerations-having-2-percent-proba"
@@ -76,10 +505,10 @@ const fieldPhotos = [
   "src": "media/waste4.jpg",
   "w": 512,
   "h": 341,
-  "name": "Nhìn từ hồ quặng đuôi về phía hạ lưu",
-  "alt": "Ảnh Landsat 8 của khu vực Brumadinho, Brazil, ngày 30/01/2019, có vệt bùn màu nâu phía dưới hồ.",
-  "look": "Lần từ vị trí đập đến đường thoát bùn rồi xác định các đối tượng có thể bị ảnh hưởng. Đây là ví dụ về phạm vi hậu quả hạ lưu. Ảnh không được dùng để quy nguyên nhân sự cố cho động đất hay tự xác định cấp hậu quả.",
-  "by": "Lauren Dauphin · NASA Earth Observatory, dữ liệu Landsat của USGS",
+  "name": "Looking downstream at Brumadinho",
+  "alt": "Landsat 8 image of Brumadinho, Brazil, on 30 January 2019. A brown path extends downstream from the storage area.",
+  "look": "Trace the valley and identify downstream exposure. This image helps explain consequence assessment. It does not establish an earthquake trigger.",
+  "by": "Lauren Dauphin · NASA Earth Observatory, USGS Landsat data",
   "license": "nasa",
   "url": "https://science.nasa.gov/earth/earth-observatory/another-deadly-dam-collapse-in-brazil-144501/"
  },
@@ -88,10 +517,10 @@ const fieldPhotos = [
   "src": "media/bridge7.jpg",
   "w": 1024,
   "h": 680,
-  "name": "Nhận diện các điểm tựa của một nhịp cầu",
-  "alt": "Cầu đường bộ hư hỏng sau trận Northridge, California, ngày 17/01/1994.",
-  "look": "Tìm dầm, trụ và khoảng giữa các điểm tựa. Khi đặt một khối lên lò xo, ta đã gộp nhiều bộ phận của cầu thành khối lượng và độ cứng tương đương. Nếu các gối chuyển động khác nhau, một đầu vào nền duy nhất có thể bỏ sót biến dạng tương đối.",
-  "by": "Robert A. Eplett · FEMA, qua Wikimedia Commons",
+  "name": "Identifying the supports of a bridge span",
+  "alt": "Damage following the Northridge earthquake in California on 17 January 1994.",
+  "look": "Identify the deck mass and the points at which motion enters. Which relative movements would a single oscillator omit?",
+  "by": "Robert A. Eplett · FEMA, via Wikimedia Commons",
   "license": "fema",
   "url": "https://commons.wikimedia.org/wiki/File:Interstate_bridge_collapse%2C_1994_Northridge_Earthquake.jpg"
  },
@@ -100,9 +529,9 @@ const fieldPhotos = [
   "src": "media/tower1.jpg",
   "w": 1024,
   "h": 680,
-  "name": "Quả nặng giảm chấn của Taipei 101",
-  "alt": "Khối cầu lớn treo bằng các dây cáp bên trong tòa Taipei 101.",
-  "look": "Hình dung tòa nhà và quả nặng là hai khối chuyển động tương đối. Hệ phụ được điều chỉnh để tiếp nhận năng lượng ở dải tần quan tâm. Mô hình một bậc tự do của bài chỉ là bước đầu để hiểu cơ chế này.",
+  "name": "The tuned mass damper at Taipei 101",
+  "alt": "A large sphere suspended from cables inside Taipei 101.",
+  "look": "Imagine the sphere lagging behind the moving floor. A model that resolves both the floor and damper needs a second degree of freedom.",
   "by": "Armand du Plessis · Taipei 101 Tuned Mass Damper 2010, Wikimedia Commons",
   "license": "cc",
   "url": "https://commons.wikimedia.org/wiki/File:Taipei_101_Tuned_Mass_Damper_2010.jpg"
@@ -112,9 +541,9 @@ const fieldPhotos = [
   "src": "media/seismicp4.jpg",
   "w": 492,
   "h": 769,
-  "name": "Đọc hồ sơ vận tốc theo lớp từ xe xuyên",
-  "alt": "Xe CPT phía trên biểu đồ lớp đất, sức kháng xuyên và tốc độ sóng cắt theo độ sâu.",
-  "look": "Đọc cột vận tốc bên phải. Đất đắp khoảng 118 m/s, bùn 103 m/s, cát pha bụi 225 m/s và cát chặt 419 m/s. Đoạn từ 4 đến 6 m mất khoảng 2/103 = 0,0194 s. Hồ sơ chỉ tới 12 m nên chưa đủ tính Vs30.",
+  "name": "Linking a sounding to a velocity profile",
+  "alt": "A cone penetration rig above a diagram of stratigraphy, cone resistance and shear wave velocity with depth.",
+  "look": "Compare layer contacts across the plots. Cone resistance and wave velocity sample the soil in different ways. Check the axes and vertical resolution.",
   "by": "USGS · Fact Sheet 028-03",
   "license": "usgs",
   "url": "https://pubs.usgs.gov/fs/2003/fs028-03/"
@@ -124,9 +553,9 @@ const fieldPhotos = [
   "src": "media/slope19.jpg",
   "w": 1024,
   "h": 678,
-  "name": "Biến dạng mặt đất ở Anchorage",
-  "alt": "Các công trình bị biến dạng tại đầu khối trượt L Street, Alaska, năm 1964.",
-  "look": "So đường mái nhà phía trước và đường sàn phía sau. Chuyển vị không đều trên một khoảng ngắn có thể gây biến dạng lớn cho công trình. Muốn phân biệt trượt nền, giảm sức kháng và hư hỏng kết cấu cần dữ liệu địa tầng và biến dạng.",
+  "name": "Ground deformation in Anchorage",
+  "alt": "Distorted structures near the head of the L Street slide, Alaska, in 1964.",
+  "look": "Look for offsets that remained after shaking. The photograph cannot by itself distinguish drainage conditions or identify a unique failure surface.",
   "by": "A. Grantz · USGS Circular 491",
   "license": "usgs",
   "url": "https://www.usgs.gov/media/images/landslides-and-damage-anchorage-district"
@@ -136,9 +565,9 @@ const fieldPhotos = [
   "src": "media/rock4.jpg",
   "w": 512,
   "h": 384,
-  "name": "Bố trí nút thu địa chấn trên mặt đất",
-  "alt": "Hai nhà khoa học USGS lắp một nút đo tại Kīlauea, Hawaii, năm 2023.",
-  "look": "Một nút thu cho biết diễn biến tại một vị trí. Muốn tính vận tốc từ độ trễ giữa các nút, cần biết tọa độ, thời điểm kích thích và độ đồng bộ đồng hồ. Thiết kế tuyến đo phải bắt đầu từ chiều sâu và kích thước cấu trúc muốn nhận biết.",
+  "name": "Deploying a seismic receiver",
+  "alt": "Two USGS scientists installing a seismic node at Kīlauea, Hawaii, in 2023.",
+  "look": "Look at sensor contact and location. For a survey, record coupling, coordinates, clock synchronization and spacing before interpreting arrival times.",
   "by": "L. Gallant · USGS Hawaiian Volcano Observatory",
   "license": "usgs",
   "url": "https://www.usgs.gov/media/images/may-3-2023-usgs-scientists-installing-a-seismic-node-kilauea"
@@ -148,9 +577,9 @@ const fieldPhotos = [
   "src": "media/seismic22.jpg",
   "w": 616,
   "h": 1024,
-  "name": "Đo từ hố khoan tới các tầng nhà Atwood",
-  "alt": "Sơ đồ cảm biến theo cao độ của tòa Atwood và mảng đo trong hố khoan ở Alaska.",
-  "look": "Đọc sơ đồ từ dưới lên, xác định các điểm đo trong nền, trên mặt và trong công trình. Một trạm trong hố ghi tổng chuyển động tại chỗ. Không thay nó bằng bản ghi đá lộ nếu chưa kiểm tra điều kiện truyền sóng. Cảm biến các tầng nhà còn ghi thêm đáp ứng kết cấu.",
+  "name": "From borehole to building",
+  "alt": "A schematic of instruments in the Atwood Building and the borehole array in Alaska.",
+  "look": "Choose a pair of stations that isolates the ground response. Which additional effects enter if the upper instrument is inside the building?",
   "by": "USGS · Alaska Science Center",
   "license": "usgs",
   "url": "https://www.usgs.gov/media/images/schematic-atwood-array-and-boreholes"
@@ -160,10 +589,10 @@ const fieldPhotos = [
   "src": "media/pit13.jpg",
   "w": 428,
   "h": 512,
-  "name": "Bingham Canyon trước trượt lở",
-  "alt": "Ảnh hàng không mỏ Bingham Canyon ngày 20/07/2011.",
-  "look": "Nhận diện đáy mỏ, các tầng và hướng cong của bờ. Thử đặt một mặt cắt đi qua tâm mỏ. Hình dạng địa hình có giữ nguyên nếu dịch mặt cắt sang bên không?",
-  "by": "NAIP · USDA, qua NASA Earth Observatory",
+  "name": "Bingham Canyon before the slide",
+  "alt": "Aerial photograph of the open pit on 20 July 2011.",
+  "look": "Trace the change in wall orientation around the pit. Where would one plane-strain section miss important geometry?",
+  "by": "NAIP · USDA, via NASA Earth Observatory",
   "license": "nasa",
   "url": "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-landslide-at-bingham-canyon-mine-81364/"
  },
@@ -172,441 +601,11 @@ const fieldPhotos = [
   "src": "media/pit1.jpg",
   "w": 428,
   "h": 512,
-  "name": "Bingham Canyon sau trượt lở",
-  "alt": "Ảnh vệ tinh EO-1 ALI ngày 02/05/2013 của cùng khu mỏ.",
-  "look": "Đối chiếu phạm vi vật liệu trượt với ảnh trước. Một mặt cắt giữa khối không thể mô tả toàn bộ giới hạn hai sườn và hình học ba chiều. Hai ảnh chỉ minh họa lựa chọn mặt cắt, không gán nguyên nhân trượt cho động đất.",
-  "by": "Jesse Allen và Robert Simmon · NASA Earth Observatory, dữ liệu NASA EO-1",
+  "name": "Bingham Canyon after the slide",
+  "alt": "EO-1 ALI satellite image of the same mine on 2 May 2013.",
+  "look": "Compare the extent of disturbed material with the earlier image. The pair illustrates three-dimensional geometry. It does not identify seismic loading as the cause.",
+  "by": "Jesse Allen and Robert Simmon · NASA Earth Observatory, NASA EO-1 data",
   "license": "nasa",
   "url": "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-landslide-at-bingham-canyon-mine-81364/"
  }
-];
-const ceenHome="https://www.youtube.com/playlist?list=PLzBZ3hmMnx1ItfMeO9aGQ5PnC65_TeTBv";
-const ceen=[
- {
-  "name": "Nhập môn địa kỹ thuật động đất",
-  "title": "Lecture 1 - Introduction",
-  "key": "TExLq0jEKWc",
-  "id": 1
- },
- {
-  "name": "Bài học từ các trận động đất lịch sử",
-  "title": "Lecture 2 - Significant Historical Earthquakes",
-  "key": "T7CLkYvicJI",
-  "id": 2
- },
- {
-  "name": "Cấu trúc Trái Đất và kiến tạo mảng",
-  "title": "Lecture 3 - Basic Seismology, Structure of the Earth, and Plate Tectonics",
-  "key": "AjKetC2zSVs",
-  "id": 3
- },
- {
-  "name": "Thuyết bật lại đàn hồi, đứt gãy, độ lớn và cường độ",
-  "title": "Lesson 4 - Elastic Rebound Theory, Fault Types, Magnitudes, and Intensity",
-  "key": "xJ8ZvYMN2Yc",
-  "id": 4
- },
- {
-  "name": "Thống kê cơ bản cho địa chấn học",
-  "title": "Supplemental Lecture - Some Basics on Earthquake Statistics",
-  "key": "ajzx1W8LY4M",
-  "id": 5
- },
- {
-  "name": "Thông số chuyển động nền và xử lý tín hiệu",
-  "title": "Lecture 6 - Ground Motion Parameters and Signal Processing",
-  "key": "sCic4wnH1Lk",
-  "id": 6
- },
- {
-  "name": "Thực hành đọc và xử lý bản ghi với SeismoSignal",
-  "title": "Supplemental Lecture - SeismoSignal Software Demonstration",
-  "key": "J78plaIYoek",
-  "id": 7
- },
- {
-  "name": "Quan hệ suy giảm chuyển động nền",
-  "title": "Lecture 7 - Attenuation Relationships",
-  "key": "sv5lxy74hxo",
-  "id": 8
- },
- {
-  "name": "Thực hành mô hình NGA-West2 với bảng tính PEER",
-  "title": "Supplemental Lecture - NGA West2 PEER Spreadsheet",
-  "key": "-ojLjyup3wE",
-  "id": 9
- },
- {
-  "name": "DSHA, xác suất và biến thiên theo không gian",
-  "title": "Lecture 8 (Part 1) - Seismic Hazard Analysis",
-  "key": "4fk5zwAMR7c",
-  "id": 10
- },
- {
-  "name": "PSHA, quy luật lặp và đường cong hiểm họa",
-  "title": "Lecture 8 (Part 2) - Seismic Hazard Analysis",
-  "key": "jZXtPTHGGEA",
-  "id": 11
- },
- {
-  "name": "Xây dựng mô hình nguồn địa chấn",
-  "title": "Lecture 9 - Seismic Source Characterization",
-  "key": "aGBvX8GqZfI",
-  "id": 12
- },
- {
-  "name": "Nền địa phương, hướng vỡ, địa hình và bồn trầm tích",
-  "title": "Lecture 10 - Local Site Effects on Earthquake Ground Motions",
-  "key": "KAFMymPx-JY",
-  "id": 13
- },
- {
-  "name": "Chuyển động nền theo tiêu chuẩn thiết kế công trình",
-  "title": "Lectures 11 and 12 - UPDATED Introduction to Ground Motions from Seismic Building Code",
-  "key": "sYrOgUBbIvE",
-  "id": 14
- },
- {
-  "name": "Phổ trung bình có điều kiện",
-  "title": "Lecture 13 - Conditional Mean Spectrum",
-  "key": "ymaW4Ru6H5I",
-  "id": 15
- },
- {
-  "name": "Xây dựng lịch sử chuyển động nền",
-  "title": "Lecture 14 - Time History Development",
-  "key": "2lC1wMq4c_w",
-  "id": 16
- },
- {
-  "name": "Thực hành chọn và điều chỉnh biên độ bản ghi",
-  "title": "Supplemental Lecture LIVE - Time History Selection and Scaling",
-  "key": "-Wwe4KQvnMk",
-  "id": 17
- },
- {
-  "name": "Khớp phổ với SeismoMatch",
-  "title": "Supplemental Lecture - Spectral Matching with SeismoMatch",
-  "key": "OshW1tL3zqo",
-  "id": 18
- },
- {
-  "name": "Dao động điều hòa, số phức và phổ Fourier",
-  "title": "Lecture 15 - Introduction to Vibratory Motion",
-  "key": "PoqwezAnANc",
-  "id": 19
- },
- {
-  "name": "Dẫn xuất phương trình sóng và biên trở kháng",
-  "title": "Lecture 16 - Wave Propagation, Part I",
-  "key": "tYlwwHoWhN4",
-  "id": 20
- },
- {
-  "name": "Truyền sóng trong hệ nhiều lớp",
-  "title": "Lecture 17 - Wave Propagation, Part II",
-  "key": "Imy5Xxsnck8",
-  "id": 21
- },
- {
-  "name": "Đo các tính chất động của đất",
-  "title": "Lecture 18 - Dynamic Soil Properties (Part I)",
-  "key": "01_KWg3QriE",
-  "id": 22
- },
- {
-  "name": "Đường suy giảm mô đun và cản vật liệu",
-  "title": "Lecture 19 - Dynamic Soil Properties (Part 2)",
-  "key": "Mngr3tujIjM",
-  "id": 23
- },
- {
-  "name": "Đáp ứng nền tuyến tính và hàm truyền",
-  "title": "Lecture 20 - Linear Site Response",
-  "key": "7Xn7h8MwB0k",
-  "id": 24
- },
- {
-  "name": "Tuyến tính tương đương và phân tích phi tuyến",
-  "title": "Lecture 21 - Nonlinear Site Response",
-  "key": "Pth_BID0b0Y",
-  "id": 25
- },
- {
-  "name": "Tương tác đất và kết cấu",
-  "title": "Lecture 22 - Introduction to Soil Structure Interaction",
-  "key": "FDQsUmvS76A",
-  "id": 26
- },
- {
-  "name": "Cơ chế hóa lỏng đất",
-  "title": "Lecture 23 - Soil Liquefaction (Part 1)",
-  "key": "Id3ktqZDv8A",
-  "id": 27
- },
- {
-  "name": "Đánh giá hóa lỏng đất, phần 2",
-  "title": "Lecture 24 - Soil Liquefaction (Part 2)",
-  "key": "I4GuEH7Sg8c",
-  "id": 28
- },
- {
-  "name": "Đánh giá hóa lỏng đất, phần 3",
-  "title": "Lecture 25 - Soil Liquefaction (Part 3)",
-  "key": "fZoy-GKBOsY",
-  "id": 29
- },
- {
-  "name": "Nén chặt do động đất và dịch chuyển ngang",
-  "title": "Lecture 26 - Seismic Compaction and Lateral Spread",
-  "key": "lZaguQnSF_g",
-  "id": 30
- },
- {
-  "name": "Nhập môn cải tạo nền",
-  "title": "Lecture 27 - Introduction to Ground Improvement",
-  "key": "9q668hIbM2k",
-  "id": 31
- },
- {
-  "name": "Chuyển vị mái dốc dưới tải động đất",
-  "title": "Lecture 28 - Seismic Slope Displacements",
-  "key": "uB_2gWoBUtc",
-  "id": 32
- },
- {
-  "name": "Mô hình khối trượt Newmark",
-  "title": "Lecture 29 - Newmark Sliding Block Models for Predicting Seismic Slope Deformations",
-  "key": "JPR5ZxG0M2A",
-  "id": 33
- },
- {
-  "name": "Áp lực đất ngang khi động đất",
-  "title": "Lecture 30 - Seismic Lateral Earth Pressures",
-  "key": "pYHHVvdOrCQ",
-  "id": 34
- }
-];
-const watching=[
- [
-  [
-   1,
-   2
-  ],
-  "Chọn một trận được nhắc đến và tách ba ý riêng về nguồn, đường truyền và điều kiện tại nơi chịu rung."
- ],
- [
-  [
-   3,
-   4
-  ],
-  "Vẽ một ranh giới mảng. Xác định hướng chuyển động tương đối trước khi chọn loại đứt gãy."
- ],
- [
-  [
-   4,
-   12
-  ],
-  "Phân biệt thời điểm bắt đầu trượt với quá trình tích lũy biến dạng trước đó. Ghi thông tin nào cần có để mô tả một nguồn."
- ],
- [
-  [
-   3,
-   20
-  ],
-  "Theo dõi hướng chuyển động của hạt và hướng truyền năng lượng. Đánh dấu nơi sóng gặp một mặt phân lớp."
- ],
- [
-  [
-   4,
-   5
-  ],
-  "Tìm một ví dụ cho thấy độ lớn tại nguồn và mức rung tại trạm cần hai thang đo khác nhau."
- ],
- [
-  [
-   6,
-   7
-  ],
-  "Khi đọc một bản ghi, kiểm tra đơn vị trước khi lấy đỉnh. Ghi xem các đỉnh của a, v, u có nhất thiết trùng nhau không."
- ],
- [
-  [
-   19,
-   6
-  ],
-  "Đối chiếu một tín hiệu tuần hoàn trên trục thời gian và trục tần số. Tại sao một dao động chậm lại có chu kỳ lớn?"
- ],
- [
-  [
-   6,
-   7
-  ],
-  "Dùng bản ghi trong bài để so thời lượng rung, số chu kỳ và chiều dài cửa sổ. Chú ý đoạn yên giữa hai cụm."
- ],
- [
-  [
-   6,
-   33
-  ],
-  "Đối chiếu chỉ số tích lũy của bản ghi với điều kiện khối bắt đầu trượt. Video Newmark giúp học tiếp về ảnh hưởng của hướng tải."
- ],
- [
-  [
-   6,
-   16,
-   17,
-   18
-  ],
-  "Tách ba thao tác xử lý tín hiệu, nhân toàn bộ biên độ và khớp phổ theo chu kỳ. Mỗi thao tác thay đổi những đại lượng nào?"
- ],
- [
-  [
-   12,
-   5
-  ],
-  "Lập danh sách dữ liệu đủ để mô tả hình học và suất hoạt động của nguồn. Tách phần quan trắc khỏi phần phải giả định."
- ],
- [
-  [
-   8,
-   9
-  ],
-  "Tìm đầu vào về độ lớn, khoảng cách và nền. Kiểm tra mô hình trả trung vị hay một phân vị cao hơn."
- ],
- [
-  [
-   10,
-   8
-  ],
-  "Ghi thứ tự xác lập kịch bản, tính khoảng cách, dự báo chuyển động và so sánh các nguồn ở cùng chu kỳ."
- ],
- [
-  [
-   10,
-   11,
-   15
-  ],
-  "Theo một ngưỡng PGA từ xác suất vượt có điều kiện đến suất vượt năm. Phổ trung bình có điều kiện là phần mở rộng để so với UHS."
- ],
- [
-  [
-   14,
-   15,
-   16
-  ],
-  "Tách phổ dùng trong tiêu chuẩn công trình, phổ phục vụ chọn bản ghi và tiêu chí riêng của đập. Không chuyển trực tiếp tiêu chí công trình nhà sang TSF."
- ],
- [
-  [
-   19,
-   26
-  ],
-  "Vẽ nền, khối và phần tử liên kết. Nêu rõ chuyển động nào được quy định trước, chuyển động nào phải giải."
- ],
- [
-  [
-   19
-  ],
-  "Dùng phần dao động điều hòa làm nền. Quay lại đồ thị tắt dần ở bài này để so chu kỳ và độ giảm giữa hai đỉnh cùng phía."
- ],
- [
-  [
-   19,
-   24
-  ],
-  "So phép nhân với hàm đáp ứng của một hệ dao động và phép nhân với hàm truyền của cột đất. Hai hệ có thể cộng hưởng ở những tần số khác nhau."
- ],
- [
-  [
-   19,
-   6
-  ],
-  "Theo dõi cách chuyển từ sin và cos sang số phức. Tự giải thích thông tin nào bị mất nếu chỉ giữ biên độ."
- ],
- [
-  [
-   19,
-   14,
-   15
-  ],
-  "Phân biệt từng thành phần Fourier của tín hiệu với đỉnh đáp ứng của một họ dao động tử. Sau đó so phổ thiết kế với phổ có điều kiện."
- ],
- [
-  [
-   22,
-   20
-  ],
-  "Phân biệt đại lượng đo trong thí nghiệm và thông số phải suy ra từ phương trình sóng. Kiểm tra lại đơn vị khối lượng thể tích."
- ],
- [
-  [
-   23,
-   22
-  ],
-  "Đánh dấu các yếu tố làm thay đổi đường G/Gmax. So với mô hình trong bài và ghi tên từng mô hình trước khi chọn hệ số."
- ],
- [
-  [
-   22,
-   23
-  ],
-  "Phác vòng trễ và đánh dấu diện tích tổn thất. Tìm vai trò của ứng suất giam giữ và mức biến dạng trong việc chọn đường cản."
- ],
- [
-  [
-   27,
-   28,
-   29,
-   30
-  ],
-  "Ghi riêng hiện tượng tăng áp lực nước, tiêu chí khởi phát và hậu quả biến dạng. Cùng một chỉ số không đại diện cho cả ba."
- ],
- [
-  [
-   22,
-   23,
-   27
-  ],
-  "Chọn bộ thí nghiệm cần thiết để đo độ cứng ban đầu, suy giảm theo biến dạng và khả năng tích lũy áp lực nước."
- ],
- [
-  [
-   20,
-   21,
-   24
-  ],
-  "Theo một sóng đến biên rồi tách phần đi qua và phần phản xạ. Xác định đại lượng nào phải liên tục ở mỗi mặt phân lớp."
- ],
- [
-  [
-   24,
-   25
-  ],
-  "Trước hết giữ G và cản cố định, sau đó cập nhật theo biến dạng. Hãy chỉ ra lần tính nào thuộc phân tích tuyến tính và bước nào biến nó thành tuyến tính tương đương."
- ],
- [
-  [
-   25,
-   27
-  ],
-  "Theo dõi sự khác nhau giữa cập nhật thông số sau một lần giải và cập nhật trạng thái ngay tại mỗi bước thời gian."
- ],
- [
-  [
-   20,
-   21,
-   24
-  ],
-  "Dừng ở sơ đồ biên phân lớp. Đánh dấu vị trí mà mỗi tín hiệu được định nghĩa trước khi chuyển nó thành đầu vào mô hình."
- ],
- [
-  [
-   13,
-   21,
-   26
-  ],
-  "Tìm bốn cơ chế có thể làm thay đổi chuyển động tại chỗ. Chọn cơ chế nào mô hình một chiều có thể biểu diễn và cơ chế nào cần thêm phương ngang."
- ]
-];
-
+]
