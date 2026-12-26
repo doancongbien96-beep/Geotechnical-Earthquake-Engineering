@@ -31,17 +31,28 @@ function gallery(n){
  return head('Thư viện hình tương tác','Chọn một hình rồi kéo thanh trượt để xem đồ thị và kết quả thay đổi. Mỗi hình đi kèm giải thích, công thức và bài tập trong cùng bài học.')+studyNav('hinh',n)+
  `<div class="toolbar">${selector('hinh',n)}<span class="meta">${n?5:diagrams.length} hình tương tác</span></div><div class="cards gallery">${panels}</div><p class="local">Các hình được dựng từ mô hình minh họa. Dữ liệu giả định chỉ dùng để học.</p>`
 }
-function readingMode(brief){
+function closeContents(){
+ const toc=$('#outline')
+ if(toc){toc.hidden=true;$('[data-outline]').setAttribute('aria-expanded','false')}
+}
+function readingMode(mode){
  const article=$('.article')
- article.classList.toggle('brief',brief)
- article.querySelectorAll('[data-reading]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.reading==='brief')===brief)))
+ if(!article)return
+ closeContents()
+ article.classList.toggle('guided',mode==='story')
+ article.classList.toggle('brief',mode==='brief')
+ article.querySelectorAll('[data-reading]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.reading===mode)))
 }
 function studyAnchor(anchor){
+ closeContents()
+ if(['story','full','brief'].includes(anchor)){readingMode(anchor);window.scrollTo(0,0);return}
  const target=document.getElementById(anchor)
  if(target&&root.contains(target)){
-  if(target.closest('.extended')||target.classList.contains('mathCard'))readingMode(false)
-  const proof=target.querySelector('details.derive');if(proof&&target.classList.contains('mathCard'))proof.open=true
+  if(target.closest('.inClass'))readingMode('story')
+  else if(target.closest('.forLookup')&&($('.guided')||target.closest('.extended')||target.classList.contains('mathCard')))readingMode('full')
+  else if(target.closest('.extended')&&$('.article.brief'))readingMode('full')
+  const proof=target.querySelector('details.derive')
+  if(proof&&target.classList.contains('mathCard'))proof.open=true
   target.scrollIntoView({block:'start'})
  }else window.scrollTo(0,0)
 }
-

@@ -4,8 +4,8 @@ function readPlot(id,v){
  const d=dec,x=d(v,3),a=v*PI/180
  switch(id){
  case 1:{
- const r=Math.hypot(15,v)
- return [`Chiếu chấn tiêu lên mặt đất. Cạnh ngang bằng 15 km, cạnh đứng bằng ${x} km.`,`Rhyp² = 15² + ${x}² = ${d(r*r)} km². Lấy căn được ${d(r,3)} km.`,`Sóng P đi thẳng mất ${d(r,3)} / 5 ≈ ${d(r/5,3)} s. Không dùng khoảng cách này thay cho khoảng cách gần nhất đến mặt vỡ khi mô hình yêu cầu Rrup.`]}
+ const r=Math.hypot(40,v)
+ return [`Chiếu chấn tiêu lên mặt đất. Cạnh ngang bằng 40 km, cạnh đứng bằng ${x} km.`,`Rhyp² = 40² + ${x}² = ${d(r*r)} km². Lấy căn được ${d(r,3)} km.`,`Sóng P đi thẳng mất ${d(r,3)} / 5 ≈ ${d(r/5,3)} s. Không dùng khoảng cách này thay cho khoảng cách gần nhất đến mặt vỡ khi mô hình yêu cầu Rrup.`]}
  case 2:{
  const c=200-v,p=c-50
  return [`Tâm vòng ứng suất hữu hiệu C′ = (300 + 100)/2 − ${x} = ${d(c)} kPa. Bán kính vẫn bằng 100 kPa vì cả hai ứng suất chính cùng giảm u.`,`Góc trên vòng tròn bằng 2 × 60° = 120°. Đọc σ′n = ${d(c)} + 100 cos 120° = ${d(p)} kPa và |τ| = 100 sin 120° ≈ 86,60 kPa.`,`Sức kháng trên mặt xét là 10 + ${d(p)} tan 30° ≈ ${d(10+p/sq(3))} kPa. Tăng u đẩy vòng sang trái, làm giảm thành phần ma sát.`]}

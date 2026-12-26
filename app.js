@@ -48,8 +48,8 @@ function home(){
  if(done(id))id=lessons.find(l=>l.id>id&&!done(l.id))?.id||lessons.find(l=>!done(l.id))?.id||id
  return `<section class="hero"><div class="eyebrow">${icon('wave',28)} Geotechnical Earthquake Engineering</div><h1>Địa kỹ thuật động đất</h1>
  <div class="stats"><span>${icon('layers')}6 học phần</span><i></i><span>${icon('book')}30 bài học</span><i></i><span>${icon('sum')}${form.length} công thức</span></div>
- <div class="heroBtns"><a class="btn bright" href="#bai/${id}">${icon('book',19)}${state.last?'Ôn tiếp bài '+pad(id):'Bắt đầu ôn tập'}</a><button data-toc class="btn glass">${icon('list',19)}Mục lục</button><a href="#hinh" class="btn glass">${icon("chart",19)}Thư viện hình</a><a href="#video" class="btn glass">${icon('watch',19)}Video CEEN 545</a></div></section>
- <div class="firstLinks"><a href="#bai/1/start">${icon('book',18)} Học từ đầu</a><a href="#anh">${icon('camera',18)} 15 ảnh tư liệu</a><a href="#formulas">${icon('sum',18)} Cách lập công thức</a></div>
+ <div class="heroBtns"><a class="btn bright" href="#bai/${id}">${icon('book',19)}${state.last?'Ôn tiếp bài '+pad(id):'Học từ Bài 01'}</a><button data-toc class="btn glass">${icon('list',19)}Mục lục</button><a href="#hinh" class="btn glass">${icon("chart",19)}Thư viện hình</a><a href="#video" class="btn glass">${icon('watch',19)}Video CEEN 545</a></div></section>
+ <div class="firstLinks"><a href="#bai/1">${icon('book',18)} Học từ Bài 01</a><a href="#anh">${icon('camera',18)} 15 ảnh tư liệu</a><a href="#formulas">${icon('sum',18)} Cách lập công thức</a></div>
  <section id="shelves">${shelves()}</section><p class="local">Dấu trang và tiến độ ôn tập được lưu trong trình duyệt này.</p>`
 }
 const crumbs=items=>`<div class="crumbs"><a href="#home">Tổng quan</a>${items.map(([name,url])=>`<span>/</span>${url?`<a href="#${url}">${name}</a>`:name}`).join('')}</div>`
@@ -80,24 +80,28 @@ function lesson(l){
  <aside><div class="sticky box"><a href="#module/${m.id}" class="sideIntro"><img src="img/${m.id}.webp" alt=""><small>MODULE ${pad(m.id)}</small><b>${m.title}</b></a>
  ${m.list.map(x=>`<a href="#bai/${x.id}" class="sideLesson ${x.id===l.id?'current':''}"><span>${done(x.id)?icon('check',16):pad(x.id)}</span>${x.vi}</a>`).join('')}
  <a class="sideAll" href="#all">${icon('list',17)}Mục lục 30 bài</a><a class="sideAll" href="#hinh">${icon("chart",17)}Thư viện hình</a></div></aside>
- <article class="article"><div class="between"><span class="kicker">Bài ${pad(l.id)} / 30</span><div class="actions">${savedBtn('b'+l.id)}<button class="ico" aria-label="In bài học" title="In bài học" data-print>${icon('print')}</button></div></div>
+ <article class="article guided"><div class="between"><span class="kicker">Bài ${pad(l.id)} / 30</span><div class="actions">${savedBtn('b'+l.id)}<button class="ico" aria-label="In bài học" title="In bài học" data-print>${icon('print')}</button></div></div>
  <h1>${l.vi}</h1><p class="eng" lang="en">${l.en}</p>
+ ${readingTools(l.id)}
+ <div class="forLookup">
  <div class="lead">${l.intro}</div>
- <div class="reading"><div role="group" aria-label="Chế độ đọc"><button data-reading="full" aria-pressed="true">Bài giảng chi tiết</button><button data-reading="brief" aria-pressed="false">Ôn nhanh</button></div><a href="#hinh" class="link">${icon('chart',17)}Thư viện hình</a></div>
  <div class="pills jumps">${jump.map(([key,title])=>`<a class="${['deep','questions','practice','start','ceen','photo'].includes(key)?'extended':''}" href="#bai/${l.id}/${key}">${key==='form'?'<span class="wideText">Cách lập công thức</span><span class="briefText">Công thức</span>':title}</a>`).join('')}</div>
  ${lessonIntro(l.id)}
- ${fieldLesson(l.id)}
- ${plate(l.id)}
+ </div>
+ ${classroom(l.id)}
+ <div class="forLookup">
  <h2 id="theory">Bản chất vật lý</h2>${l.concepts.map(([name,text])=>`<h3>${name}</h3><p>${fmt(text)}</p>`).join('')}
  <h2 id="form">Công thức và điều kiện áp dụng</h2><button type="button" class="link extended foldProof" data-proof>${icon('list',17)} Thu gọn các phần giải thích</button><div class="box formulas">${form.filter(f=>f.id===l.id&&!f.deep).map(f=>mathCard(f)).join('')}</div>
  ${lecture(notes[l.id-1])}
  <h2 id="worked">Bài tính mẫu</h2><section class="worked box"><div class="kicker">Dữ liệu giả định</div><h3>${l.ex[0]}</h3><ol>${l.ex.slice(1).map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></section>
+ </div>
  ${lab?`<h2 id="quick">Tính nhanh</h2>${labHTML(lab,true)}`:''}
- ${watchLesson(l.id)}
  <h2 id="use">Ứng dụng trong khai khoáng</h2><div class="use"><section><h3>${icon('pit')}Open Pit · Mỏ lộ thiên</h3><p>${fmt(l.pit)}</p></section><section><h3>${icon('dam')}TSF · Hồ chứa quặng đuôi</h3><p>${fmt(l.tsf)}</p></section></div>
  <div class="warn">${icon('info')}<p><b>Điểm dễ nhầm.</b> ${fmt(l.warn)}</p></div>
- ${studyQuestions(notes[l.id-1])}
- <h2 id="test">Kiểm tra nhanh</h2>${check(l)}<details class="sources"><summary>Tài liệu tham khảo của học phần</summary>${sourceLinks(m.id)}</details>
+ ${furtherReading(l.id)}
+ <div class="forLookup">${studyQuestions(notes[l.id-1])}</div>
+ ${watchLesson(l.id)}
+ <h2 id="test">Kiểm tra nhanh</h2>${check(l)}<details class="sources"><summary>Tài liệu tham khảo của học phần</summary><p class="origin">Các bài giảng được biên soạn lại từ lộ trình tự học và những bài tính minh họa. Số liệu trong bài chỉ dùng để học, không đại diện cho công trình thực tế.</p>${sourceLinks(m.id)}</details>
  <div class="lessonEnd">${step(l.id-1,'Bài trước')}<button class="btn primary" data-done="${l.id}" aria-pressed="${done(l.id)}">${icon('check',18)}${done(l.id)?'Đã ôn bài này':'Đánh dấu đã ôn'}</button>${l.id===30?'<a class="btn outline" href="#quiz">Ôn toàn bộ</a>':step(l.id+1,'Bài sau')}</div></article></div>`
 }
 
@@ -163,7 +167,8 @@ function route(keep=false){
  $$('.lab').forEach(e=>compute(e))
  if(!keep){
   const target=name==='all'?$('#shelves'):['bai','video'].includes(name)&&anchor?document.getElementById(anchor):null
-  if(target&&root.contains(target))target.scrollIntoView({block:'start'})
+  if(name==='bai'&&n&&anchor)studyAnchor(anchor)
+  else if(target&&root.contains(target))target.scrollIntoView({block:'start'})
   else window.scrollTo(0,0)
  }
 }
@@ -176,12 +181,16 @@ root.addEventListener('change',e=>{
  }
 })
 root.addEventListener('input',e=>{
+ if(e.target.id==='pull'){
+  $('#springGraph').innerHTML=springPlot(Number(e.target.value))
+  $('#extension').textContent=e.target.value+'%'
+ }
  if(e.target.id==='filter')$('#found').innerHTML=formulaList(current,e.target.value)
  if(e.target.closest('.lab'))compute(e.target.closest('.lab'))
  if(e.target.type==='range'&&e.target.closest('.figure'))updateDiagram(e.target.closest('.figure'))
 })
 root.addEventListener('click',e=>{
- const jump=e.target.closest('.jumps a')
+ const jump=e.target.closest('.jumps a,#outline a')
  if(jump&&jump.hash===location.hash){e.preventDefault();studyAnchor(jump.hash.split('/')[2]);return}
  const b=e.target.closest('button')
  if(!b)return
@@ -191,7 +200,15 @@ root.addEventListener('click',e=>{
   $$('.article .derive').forEach(el=>el.open=show)
   b.innerHTML=icon('list',17)+(show?' Thu gọn':' Mở tất cả')+' các phần giải thích'
  }
- if(d.reading)readingMode(d.reading==='brief')
+ if(d.reading){
+  readingMode(d.reading)
+  history.replaceState(null,'','#bai/'+current+(d.reading==='story'?'':'/'+d.reading))
+ }
+ if('outline'in d){
+  const list=$('#outline')
+  list.hidden=!list.hidden
+  b.setAttribute('aria-expanded',String(!list.hidden))
+ }
  if('original'in d)updateDiagram(b.closest('.figure'),true)
  if(d.save){
   const k=d.save
@@ -234,9 +251,10 @@ const modal=$('#search'),box=$('#searchbox')
 $('#find').innerHTML=icon('search',18)+'<span>Tìm kiếm…</span><kbd>Ctrl K</kbd>'
 $('#close').innerHTML=icon('x');$('#loupe').innerHTML=icon('search')
 const searchItems=[
+ ...teacherIndex(),
  ...studySearch(),
  ...modules.map(m=>['module/'+m.id,'Học phần '+pad(m.id),m.title,m.en,m.desc,'layers']),
- ...lessons.map(l=>['bai/'+l.id,'Bài '+pad(l.id),l.vi,l.en,JSON.stringify(l),'book']),
+ ...lessons.map(l=>['bai/'+l.id,'Bài '+pad(l.id),l.vi,l.en,JSON.stringify(l)+' '+teaching[l.id-1][0],'book']),
  ['hinh','Tra cứu','Thư viện hình tương tác','30 hình trong 6 học phần','đồ thị biểu đồ minh họa','chart'],
  ...diagrams.map(([title,param,,,,,,desc],i)=>['bai/'+(i+1)+'/figure','Hình · Bài '+pad(i+1),title,param,desc,'chart']),
  ...notes.flatMap(n=>[['bai/'+n.id+'/deep','Bài giảng · Bài '+pad(n.id),n.title,lessons[n.id-1].vi,JSON.stringify(n.blocks.filter(b=>['P','T'].includes(b[0]))),'file'],...n.blocks.filter(b=>b[0]==='Q'||b[0]==='E').map(([kind,title,...body])=>['bai/'+n.id+(kind==='Q'?'/questions':'/practice'),(kind==='Q'?'Hỏi đáp':'Bài tập')+' · Bài '+pad(n.id),title,n.title,body.join(' '),'book'])]),

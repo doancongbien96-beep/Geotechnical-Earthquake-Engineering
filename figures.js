@@ -1,6 +1,6 @@
 // Each slider recomputes the plotted quantities from a stated teaching model.
 const diagrams=[
- ['Chấn tiêu, chấn tâm và mặt vỡ','Độ sâu h','km',3,18,1,8,'Khoảng cách ngang từ chấn tâm đến trạm là 15 km. Đoạn xiên nối điểm bắt đầu vỡ với trạm cho khoảng cách chấn tiêu Rhyp. Mặt vỡ hữu hạn có thể đến gần trạm hơn.'],
+ ['Chấn tiêu, chấn tâm và mặt vỡ','Độ sâu h','km',5,24,1,15,'Khoảng cách ngang từ chấn tâm đến trạm ở TSF là 40 km. Đoạn xiên nối điểm bắt đầu vỡ với trạm cho khoảng cách chấn tiêu Rhyp. Mặt vỡ hữu hạn có thể đến gần trạm hơn.'],
  ['Vòng tròn Mohr và áp lực nước','Áp lực u','kPa',0,60,1,17,'Giữ σ₁ = 300 kPa, σ₃ = 100 kPa. Đường kháng cắt có c′ = 10 kPa, φ′ = 30°. Điểm tròn biểu diễn pháp tuyến nghiêng 60° với σ₁.'],
  ['Giải mã hình cầu tiêu cự','Phương mặt nút','°',0,175,5,0,'Nguồn trượt bằng thuần túy trên mặt đứng. Hai đường kính là hai mặt nút trên hình chiếu bán cầu dưới. Màu đậm chỉ cực tính nén cho chiều trượt minh họa. Đảo chiều trượt sẽ hoán đổi hai màu.'],
  ['Tia SH qua hai lớp','Góc tới','°',0,55,1,20,'Tia đi từ môi trường chậm sang môi trường nhanh. Các góc đo với pháp tuyến nét đứt. Thử 30° rồi tăng góc tới để quan sát giới hạn khúc xạ.'],
@@ -99,9 +99,16 @@ function drawLesson(id,v){
  const table=(heads,rows)=>`<div class="matrix"><table><thead><tr>${heads.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  switch(id){
  case 1:{
- const x=188,h=44+v*13
- pic=graph(`<rect x="20" y="44" width="580" height="243" rx="4" fill="var(--tint)"/>`+sline(20,44,600,44)+sline(x,44,x,h,inkC,1.8,'6 5')+sline(x,44,x+195,44,tealC,4)+sline(x,h,x+195,44,ochreC,3)+sline(x-60,h+16,x+60,h-16,purpleC,5)+spoint(x,h,ochreC,8)+spoint(x,44)+spoint(x+195,44)+slabel(x,28,'Chấn tâm')+slabel(x+195,28,'Trạm đo')+slabel(285,33,'15 km',tealC)+slabel(x-12,50+(h-44)/2,v+' km',inkC,'end')+slabel(x+21,Math.min(294,h+26),'Chấn tiêu',inkC,'start')+slabel(415,125,'Khoảng cách chấn tiêu',ochreC,'start')+slabel(475,157,dec(Math.hypot(v,15))+' km',ochreC),['Khoảng cách ngang','Đường truyền thẳng','Đoạn vỡ'])
- note=`R = √(15² + ${v}²) = ${dec(Math.hypot(15,v))} km. Với Vp = 5 km/s, thời gian truyền là ${dec(Math.hypot(15,v)/5)} s.`;break}
+ const x=125,end=501,h=47+v*9.4
+ const site=`<path d="M462 46l19-14h31l21 14" stroke="${tealC}" stroke-width="2" fill="var(--shade)"/>`
+ pic=graph(`<rect x="16" y="47" width="588" height="242" rx="5" fill="var(--tint)"/>`+
+  sline(16,47,604,47)+sline(x,47,x,h,inkC,1.8,'5 5')+sline(x,47,end,47,tealC,4)+
+  sline(x,h,end,47,ochreC,3)+site+sline(x-39,h+21,x+44,h-24,purpleC,5)+
+  spoint(x,h,ochreC,7)+spoint(x,47)+spoint(end,47)+slabel(x,27,'Chấn tâm')+slabel(end,21,'Trạm tại TSF')+
+  slabel(313,32,'40 km',tealC)+slabel(x-14,49+(h-47)/2,v+' km',inkC,'end')+
+  slabel(x+20,h+17,'Chấn tiêu',inkC,'start')+slabel(448,211,'Khoảng cách chấn tiêu',ochreC)+
+  slabel(448,244,dec(Math.hypot(v,40))+' km',ochreC,'middle',23),['Khoảng cách ngang','Đường truyền thẳng','Đoạn vỡ'])
+ note=`R = √(40² + ${v}²) = ${dec(Math.hypot(40,v))} km. Với Vp = 5 km/s, thời gian truyền là ${dec(Math.hypot(40,v)/5)} s.`;break}
  case 2:{
  let c=200-v,t=50*sq(3),res=10+(150-v)/sq(3)-t
  const x=a=>90+a*1.14,y=b=>157-b*1.14
