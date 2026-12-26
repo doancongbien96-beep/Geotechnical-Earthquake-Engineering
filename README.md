@@ -1,5 +1,7 @@
 # GeoSeis · Địa kỹ thuật động đất
 
+**[Mở website GeoSeis · 6 học phần và 30 bài học](https://doancongbien96-beep.github.io/Geotechnical-Earthquake-Engineering/)**
+
 Thư viện ôn tập Geotechnical Earthquake Engineering bằng tiếng Việt gồm 6 học phần và 30 bài. Mỗi bài kết nối khái niệm vật lý, công thức, bài tính mẫu và tình huống ứng dụng cho mỏ lộ thiên (Open Pit) và công trình lưu giữ quặng đuôi (TSF).
 
 ## Sử dụng

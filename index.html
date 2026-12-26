@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoSeis · Địa kỹ thuật động đất</title>
+<meta name="description" content="Ôn tập Địa kỹ thuật động đất từ 6 học phần và 30 bài học với công thức, ví dụ tính, ứng dụng Open Pit và TSF.">
+<meta name="theme-color" content="#007e73">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="font/700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/mine.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('geo-theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
+<script defer src="lessons.js"></script>
+<script defer src="library.js"></script>
+<script defer src="lab.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Đến nội dung</a>
+<header><div class="wrap top">
+<a href="#home" class="brand"><img src="mark.svg" alt="" width="38" height="38"><span>Geo<span>Seis</span></span></a>
+<nav id="nav" aria-label="Điều hướng chính"></nav>
+<div class="actions">
+<button id="find" aria-label="Tìm kiếm bài học và công thức"></button>
+<button id="theme" class="ico" aria-label="Chế độ tối"></button>
+</div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1"><noscript>Hãy bật JavaScript để đọc 30 bài và làm bài tập tương tác.</noscript></main>
+<footer class="wrap"><div><a class="footbrand" href="#home">GeoSeis</a> <span>Địa kỹ thuật động đất</span></div><a href="#sources">Tài liệu tham khảo</a><a href="https://github.com/doancongbien96-beep/Geotechnical-Earthquake-Engineering" target="_blank" rel="noopener">GitHub</a></footer>
+<dialog id="search" aria-label="Tìm kiếm toàn thư viện"><div class="searchbar"><span id="loupe"></span><input id="searchbox" type="search" aria-label="Tìm kiếm" placeholder="Tìm bài học, thuật ngữ, công thức…" autocomplete="off"><button id="close" class="ico" aria-label="Đóng tìm kiếm"></button></div><div id="results"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
