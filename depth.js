@@ -28,7 +28,7 @@ function gallery(n){
   const drawing=drawLesson(i,d[6]).match(/<div class="draw">[\s\S]*?<\/svg><\/div>/)?.[0]||''
   return `<a class="mod box figureCard" href="#bai/${i}/figure"><div class="kicker">Bài ${pad(i)} · Module ${pad(mid(i))}</div><h3>${d[0]}</h3>${drawing}<span class="try">${icon('chart',18)}Điều chỉnh ${d[1][0].toLowerCase()+d[1].slice(1)}</span></a>`
  }).join('')
- return head('Thư viện hình tương tác','Chọn một hình rồi kéo thanh trượt để xem đồ thị và kết quả thay đổi. Mỗi hình đi kèm giải thích, công thức và bài tập trong cùng bài học.')+
+ return head('Thư viện hình tương tác','Chọn một hình rồi kéo thanh trượt để xem đồ thị và kết quả thay đổi. Mỗi hình đi kèm giải thích, công thức và bài tập trong cùng bài học.')+studyNav('hinh',n)+
  `<div class="toolbar">${selector('hinh',n)}<span class="meta">${n?5:diagrams.length} hình tương tác</span></div><div class="cards gallery">${panels}</div><p class="local">Các hình được dựng từ mô hình minh họa. Dữ liệu giả định chỉ dùng để học.</p>`
 }
 function readingMode(brief){
@@ -39,7 +39,8 @@ function readingMode(brief){
 function studyAnchor(anchor){
  const target=document.getElementById(anchor)
  if(target&&root.contains(target)){
-  if(target.closest('.extended'))readingMode(false)
+  if(target.closest('.extended')||target.classList.contains('mathCard'))readingMode(false)
+  const proof=target.querySelector('details.derive');if(proof&&target.classList.contains('mathCard'))proof.open=true
   target.scrollIntoView({block:'start'})
  }else window.scrollTo(0,0)
 }

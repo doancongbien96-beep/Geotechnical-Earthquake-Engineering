@@ -4,6 +4,12 @@
 
 Thư viện ôn tập Geotechnical Earthquake Engineering bằng tiếng Việt gồm 6 học phần và 30 bài. Mỗi bài kết nối khái niệm vật lý, công thức, bài tính mẫu và tình huống ứng dụng cho mỏ lộ thiên (Open Pit) và công trình lưu giữ quặng đuôi (TSF).
 
+## Lần đầu học
+
+- Chọn **Học từ đầu** để mở câu hỏi nhập môn và hướng dẫn đọc ký hiệu. Chọn **Cách lập công thức** để xem nguyên lý, ý nghĩa các biến, phép biến đổi và cách tự kiểm tra cho từng biểu thức.
+- Mở **Ảnh tư liệu** để đọc 15 ảnh, bản đồ và sơ đồ có hướng dẫn quan sát, nguồn gốc và thông tin sử dụng. Danh mục nguồn kèm theo từng ảnh ở website và trong `media.js`. Ảnh bộ giảm chấn Taipei 101 của Armand du Plessis được thu nhỏ theo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Ảnh NASA Earth Observatory dùng cho mục đích giáo dục, không hàm ý cơ quan cung cấp ảnh bảo trợ nội dung.
+- **Video CEEN 545** liên kết đến 34 video trong khóa Geotechnical Analysis of Earthquake Phenomena của Office Hours trên YouTube, kèm gợi ý xem theo từng bài. Video mở tại kênh gốc. Thứ tự của khóa và của GeoSeis khác nhau.
+
 ## Học theo hình và bài tính
 
 - Mở **Thư viện hình** trên trang chủ để chọn một trong 30 hình tương tác. Thay đổi thanh trượt để xem đồ thị và kết quả tính lại.

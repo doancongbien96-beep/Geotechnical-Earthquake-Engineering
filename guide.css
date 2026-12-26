@@ -1,0 +1,103 @@
+:root{--reading:1.03rem}
+.firstLinks,.firstLinks a,.resourceNav,.law,.derive summary,.derive summary span,.probe strong,.clipGo,.clipTopics,.fieldImage span,.credit a,.toolbar .link a{display:flex;align-items:center;gap:9px}
+.firstLinks{margin:18px 0 6px;flex-wrap:wrap;gap:13px 27px;font-size:.925rem;font-weight:600;color:var(--teal)}
+.firstLinks a:hover,.credit a:hover,.clipGo:hover b,.clipTopics a:hover,.backlink:hover,.modulePhotos+.ceen a.link:hover{text-decoration:underline;text-underline-offset:3px}
+.resourceNav{margin:19px 0}
+.resourceNav a[aria-current]{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+.briefText,.brief .wideText,.brief .extended{display:none}
+.brief .briefText{display:inline}
+.starter,.photoGroup{margin:27px 0}
+.starter .kicker,.photoGroup .kicker,.ceen .kicker{gap:9px}
+.article .starter h2{margin:9px 0 12px;font-size:1.38rem;line-height:1.42}
+.starter p,.field p,.ceen p{font-size:var(--reading);margin:9px 0;line-height:1.78}
+.basics{margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px 19px}
+.basics summary,.derive summary{font-weight:600;color:var(--teal);font-size:.95rem}
+.basics dl{margin:13px 0 6px;line-height:1.68}
+.basics dt{font-weight:650;margin-top:12px}
+.basics dd{margin:4px 0;color:var(--fg)}
+.foldProof{margin:-7px 0 16px}
+.derive{margin-top:17px;border-top:1px solid var(--line);font-size:1rem;color:var(--fg);line-height:1.74}
+.derive summary{list-style:none;justify-content:space-between;padding:12px 0 3px}
+.derive summary::-webkit-details-marker{display:none}
+.derive[open] summary>span:last-child{transform:rotate(180deg)}
+.law{margin:10px 0 7px;color:var(--ink);font-weight:700;font-size:1.05rem;line-height:1.45}
+.mathCard .derive p{line-height:1.73}
+.derive ol{margin:12px 0 14px;counter-reset:proof;padding:0;list-style:none}
+.derive li{counter-increment:proof;position:relative;padding-left:36px;margin:11px 0}
+.derive li:before{content:counter(proof);position:absolute;left:0;top:2px;display:grid;place-items:center;width:25px;height:25px;font-size:.84rem;color:var(--teal);font-weight:700;border-radius:50%;background:var(--tint)}
+.derive p.probe{margin:0;background:var(--soft);border-radius:11px;padding:12px 16px;color:var(--fg)}
+.probe strong{font-size:.92rem;color:var(--teal);margin-bottom:4px;gap:6px}
+.formulaGrid{align-items:start}
+.modulePhotos,.photoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;align-items:start}
+.modulePhotos:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.photoGrid{margin-top:20px}
+.field{margin:0;overflow:hidden}
+.fieldImage{position:relative;display:block;background:var(--soft)}
+.fieldImage img{width:100%;object-fit:contain;display:block;margin:auto;height:clamp(220px,24vw,340px)}
+.fieldImage span{position:absolute;bottom:12px;right:12px;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:7px;color:white;background:#0a2835dc;gap:6px}
+.field figcaption{padding:17px 21px 19px}
+.field .backlink{font-size:.84rem;display:inline-block;margin-bottom:8px}
+.field h3{font-size:1.14rem}
+.field p{font-size:.975rem}
+.field p.look{border-left:3px solid var(--teal);padding-left:14px;margin:13px 0 14px}
+.credit{font-size:.815rem;line-height:1.6;color:var(--muted);margin-top:13px;overflow-wrap:anywhere}
+.credit a{display:inline;gap:5px}
+.credit .icon{vertical-align:-2px;margin-left:3px}
+.field.compact img{height:220px}
+.field.compact h3{font-size:1.055rem}
+.field.inside{margin:12px 0 26px}
+.field.inside img{height:auto;max-height:clamp(290px,52vw,460px)}
+.field.inside p{font-size:var(--reading)}
+.field.inside h3{font-size:1.19rem}
+.ceen{margin:30px 0 0;padding:22px 25px}
+.ceen h3{margin-top:10px;font-size:1.17rem}
+.ceen p{margin-bottom:17px}
+.ceen>a.link{margin-top:17px}
+.clipList{margin-top:13px;padding:0 21px}
+.clipList .clip{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.clipList .clip+.clip,.ceen .clip{border-top:1px solid var(--line)}
+.clipGo{padding:15px 0;gap:14px;flex:1;min-width:0}
+.clipGo>span:nth-child(2){flex:1}
+.clipGo small{display:block;margin-top:2px;font-size:.87rem;line-height:1.52}
+.clipGo b{display:block;line-height:1.42}
+.playIcon{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:var(--tint);color:var(--teal);flex:none}
+.clipGo>.icon{color:var(--teal)}
+.clipTopics{flex-wrap:wrap;justify-content:flex-end;max-width:340px;font-size:.84rem;color:var(--muted)}
+.clipTopics a{padding:4px 9px;background:var(--soft);color:var(--teal);border-radius:7px;font-size:.84rem;font-weight:600}
+@media(max-width:880px){
+ .modulePhotos:has(>:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .clipList .clip{display:block}
+ .clipTopics{justify-content:flex-start;margin:0 0 16px 57px;max-width:none}
+}
+@media(max-width:690px){
+ :root{--reading:1rem}
+ .modulePhotos,.photoGrid,.modulePhotos:has(>:nth-child(3)){grid-template-columns:minmax(0,1fr)}
+ .clipList{padding:0 15px}
+ .ceen,.field figcaption{padding:16px}
+ .resourceNav{gap:6px}
+ .resourceNav a{font-size:.805rem;padding:6px 10px}
+ .firstLinks{gap:9px 17px;font-size:.86rem}
+ .clipGo{gap:12px}
+ .clipTopics{margin-left:46px}
+ .playIcon{width:34px;height:34px;border-radius:10px}
+ .clipGo small{font-size:.805rem}
+ .clipGo b{font-size:.95rem}
+ .starter h2{font-size:1.225rem}
+ .field p.look{padding-left:11px}
+ .derive li{padding-left:31px}
+ .derive summary{font-size:.9rem}
+ .derive{font-size:.978rem}
+ .derive li:before{width:22px;height:22px}
+ .field.inside img{max-height:340px}
+ .heroBtns{display:grid;grid-template-columns:1fr 1fr}
+ .heroBtns .bright{grid-column:auto}
+ .heroBtns .btn{font-size:.82rem;padding:0 6px;gap:6px;white-space:normal}
+ .heroBtns .btn .icon{display:none}
+}
+@media print{
+ .foldProof,.firstLinks,.clipTopics,.fieldImage span{display:none}
+ .field,.derive li,.probe,.clip,.starter,.basics{break-inside:avoid}
+ .field.inside img{max-height:300px}
+ .derive,.starter p,.field p,.ceen p{font-size:11pt;line-height:1.5}
+ .fieldImage{background:white}
+}

@@ -48,7 +48,8 @@ function home(){
  if(done(id))id=lessons.find(l=>l.id>id&&!done(l.id))?.id||lessons.find(l=>!done(l.id))?.id||id
  return `<section class="hero"><div class="eyebrow">${icon('wave',28)} Geotechnical Earthquake Engineering</div><h1>Địa kỹ thuật động đất</h1>
  <div class="stats"><span>${icon('layers')}6 học phần</span><i></i><span>${icon('book')}30 bài học</span><i></i><span>${icon('sum')}${form.length} công thức</span></div>
- <div class="heroBtns"><a class="btn bright" href="#bai/${id}">${icon('book',19)}${state.last?'Ôn tiếp bài '+pad(id):'Bắt đầu ôn tập'}</a><button data-toc class="btn glass">${icon('list',19)}Mục lục</button><a href="#hinh" class="btn glass">${icon("chart",19)}Thư viện hình</a></div></section>
+ <div class="heroBtns"><a class="btn bright" href="#bai/${id}">${icon('book',19)}${state.last?'Ôn tiếp bài '+pad(id):'Bắt đầu ôn tập'}</a><button data-toc class="btn glass">${icon('list',19)}Mục lục</button><a href="#hinh" class="btn glass">${icon("chart",19)}Thư viện hình</a><a href="#video" class="btn glass">${icon('watch',19)}Video CEEN 545</a></div></section>
+ <div class="firstLinks"><a href="#bai/1/start">${icon('book',18)} Học từ đầu</a><a href="#anh">${icon('camera',18)} 15 ảnh tư liệu</a><a href="#formulas">${icon('sum',18)} Cách lập công thức</a></div>
  <section id="shelves">${shelves()}</section><p class="local">Dấu trang và tiến độ ôn tập được lưu trong trình duyệt này.</p>`
 }
 const crumbs=items=>`<div class="crumbs"><a href="#home">Tổng quan</a>${items.map(([name,url])=>`<span>/</span>${url?`<a href="#${url}">${name}</a>`:name}`).join('')}</div>`
@@ -58,11 +59,11 @@ function moduleHTML(m){
  return `${crumbs([['Module '+pad(m.id)]])}<div class="modIntro box"><div>${tag(m)}<h1>${m.title}</h1><p>${m.desc}</p><div class="actions"><a class="btn primary" href="#bai/${m.list.find(l=>!done(l.id))?.id||m.list[0].id}">${icon('book',18)}Ôn bài</a><a class="btn outline" href="#quiz/${m.id}">${icon('quiz',19)}Tự kiểm tra</a>${savedBtn('m'+m.id)}</div></div><img src="img/${m.id}.webp" alt=""></div>
  <div class="between shelves"><h2>${range(m)}</h2>${progress(count(m),5)}</div>
  <section class="box rows">${m.list.map(row).join('')}</section>
- <div class="pills"><a href="#formulas/${m.id}">${icon('sum',18)}Công thức học phần</a><a href="#hinh/${m.id}">${icon("chart",18)}Hình tương tác</a><a href="#sources/${m.id}">${icon('file',18)}Tài liệu tham khảo</a></div>`
+ <div class="pills"><a href="#formulas/${m.id}">${icon('sum',18)}Công thức học phần</a><a href="#hinh/${m.id}">${icon("chart",18)}Hình tương tác</a><a href="#sources/${m.id}">${icon('file',18)}Tài liệu tham khảo</a><a href="#video/${m.id}">${icon('watch',18)}Video CEEN 545</a></div>${moduleMedia(m)}`
 }
 function mathCard(f,ref=false){
  return `<section class="mathCard ${ref?'box':''}" id="${f.key}"><div class="between"><div>${ref?`<a class="backlink" href="#bai/${f.id}/${f.key}">Bài ${pad(f.id)} · ${lessons[f.id-1].vi}</a>`:''}<h3>${f.title}</h3></div>${savedBtn(f.key)}</div>
- <div class="math" tabindex="0"><div class="eq">${mathLayout[f.key]||fmt(f.eq)}</div></div><p>${fmt(f.note)}</p></section>`
+ <div class="math" tabindex="0"><div class="eq">${mathLayout[f.key]||fmt(f.eq)}</div></div><p>${fmt(f.note)}</p>${derive(f,ref)}</section>`
 }
 function check(l){
  const [q,...opt]=l.q,answer=state.answers[l.id],answered=Number.isInteger(answer),right=+opt[3]
@@ -73,7 +74,7 @@ function check(l){
 function lesson(l){
  const m=modules[mid(l.id)-1],lab=labs.find(c=>c.id===l.id)
  state.last=l.id;storeState()
- const jump=[['figure','Hình tương tác'],['theory','Bản chất vật lý'],['form','Công thức'],['deep','Giải thích chi tiết'],['worked','Bài tính mẫu'],...(lab?[['quick','Tính nhanh']]:[]),['use','Ứng dụng'],['questions','Hỏi đáp'],['practice','Bài tập có lời giải'],['test','Tự kiểm tra']]
+ const jump=[['start','Nhập môn'],...(photosFor(l.id).length?[['photo','Ảnh tư liệu']]:[]),['figure','Hình tương tác'],['theory','Bản chất vật lý'],['form','Cách lập công thức'],['deep','Giải thích chi tiết'],['worked','Bài tính mẫu'],...(lab?[['quick','Tính nhanh']]:[]),['ceen','Video CEEN 545'],['use','Ứng dụng'],['questions','Hỏi đáp'],['practice','Bài tập có lời giải'],['test','Tự kiểm tra']]
  const step=(id,txt)=>id>0&&id<=30?`<a href="#bai/${id}" class="btn outline">${txt} · ${pad(id)}</a>`:''
  return `${crumbs([['Module '+pad(m.id),'module/'+m.id],['Bài '+pad(l.id)]])}<div class="reader">
  <aside><div class="sticky box"><a href="#module/${m.id}" class="sideIntro"><img src="img/${m.id}.webp" alt=""><small>MODULE ${pad(m.id)}</small><b>${m.title}</b></a>
@@ -83,13 +84,16 @@ function lesson(l){
  <h1>${l.vi}</h1><p class="eng" lang="en">${l.en}</p>
  <div class="lead">${l.intro}</div>
  <div class="reading"><div role="group" aria-label="Chế độ đọc"><button data-reading="full" aria-pressed="true">Bài giảng chi tiết</button><button data-reading="brief" aria-pressed="false">Ôn nhanh</button></div><a href="#hinh" class="link">${icon('chart',17)}Thư viện hình</a></div>
- <div class="pills jumps">${jump.map(([key,title])=>`<a class="${['deep','questions','practice'].includes(key)?'extended':''}" href="#bai/${l.id}/${key}">${title}</a>`).join('')}</div>
+ <div class="pills jumps">${jump.map(([key,title])=>`<a class="${['deep','questions','practice','start','ceen','photo'].includes(key)?'extended':''}" href="#bai/${l.id}/${key}">${key==='form'?'<span class="wideText">Cách lập công thức</span><span class="briefText">Công thức</span>':title}</a>`).join('')}</div>
+ ${lessonIntro(l.id)}
+ ${fieldLesson(l.id)}
  ${plate(l.id)}
  <h2 id="theory">Bản chất vật lý</h2>${l.concepts.map(([name,text])=>`<h3>${name}</h3><p>${fmt(text)}</p>`).join('')}
- <h2 id="form">Công thức và điều kiện áp dụng</h2><div class="box formulas">${form.filter(f=>f.id===l.id&&!f.deep).map(f=>mathCard(f)).join('')}</div>
+ <h2 id="form">Công thức và điều kiện áp dụng</h2><button type="button" class="link extended foldProof" data-proof>${icon('list',17)} Thu gọn các phần giải thích</button><div class="box formulas">${form.filter(f=>f.id===l.id&&!f.deep).map(f=>mathCard(f)).join('')}</div>
  ${lecture(notes[l.id-1])}
  <h2 id="worked">Bài tính mẫu</h2><section class="worked box"><div class="kicker">Dữ liệu giả định</div><h3>${l.ex[0]}</h3><ol>${l.ex.slice(1).map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></section>
  ${lab?`<h2 id="quick">Tính nhanh</h2>${labHTML(lab,true)}`:''}
+ ${watchLesson(l.id)}
  <h2 id="use">Ứng dụng trong khai khoáng</h2><div class="use"><section><h3>${icon('pit')}Open Pit · Mỏ lộ thiên</h3><p>${fmt(l.pit)}</p></section><section><h3>${icon('dam')}TSF · Hồ chứa quặng đuôi</h3><p>${fmt(l.tsf)}</p></section></div>
  <div class="warn">${icon('info')}<p><b>Điểm dễ nhầm.</b> ${fmt(l.warn)}</p></div>
  ${studyQuestions(notes[l.id-1])}
@@ -100,7 +104,7 @@ function lesson(l){
 function selector(path,n){return `<label class="select"><select aria-label="Lọc theo học phần" data-route="${path}"><option value="0">Tất cả học phần</option>${modules.map(m=>`<option value="${m.id}" ${n===m.id?'selected':''}>${pad(m.id)} · ${m.title}</option>`).join('')}</select>${icon('down',17)}</label>`}
 function empty(t){return `<div class="empty box">${icon('book',32)}<h3>${t}</h3><a class="link" href="#home">Về thư viện học phần</a></div>`}
 function formulaList(n=0,query=''){
- const found=form.filter(f=>(!n||mid(f.id)===n)&&norm([f.eq,f.title,f.note,lessons[f.id-1].vi,lessons[f.id-1].en].join(' ')).includes(norm(query)))
+ const found=form.filter(f=>(!n||mid(f.id)===n)&&norm([f.eq,f.title,f.note,...howTo[f.key],lessons[f.id-1].vi,lessons[f.id-1].en].join(' ')).includes(norm(query)))
  return `<p class="meta">${found.length} công thức</p><div class="formulaGrid">${found.map(f=>mathCard(f,true)).join('')}</div>${found.length?'':empty('Chưa tìm thấy công thức phù hợp')}`
 }
 function scores(n){
@@ -133,12 +137,14 @@ function route(keep=false){
  const [name,v,anchor]=location.hash.slice(1).split('/')
  let n=Number(v)||0,html='',title='',active='home'
  if(!Number.isInteger(n)||n<0||n>30)n=0
- if(['formulas','sources','quiz','module','hinh'].includes(name)&&n>6)n=0
+ if(['formulas','sources','quiz','module','hinh','anh','video'].includes(name)&&n>6)n=0
  if(name==='bai'&&anchor&&path===name&&current===n&&$('.article')){studyAnchor(anchor);return}
  current=n;path=name
  if(name==='bai'&&n){html=lesson(lessons[n-1]);title=lessons[n-1].vi}
  else if(name==='module'&&n){html=moduleHTML(modules[n-1]);title=modules[n-1].title}
  else if(name==='hinh'){html=gallery(n);title='Thư viện hình tương tác'}
+ else if(name==='anh'){html=allPhotos(n);title='Ảnh tư liệu'}
+ else if(name==='video'){html=allClips(n);title='Video CEEN 545'}
  else if(name==='formulas'){
   active=name;title='Công thức'
   html=head('Tra cứu công thức','Tìm theo tên, ký hiệu hoặc học phần. Chọn tên bài để xem cách dẫn xuất và bài tính mẫu.')+`<div class="toolbar"><label class="filter">${icon('search')}<input type="search" id="filter" placeholder="Tìm công thức, ví dụ Gmax, PSA, CSR…" aria-label="Tìm công thức"></label>${selector('formulas',n)}</div><div id="found">${formulaList(n)}</div>`
@@ -148,7 +154,7 @@ function route(keep=false){
  else if(name==='sources'){
   title='Tài liệu tham khảo'
   html=head(title,'Nguồn đọc thêm cho từng học phần. Một số tiêu chuẩn cần quyền truy cập toàn văn.')+
-  selector('sources',n)+`<div class="refs">${modules.filter(m=>!n||m.id===n).map(m=>`<section class="sources box"><h3>${pad(m.id)} · ${m.title}</h3>${sourceLinks(m.id)}</section>`).join('')}</div><p class="local">Bài học được biên soạn để ôn tập. Ảnh bìa và tranh đầu học phần được tạo bằng AI. Các biểu đồ tương tác được vẽ theo mô hình trong bài. Số liệu giả định không đại diện cho công trình thực. Kiểm tra phạm vi và phiên bản tài liệu trước khi sử dụng trong thiết kế.</p>`
+  selector('sources',n)+`<div class="refs">${modules.filter(m=>!n||m.id===n).map(m=>`<section class="sources box"><h3>${pad(m.id)} · ${m.title}</h3>${sourceLinks(m.id)}</section>`).join('')}</div><p class="local">Bài học được biên soạn để ôn tập. Ảnh bìa và tranh đầu học phần được tạo bằng AI. Các biểu đồ tương tác được vẽ theo mô hình trong bài. <a class="backlink" href="#anh">Ảnh tư liệu và thông tin sử dụng</a> được ghi riêng theo từng hình. <a class="backlink" href="#video">Khóa CEEN 545 của Office Hours</a> được liên kết theo chủ đề. Số liệu giả định không đại diện cho công trình thực. Kiểm tra phạm vi và phiên bản tài liệu trước khi sử dụng trong thiết kế.</p>`
  }else{
   if(name==='all')state.view='list'
   html=home();title='Địa kỹ thuật động đất'
@@ -156,7 +162,7 @@ function route(keep=false){
  document.title=title+' · GeoSeis';nav(active);root.innerHTML=html
  $$('.lab').forEach(e=>compute(e))
  if(!keep){
-  const target=name==='all'?$('#shelves'):name==='bai'&&anchor?document.getElementById(anchor):null
+  const target=name==='all'?$('#shelves'):['bai','video'].includes(name)&&anchor?document.getElementById(anchor):null
   if(target&&root.contains(target))target.scrollIntoView({block:'start'})
   else window.scrollTo(0,0)
  }
@@ -180,6 +186,11 @@ root.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  let d=b.dataset
+ if('proof'in d){
+  const show=!$$('.article .derive').some(el=>el.open)
+  $$('.article .derive').forEach(el=>el.open=show)
+  b.innerHTML=icon('list',17)+(show?' Thu gọn':' Mở tất cả')+' các phần giải thích'
+ }
  if(d.reading)readingMode(d.reading==='brief')
  if('original'in d)updateDiagram(b.closest('.figure'),true)
  if(d.save){
@@ -223,12 +234,13 @@ const modal=$('#search'),box=$('#searchbox')
 $('#find').innerHTML=icon('search',18)+'<span>Tìm kiếm…</span><kbd>Ctrl K</kbd>'
 $('#close').innerHTML=icon('x');$('#loupe').innerHTML=icon('search')
 const searchItems=[
+ ...studySearch(),
  ...modules.map(m=>['module/'+m.id,'Học phần '+pad(m.id),m.title,m.en,m.desc,'layers']),
  ...lessons.map(l=>['bai/'+l.id,'Bài '+pad(l.id),l.vi,l.en,JSON.stringify(l),'book']),
  ['hinh','Tra cứu','Thư viện hình tương tác','30 hình trong 6 học phần','đồ thị biểu đồ minh họa','chart'],
  ...diagrams.map(([title,param,,,,,,desc],i)=>['bai/'+(i+1)+'/figure','Hình · Bài '+pad(i+1),title,param,desc,'chart']),
  ...notes.flatMap(n=>[['bai/'+n.id+'/deep','Bài giảng · Bài '+pad(n.id),n.title,lessons[n.id-1].vi,JSON.stringify(n.blocks.filter(b=>['P','T'].includes(b[0]))),'file'],...n.blocks.filter(b=>b[0]==='Q'||b[0]==='E').map(([kind,title,...body])=>['bai/'+n.id+(kind==='Q'?'/questions':'/practice'),(kind==='Q'?'Hỏi đáp':'Bài tập')+' · Bài '+pad(n.id),title,n.title,body.join(' '),'book'])]),
- ...form.map(f=>['bai/'+f.id+'/'+f.key,'Công thức · Bài '+pad(f.id),f.title,f.deep?lessons[f.id-1].vi:f.eq,f.eq+' '+f.note,'sum']),
+ ...form.map(f=>['bai/'+f.id+'/'+f.key,'Công thức · Bài '+pad(f.id),f.title,f.deep?lessons[f.id-1].vi:f.eq,f.eq+' '+f.note+' '+howTo[f.key].join(' '),'sum']),
  ...labs.map(c=>['lab/'+c.id,'Tính nhanh',c.name,'Bài '+pad(c.id),c.note,'calc'])
 ].map(([url,label,title,sub,body,ic])=>({url,label,title,sub,ic,main:norm(title+sub),key:norm(label),text:norm(body)}))
 function results(){

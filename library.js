@@ -62,3 +62,11 @@ references[5].push(
  ['Seequent · Mô hình động đất với QUAKE/W','https://files.seequent.com/GeoStudio/Manuals/Dynamic%20Earthquake%20Modeling.pdf#page=110'],
  ['Itasca · Biên và tải động trong FLAC3D 9.2','https://docs.itascacg.com/itasca920/flac3d/docproject/source/options/dynamic/considerations/considerations.html'])
 
+
+references[0].push(['USGS · Độ lớn, năng lượng và cường độ rung','https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity'],['MIT · Biến đổi ứng suất, vòng Mohr','https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/6e90475e58ce6975b034dab5f48cc2a2_lec7.pdf#page=1'])
+references[1].push(['Kempton & Stewart · Thời lượng rung đáng kể','https://apps.peer.berkeley.edu/ngawest/documents/nga_selected_publications/kempton_stewart_eeri.pdf#page=3'])
+references[2].push(['GEM OpenQuake · Cơ sở tính PSHA','https://docs.openquake.org/oq-engine/3.19/manual/underlying-science/PSHA-with-OQ-engine.html'])
+references[3].push(['MIT · Bài tập dao động có cản','https://ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/harmonic-oscillators-with-damping-1/problems/'],['SciPy · Quy ước mật độ phổ công suất','https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html'],['SciPy · Độ kết hợp bình phương giữa hai tín hiệu','https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.coherence.html'])
+references[4].push(['USGS · Vs30 và dữ liệu đo','https://earthquake.usgs.gov/data/vs30/'],['WSDOT · Bảng hệ số hiệu chỉnh Darendeli','https://wsdot.wa.gov/publications/manuals/fulltext/M46-03/M46-03.09Revision.pdf#page=28'])
+references[5].push(['Itasca · Trình tự kiểm tra mô hình động đất','https://docs.itascacg.com/flac3d700/flac3d/docproject/source/options/dynamic/solving/recommendedsteps.html'])
+
