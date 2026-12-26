@@ -40,3 +40,25 @@ const paths={
 }
 function icon(i,size=20){return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="${paths[i]}"/></svg>`}
 
+
+references[0].push(
+ ['USGS · Cách đọc cơ cấu chấn tiêu','https://www.usgs.gov/programs/earthquake-hazards/focal-mechanisms-or-beachballs'],
+ ['USGS · Hướng lan truyền mặt vỡ','https://earthquake.usgs.gov/data/rupture/directivity.php'],
+ ['Byerlee · Ma sát của đá','https://earthquake.usgs.gov/static/lfs/research/rockphysics/Friction_of_rocks.pdf'])
+references[1].push(
+ ['CESMD · Dữ liệu chuyển động mạnh, Kobe 1995','https://www.strongmotioncenter.org/vdc/scripts/event.plx?evt=1098'],
+ ['Jibson · Hồi quy chuyển vị khối trượt do động đất','https://www.usgs.gov/publications/regression-models-estimating-coseismic-landslide-displacement'])
+references[2].push(
+ ['PEER · Lựa chọn bản ghi chuyển động nền','https://peer.berkeley.edu/sites/default/files/2020_14_mazzoni_groundmotionselection.pdf'],
+ ['ICOLD · Tham số địa chấn cho thiết kế đập','https://www.icold-cigb.org/popup/publications.asp?ID=201&langue=2&type=1'],
+ ['CDA · Quản lý an toàn đập','https://cda.ca/dams-in-canada/what-dam-owners-need-to-know'],
+ ['ANCOLD · Tiêu chí thiết kế và ứng xử dưới tải động đất','https://www.ancold.org.au/wp-content/uploads/2014/09/seismic-design-and-performance-criteria.pdf'])
+references[3].push(['OpenSees · Phương pháp tích phân Newmark','https://opensees.berkeley.edu/wiki/index.php/Newmark_Method'])
+references[4].push(
+ ['WSDOT · Đặc trưng địa kỹ thuật dưới tải động đất','https://wsdot.wa.gov/publications/manuals/fulltext/m46-03/chapter6.pdf#page=13'],
+ ['ASTM D6467 · Cắt vòng xác định sức kháng dư thoát nước','https://store.astm.org/d6467-21.html'])
+references[5].push(
+ ['Bentley · Ví dụ biên đáy mềm trong PLAXIS 3D','https://bentleysystems.service-now.com/sys_attachment.do?sys_id=341dbad79751a61081d373b0f053afa2#page=180'],
+ ['Seequent · Mô hình động đất với QUAKE/W','https://files.seequent.com/GeoStudio/Manuals/Dynamic%20Earthquake%20Modeling.pdf#page=110'],
+ ['Itasca · Biên và tải động trong FLAC3D 9.2','https://docs.itascacg.com/itasca920/flac3d/docproject/source/options/dynamic/considerations/considerations.html'])
+

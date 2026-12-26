@@ -6,6 +6,8 @@ const fmt=t=>escapeText(t).replace(/\^\{([^}]+)\}/g,'<sup>$1</sup>').replace(/_\
 const fold=t=>String(t).normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 const norm=t=>fold(t).replaceAll(' ','')
 const form=lessons.flatMap(l=>l.math.map(([title,eq,note],i)=>({title,eq,note,id:l.id,i,key:'f'+l.id+'-'+i})))
+form.push(...extraFormulas())
+form.sort((a,b)=>a.id-b.id)
 let state={saved:[],done:[],view:'grid',last:0,answers:{}},persistent=true
 try{Object.assign(state,JSON.parse(localStorage.getItem('geoseis1')||'{}'))}catch{persistent=false}
 function storeState(){try{localStorage.setItem('geoseis1',JSON.stringify(state))}catch{persistent=false}}
@@ -46,7 +48,7 @@ function home(){
  if(done(id))id=lessons.find(l=>l.id>id&&!done(l.id))?.id||lessons.find(l=>!done(l.id))?.id||id
  return `<section class="hero"><div class="eyebrow">${icon('wave',28)} Geotechnical Earthquake Engineering</div><h1>Địa kỹ thuật động đất</h1>
  <div class="stats"><span>${icon('layers')}6 học phần</span><i></i><span>${icon('book')}30 bài học</span><i></i><span>${icon('sum')}${form.length} công thức</span></div>
- <div class="heroBtns"><a class="btn bright" href="#bai/${id}">${icon('book',19)}${state.last?'Ôn tiếp bài '+pad(id):'Bắt đầu ôn tập'}</a><button data-toc class="btn glass">${icon('list',19)}Mục lục</button></div></section>
+ <div class="heroBtns"><a class="btn bright" href="#bai/${id}">${icon('book',19)}${state.last?'Ôn tiếp bài '+pad(id):'Bắt đầu ôn tập'}</a><button data-toc class="btn glass">${icon('list',19)}Mục lục</button><a href="#hinh" class="btn glass">${icon("chart",19)}Thư viện hình</a></div></section>
  <section id="shelves">${shelves()}</section><p class="local">Dấu trang và tiến độ ôn tập được lưu trong trình duyệt này.</p>`
 }
 const crumbs=items=>`<div class="crumbs"><a href="#home">Tổng quan</a>${items.map(([name,url])=>`<span>/</span>${url?`<a href="#${url}">${name}</a>`:name}`).join('')}</div>`
@@ -56,11 +58,11 @@ function moduleHTML(m){
  return `${crumbs([['Module '+pad(m.id)]])}<div class="modIntro box"><div>${tag(m)}<h1>${m.title}</h1><p>${m.desc}</p><div class="actions"><a class="btn primary" href="#bai/${m.list.find(l=>!done(l.id))?.id||m.list[0].id}">${icon('book',18)}Ôn bài</a><a class="btn outline" href="#quiz/${m.id}">${icon('quiz',19)}Tự kiểm tra</a>${savedBtn('m'+m.id)}</div></div><img src="img/${m.id}.webp" alt=""></div>
  <div class="between shelves"><h2>${range(m)}</h2>${progress(count(m),5)}</div>
  <section class="box rows">${m.list.map(row).join('')}</section>
- <div class="pills"><a href="#formulas/${m.id}">${icon('sum',18)}Công thức học phần</a><a href="#sources/${m.id}">${icon('file',18)}Tài liệu tham khảo</a></div>`
+ <div class="pills"><a href="#formulas/${m.id}">${icon('sum',18)}Công thức học phần</a><a href="#hinh/${m.id}">${icon("chart",18)}Hình tương tác</a><a href="#sources/${m.id}">${icon('file',18)}Tài liệu tham khảo</a></div>`
 }
 function mathCard(f,ref=false){
  return `<section class="mathCard ${ref?'box':''}" id="${f.key}"><div class="between"><div>${ref?`<a class="backlink" href="#bai/${f.id}/${f.key}">Bài ${pad(f.id)} · ${lessons[f.id-1].vi}</a>`:''}<h3>${f.title}</h3></div>${savedBtn(f.key)}</div>
- <div class="math">${fmt(f.eq)}</div><p>${fmt(f.note)}</p></section>`
+ <div class="math" tabindex="0"><div class="eq">${mathLayout[f.key]||fmt(f.eq)}</div></div><p>${fmt(f.note)}</p></section>`
 }
 function check(l){
  const [q,...opt]=l.q,answer=state.answers[l.id],answered=Number.isInteger(answer),right=+opt[3]
@@ -71,22 +73,26 @@ function check(l){
 function lesson(l){
  const m=modules[mid(l.id)-1],lab=labs.find(c=>c.id===l.id)
  state.last=l.id;storeState()
- const jump=[['theory','Bản chất vật lý'],['form','Công thức'],['worked','Bài tính mẫu'],...(lab?[['quick','Tính nhanh']]:[]),['use','Ứng dụng'],['test','Tự kiểm tra']]
+ const jump=[['figure','Hình tương tác'],['theory','Bản chất vật lý'],['form','Công thức'],['deep','Giải thích chi tiết'],['worked','Bài tính mẫu'],...(lab?[['quick','Tính nhanh']]:[]),['use','Ứng dụng'],['questions','Hỏi đáp'],['practice','Bài tập có lời giải'],['test','Tự kiểm tra']]
  const step=(id,txt)=>id>0&&id<=30?`<a href="#bai/${id}" class="btn outline">${txt} · ${pad(id)}</a>`:''
  return `${crumbs([['Module '+pad(m.id),'module/'+m.id],['Bài '+pad(l.id)]])}<div class="reader">
  <aside><div class="sticky box"><a href="#module/${m.id}" class="sideIntro"><img src="img/${m.id}.webp" alt=""><small>MODULE ${pad(m.id)}</small><b>${m.title}</b></a>
  ${m.list.map(x=>`<a href="#bai/${x.id}" class="sideLesson ${x.id===l.id?'current':''}"><span>${done(x.id)?icon('check',16):pad(x.id)}</span>${x.vi}</a>`).join('')}
- <a class="sideAll" href="#all">${icon('list',17)}Mục lục 30 bài</a></div></aside>
+ <a class="sideAll" href="#all">${icon('list',17)}Mục lục 30 bài</a><a class="sideAll" href="#hinh">${icon("chart",17)}Thư viện hình</a></div></aside>
  <article class="article"><div class="between"><span class="kicker">Bài ${pad(l.id)} / 30</span><div class="actions">${savedBtn('b'+l.id)}<button class="ico" aria-label="In bài học" title="In bài học" data-print>${icon('print')}</button></div></div>
  <h1>${l.vi}</h1><p class="eng" lang="en">${l.en}</p>
  <div class="lead">${l.intro}</div>
- <div class="pills jumps">${jump.map(([key,title])=>`<a href="#bai/${l.id}/${key}">${title}</a>`).join('')}</div>
+ <div class="reading"><div role="group" aria-label="Chế độ đọc"><button data-reading="full" aria-pressed="true">Bài giảng chi tiết</button><button data-reading="brief" aria-pressed="false">Ôn nhanh</button></div><a href="#hinh" class="link">${icon('chart',17)}Thư viện hình</a></div>
+ <div class="pills jumps">${jump.map(([key,title])=>`<a class="${['deep','questions','practice'].includes(key)?'extended':''}" href="#bai/${l.id}/${key}">${title}</a>`).join('')}</div>
+ ${plate(l.id)}
  <h2 id="theory">Bản chất vật lý</h2>${l.concepts.map(([name,text])=>`<h3>${name}</h3><p>${fmt(text)}</p>`).join('')}
- <h2 id="form">Công thức và điều kiện áp dụng</h2><div class="box formulas">${form.filter(f=>f.id===l.id).map(f=>mathCard(f)).join('')}</div>
+ <h2 id="form">Công thức và điều kiện áp dụng</h2><div class="box formulas">${form.filter(f=>f.id===l.id&&!f.deep).map(f=>mathCard(f)).join('')}</div>
+ ${lecture(notes[l.id-1])}
  <h2 id="worked">Bài tính mẫu</h2><section class="worked box"><div class="kicker">Dữ liệu giả định</div><h3>${l.ex[0]}</h3><ol>${l.ex.slice(1).map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></section>
  ${lab?`<h2 id="quick">Tính nhanh</h2>${labHTML(lab,true)}`:''}
  <h2 id="use">Ứng dụng trong khai khoáng</h2><div class="use"><section><h3>${icon('pit')}Open Pit · Mỏ lộ thiên</h3><p>${fmt(l.pit)}</p></section><section><h3>${icon('dam')}TSF · Hồ chứa quặng đuôi</h3><p>${fmt(l.tsf)}</p></section></div>
  <div class="warn">${icon('info')}<p><b>Điểm dễ nhầm.</b> ${fmt(l.warn)}</p></div>
+ ${studyQuestions(notes[l.id-1])}
  <h2 id="test">Kiểm tra nhanh</h2>${check(l)}<details class="sources"><summary>Tài liệu tham khảo của học phần</summary>${sourceLinks(m.id)}</details>
  <div class="lessonEnd">${step(l.id-1,'Bài trước')}<button class="btn primary" data-done="${l.id}" aria-pressed="${done(l.id)}">${icon('check',18)}${done(l.id)?'Đã ôn bài này':'Đánh dấu đã ôn'}</button>${l.id===30?'<a class="btn outline" href="#quiz">Ôn toàn bộ</a>':step(l.id+1,'Bài sau')}</div></article></div>`
 }
@@ -127,10 +133,12 @@ function route(keep=false){
  const [name,v,anchor]=location.hash.slice(1).split('/')
  let n=Number(v)||0,html='',title='',active='home'
  if(!Number.isInteger(n)||n<0||n>30)n=0
- if(['formulas','sources','quiz','module'].includes(name)&&n>6)n=0
+ if(['formulas','sources','quiz','module','hinh'].includes(name)&&n>6)n=0
+ if(name==='bai'&&anchor&&path===name&&current===n&&$('.article')){studyAnchor(anchor);return}
  current=n;path=name
  if(name==='bai'&&n){html=lesson(lessons[n-1]);title=lessons[n-1].vi}
  else if(name==='module'&&n){html=moduleHTML(modules[n-1]);title=modules[n-1].title}
+ else if(name==='hinh'){html=gallery(n);title='Thư viện hình tương tác'}
  else if(name==='formulas'){
   active=name;title='Công thức'
   html=head('Tra cứu công thức','Tìm theo tên, ký hiệu hoặc học phần. Chọn tên bài để xem cách dẫn xuất và bài tính mẫu.')+`<div class="toolbar"><label class="filter">${icon('search')}<input type="search" id="filter" placeholder="Tìm công thức, ví dụ Gmax, PSA, CSR…" aria-label="Tìm công thức"></label>${selector('formulas',n)}</div><div id="found">${formulaList(n)}</div>`
@@ -140,7 +148,7 @@ function route(keep=false){
  else if(name==='sources'){
   title='Tài liệu tham khảo'
   html=head(title,'Nguồn đọc thêm cho từng học phần. Một số tiêu chuẩn cần quyền truy cập toàn văn.')+
-  selector('sources',n)+`<div class="refs">${modules.filter(m=>!n||m.id===n).map(m=>`<section class="sources box"><h3>${pad(m.id)} · ${m.title}</h3>${sourceLinks(m.id)}</section>`).join('')}</div><p class="local">Bài học được biên soạn để ôn tập. Ảnh bìa và tranh minh họa được tạo bằng AI. Số liệu giả định không đại diện cho công trình thực. Kiểm tra phạm vi và phiên bản tài liệu trước khi sử dụng trong thiết kế.</p>`
+  selector('sources',n)+`<div class="refs">${modules.filter(m=>!n||m.id===n).map(m=>`<section class="sources box"><h3>${pad(m.id)} · ${m.title}</h3>${sourceLinks(m.id)}</section>`).join('')}</div><p class="local">Bài học được biên soạn để ôn tập. Ảnh bìa và tranh đầu học phần được tạo bằng AI. Các biểu đồ tương tác được vẽ theo mô hình trong bài. Số liệu giả định không đại diện cho công trình thực. Kiểm tra phạm vi và phiên bản tài liệu trước khi sử dụng trong thiết kế.</p>`
  }else{
   if(name==='all')state.view='list'
   html=home();title='Địa kỹ thuật động đất'
@@ -164,11 +172,16 @@ root.addEventListener('change',e=>{
 root.addEventListener('input',e=>{
  if(e.target.id==='filter')$('#found').innerHTML=formulaList(current,e.target.value)
  if(e.target.closest('.lab'))compute(e.target.closest('.lab'))
+ if(e.target.closest('.figure'))updateDiagram(e.target.closest('.figure'))
 })
 root.addEventListener('click',e=>{
+ const jump=e.target.closest('.jumps a')
+ if(jump&&jump.hash===location.hash){e.preventDefault();studyAnchor(jump.hash.split('/')[2]);return}
  const b=e.target.closest('button')
  if(!b)return
  let d=b.dataset
+ if(d.reading)readingMode(d.reading==='brief')
+ if('original'in d)updateDiagram(b.closest('.figure'),true)
  if(d.save){
   const k=d.save
   if(has(k))state.saved=state.saved.filter(i=>i!==k);else state.saved.push(k)
@@ -212,7 +225,10 @@ $('#close').innerHTML=icon('x');$('#loupe').innerHTML=icon('search')
 const searchItems=[
  ...modules.map(m=>['module/'+m.id,'Học phần '+pad(m.id),m.title,m.en,m.desc,'layers']),
  ...lessons.map(l=>['bai/'+l.id,'Bài '+pad(l.id),l.vi,l.en,JSON.stringify(l),'book']),
- ...form.map(f=>['bai/'+f.id+'/'+f.key,'Công thức · Bài '+pad(f.id),f.title,f.eq,f.note,'sum']),
+ ['hinh','Tra cứu','Thư viện hình tương tác','30 hình trong 6 học phần','đồ thị biểu đồ minh họa','chart'],
+ ...diagrams.map(([title,param,,,,,,desc],i)=>['bai/'+(i+1)+'/figure','Hình · Bài '+pad(i+1),title,param,desc,'chart']),
+ ...notes.flatMap(n=>[['bai/'+n.id+'/deep','Bài giảng · Bài '+pad(n.id),n.title,lessons[n.id-1].vi,JSON.stringify(n.blocks.filter(b=>['P','T'].includes(b[0]))),'file'],...n.blocks.filter(b=>b[0]==='Q'||b[0]==='E').map(([kind,title,...body])=>['bai/'+n.id+(kind==='Q'?'/questions':'/practice'),(kind==='Q'?'Hỏi đáp':'Bài tập')+' · Bài '+pad(n.id),title,n.title,body.join(' '),'book'])]),
+ ...form.map(f=>['bai/'+f.id+'/'+f.key,'Công thức · Bài '+pad(f.id),f.title,f.deep?lessons[f.id-1].vi:f.eq,f.eq+' '+f.note,'sum']),
  ...labs.map(c=>['lab/'+c.id,'Tính nhanh',c.name,'Bài '+pad(c.id),c.note,'calc'])
 ].map(([url,label,title,sub,body,ic])=>({url,label,title,sub,ic,main:norm(title+sub),key:norm(label),text:norm(body)}))
 function results(){
